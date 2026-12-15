@@ -1,366 +1,127 @@
 ---
-title: Search System
-description: How Cinephage's search system finds and selects media releases
-sidebar_position: 4
-tags: [search, explanation, indexers, workflow]
-keywords: [search, indexers, workflow, scoring, releases]
+title: How a search runs
+description: "From a title and an ID to a ranked list of releases: query building, indexer fan-out, timeouts, deduplication, parsing and the hand-off to a grab."
 ---
 
-# Search system
+# How a search runs
 
-This document explains how Cinephage's search system works to find and select media releases from your configured indexers.
+A search looks instant in the UI. Underneath it is a bounded fan-out across every eligible indexer, followed by several filtering passes, a parse and score of every survivor, and a decision about whether to accept any of them.
 
-## Overview
+## Entry points
 
-Cinephage provides a unified search interface that queries multiple indexers simultaneously, aggregates results, scores them based on your quality preferences, and automatically selects the best option for download.
+Three things trigger a search, and they differ only in options:
 
-## Understanding the search process
+| Entry point | Code | Source flag |
+|---|---|---|
+| Interactive search in the UI | `GET /api/search` | `interactive` |
+| Monitoring tasks (missing, upgrade, new episode) | `MonitoringSearchService` | `automatic` |
+| Search on add | `src/lib/server/library/searchOnAdd/` | `automatic` |
 
-Cinephage searches follow this workflow:
+All of them end in `IndexerManager.searchEnhanced()` or `SearchOrchestrator.search()`. The difference matters at two points: interactive searches use a longer timeout and are allowed to hit streaming indexers directly, and automatic searches skip releases that fail the profile's minimum score before they reach the grab loop.
 
-```
-User Initiates Search → Query Indexers → Score Releases → Select Best → Send to Download Client → Monitor Progress → Import File
-```
+## Building the query
 
-### Automatic vs manual search
+A `SearchCriteria` object is assembled first: search type (`movie`, `tv`, `music`, `book`), a query title, TMDB and IMDB IDs when known, a year, a season/episode pointer, and `searchTitles` — the title variants list. Variants come from `AlternateTitleService`, which stores original titles and alternates in `alternate_titles`, so a film can be searched under its release title and its local title without a second request per indexer.
 
-The system operates in two distinct modes:
+Before any indexer is touched, `enrichCriteriaWithIds()` fills in gaps: a missing IMDB or TVDB ID is looked up from TMDB (`/external_ids`), and the response is cached by the TMDB client. An ID search is much cheaper for the indexer than a title search, and it removes most title-matching errors.
 
-**Automatic Search:**
+## Which indexers run
 
-- Triggered by monitoring tasks
-- Runs on schedule (each monitoring task has its own configurable interval; see [Workers and Tasks](workers-and-tasks))
-- Finds best release automatically
-- No user intervention needed
+`filterIndexers()` rejects indexers before they are queried and records why in `rejectedIndexers`, which the UI shows:
 
-**Manual Search:**
+- Not enabled, or in backoff after repeated failures.
+- Search type unsupported: the definition's capabilities have no movie/TV/music search, or its categories do not cover the type.
+- The source is disabled for that indexer (`enable_automatic_search` or `enable_interactive_search` is off).
+- Excluded by the scoring profile's indexer allowlist.
+- Protocol not in the profile's `allowedProtocols` (interactive searches are allowed to reach streaming indexers regardless).
+- The Streamer profile is active and the indexer is not the internal Cinephage Library indexer.
 
-- User initiates on specific item
-- See all available releases
-- Choose specific release
-- Immediate action
+Rate limits and quotas are not part of this filter: they are applied per call in `searchIndexer()`, so a rate-limited indexer is skipped for that search rather than excluded from it.
 
-### Automatic search
+Survivors are sorted by priority, lowest number first, so a fast, trusted indexer starts before a slow aggregator.
 
-Automatic search is the hands-off approach to maintaining your library. Once you add media with monitoring enabled, the system periodically checks indexers for new or upgradable content.
+## Fan-out and timeouts
 
-**How it works:**
+`executeSearches()` maps every eligible indexer to `searchIndexer()` and awaits `Promise.allSettled()`. One indexer failing or timing out never fails the search; its result is an empty list with an `error` string, and the rest of the results still come back.
 
-1. Monitoring tasks run on schedule (interval configurable per task; missing-content search defaults to daily)
-2. System checks all monitored items
-3. Searches indexers for missing or upgradable content
-4. Scores and selects best release automatically
-5. Sends to download client
-6. Monitors progress until complete
-7. Imports and organizes the file
+Each indexer call is wrapped in four limits:
 
-Automatic search eliminates the need to manually check for new releases. Once configured, it runs continuously in the background.
+1. **Rate limit** — `HostRateLimiter.checkAndRecord()` consults the indexer's own limiter, or the per-indexer `rate_limit_per_minute` override. If the wait is longer than the per-indexer timeout, the indexer is skipped rather than queued.
+2. **Host concurrency** — `HostConcurrencyLimiter.acquire()` caps in-flight requests per host, so twenty Prowlarr-backed indexers sharing one instance do not open twenty sockets at once.
+3. **Timeout** — `Promise.race()` against a timer. The default is `INDEXER_SEARCH_TIMEOUT_MS`, or 30 seconds; the interactive endpoint passes 45 seconds because a person is waiting and proxied indexers add latency.
+4. **Abort** — when the timeout wins, an `AbortController` cancels the in-flight request and closes any headless browser it started, so the host slot is not held by a zombie.
 
-**Key characteristics:**
+Timeouts and aborts are not recorded as indexer failures. Real errors are, and repeated failures push the indexer into backoff. A response that says the API quota is exhausted disables the indexer until the quota is expected to reset, since that is an authoritative answer rather than a transient fault.
 
-- Proactive: Finds content without user action
-- Scheduled: Runs at configured intervals
-- Automatic: No manual selection required
-- Selective: Only grabs releases meeting your criteria
+## Tiered search per indexer
 
-### Manual search
+Each indexer gets an ID attempt before a title attempt:
 
-Manual search gives you direct control over what to download and when. Use this when you want a specific release, need content immediately, or want to review available options before deciding.
+1. If the criteria carry IDs the definition supports, search by ID only.
+2. For movies on a non-Prowlarr indexer, if that returns nothing, retry once with the IDs and no year or query — some Newznab instances over-constrain when both are present.
+3. If the ID search returned nothing usable and a title is available, run the title search and keep both result sets.
+4. If the indexer supports no IDs, go straight to the title search.
 
-**How it works:**
+Title searches try the variants the definition declares — standard, European and compact episode formats for TV, absolute numbering for anime — and stop early when a variant produces results, except in the anime case where the absolute search runs in addition.
 
-1. Navigate to a specific movie or episode
-2. Click the Search button
-3. System queries all enabled indexers
-4. Displays all matching releases
-5. You review scores and details
-6. Select specific release or use "Grab Best"
-7. Release sent to download client immediately
+## Parsing
 
-Manual search is ideal for immediate needs or when you want to override automatic selection.
+Every returned release is parsed by `ReleaseParser`. The parser extracts resolution, source, codec, audio channels and codec, HDR formats, language tags, release group, edition, and TV episode information including season packs and multi-episode files. Everything downstream — filters, scoring, size checks, upgrade comparisons — works on those parsed attributes, not on the raw string.
 
-**Key characteristics:**
+A release that parses badly is not necessarily dropped, but it scores badly: an unknown resolution earns fewer points than a detected one.
 
-- On-demand: User-initiated searches
-- Comprehensive: Shows all available releases
-- Controlled: User selects specific release
-- Immediate: Action taken right away
+## Deduplication
 
-## Search workflow
+`ReleaseDeduplicator` makes a single pass with a key chosen by what the release actually is:
 
-The complete search workflow involves multiple stages:
+| Condition | Key |
+|---|---|
+| Has an info hash | `hash:<hash>` |
+| Magnet URL with a hash | extracted hash |
+| Streaming | `streaming:<guid>` |
+| Usenet | `usenet:<guid>` |
+| Torrent with neither | normalised title, year and resolution |
 
-### 1. Initiation
+For a duplicate, the survivor is chosen by seeders, then size, then publish date, and the other indexer names are merged into `sourceIndexers` so the UI can show every indexer that had the release. Year and resolution are part of the fallback key deliberately: without them, `Movie (1994)` and `Movie (2019)` normalise to the same string and one film disappears. On the enhanced path a second pass (`deduplicateEnhanced()`) runs after enrichment and prefers fewer rejections, then the higher-priority indexer (lower number), then higher total score, falling back to seeders, size and publish date.
 
-A search begins either:
-- Through the monitoring scheduler (automatic)
-- Via user clicking Search (manual)
-- When adding monitored media to library
+## Filtering passes
 
-### 2. Querying indexers
+After deduplication, releases are filtered in this order, each pass recording a count for the UI's search diagnostics:
 
-The search system:
-- Identifies all enabled indexers
-- Constructs search queries based on media metadata
-- Sends parallel requests to each indexer
-- Aggregates results as they return
-- Removes duplicate releases across indexers
+1. **Blocklist** — info hash, GUID or title matches a `blocklist` row. Interactive searches keep the release but annotate it as blocklisted so it can be shown with a badge.
+2. **Season/episode** — for TV searches, drop releases for the wrong season or episode, keep packs that contain the target episode, and apply per-indexer feature flags when a definition says it handles packs differently.
+3. **Category** — drop releases filed in a category that contradicts the search type. Skipped for season-only searches, because pack categories are unreliable.
+4. **Non-video artifacts** — soundtracks, samples, extras and similar by title pattern.
+5. **ID or title match** — a hard check that the release actually refers to the requested title and year, with a title-containment fallback for releases that carry no IDs.
 
-### 3. Parsing and scoring
+## Two ranking paths
 
-For each release found:
-- Extracts metadata from release name
-- Identifies resolution, source, codec, audio
-- Calculates quality score based on profile
-- Applies custom format bonuses/penalties
-- Assigns final score
+Which of these runs depends on whether the caller asked for enrichment.
 
-### 4. Selection
+**Ranking only** (`search()`): after the filters, releases get a language boost and an audio-preference boost, then `ReleaseRanker.rank()` computes a weighted score — seeders 0.4, freshness 0.2, detected quality 0.25, size 0.15 — and sorts descending. This is cheap and is what a plain listing uses.
 
-The system:
-- Sorts releases by score (highest first)
-- Filters out blocklisted releases
-- Applies delay profiles (if configured)
-- Selects highest-scoring acceptable release
+**Enrichment** (`searchEnhanced()`): every surviving release is parsed, scored against the active scoring profile, optionally matched to a TMDB entry, and optionally filtered. `ReleaseEnricher` runs parse → score → match → filter in that order, so the expensive TMDB calls only happen for releases that already passed the cheap checks.
 
-### 5. Download
+`search()` caches raw indexer results for five minutes, keyed by criteria and by the protocol/indexer filters in the cache key. `searchEnhanced()` caches its raw indexer results for five minutes too, but only for interactive searches; automatic enhanced searches always query the indexers. Everything after the raw results — blocklist state, scoring profile, language preference, limits — is re-run on cache hits, because those can change between two searches a minute apart.
 
-Once selected:
-- Release sent to configured download client
-- Added to download queue
-- Monitoring begins
-- Progress tracked in Activity > Queue
+## From ranked list to grab
 
-### 6. Import
+An automatic search walks the ranked list in order and tries to grab the first release that passes. It is not a single pick:
 
-When download completes:
-- File detected in download location
-- Metadata verified (ffprobe)
-- File moved/renamed per naming settings
-- Library updated
-- Notifications sent (if configured)
+1. Skip blocklisted releases.
+2. Reject a release whose parsed name is a TV episode when the target is a movie. This is what stops `Doom.Patrol.S03E06.1917.Patrol` being grabbed for the film `1917`.
+3. Call `grabRelease()`, which forwards to `GrabService.grab()`.
+4. If the grab is refused, record the rejection type and try the next candidate.
 
-## Quality scoring explained
+So "found releases, grabbed nothing" almost always means every candidate was refused by a stage of the [grab decision pipeline](/explanation/quality-scoring), and the rejection breakdown in the error text tells you which stage. The monitoring history row keeps `releasesFound`, `releaseGrabbed`, `indexersQueried` and the error text, so a single search can be audited after the fact.
 
-The **Score** column in search results shows how well a release matches your quality profile.
+## Reading a search result
 
-### Score colors
+The search response carries more than the list:
 
-- **Green** (100+): Excellent quality match
-- **Yellow** (50-99): Good quality
-- **Red** (`<50`): Lower quality
+- `totalResults` — everything the indexers returned, before filtering.
+- `filterBreakdown` — how many survived dedup, season/episode, category, non-video and ID/title checks.
+- `rejectedCount` and `rejectedIndexers` — how many releases and which indexers were excluded, with reasons.
+- `fromCache` and `searchTimeMs` — whether the raw results were cached and how long the whole call took.
 
-### Score breakdown
-
-Hover over any score to see the detailed breakdown by category, for example:
-
-```
-Resolution: 200 (1080p)
-Source: +180 (WEB-DL)
-Codec: +30 (x265)
-Audio: +60 (Dolby Digital)
-Custom: +10 (Preferred group)
-Total: 480
-```
-
-(Numbers shown reflect the active quality profile's own point values - they differ between the built-in Quality/Balanced/Compact/Streamer profiles and any custom profile you create.)
-
-### How scores are calculated
-
-Every release is parsed into attributes (resolution, source, codec, audio, HDR, release group, streaming service, flags) and matched against Cinephage's library of custom formats - built-in ones covering resolution, source, codec, audio, HDR, release group tiers, streaming services, and editions, plus any you define yourself. The active quality profile assigns the points for each matched format, and the total score is their sum. There is no single fixed point table shared by every profile; each profile weights formats according to its own priorities (for example, the Quality profile rewards Remux sources and lossless audio heavily, while Balanced/Streamer weight efficient codecs like x265/AV1 more).
-
-Two special rules apply on top of the sum:
-- Only the single best-matching HDR format counts (HDR bonuses don't stack).
-- A small set of formats (deceptive retags, CAM/telesync/telecine/screener sources, etc.) are hard-banned - matching one excludes the release outright, not just a large point deduction.
-
-**Custom Formats:**
-- Your defined rules add or subtract points, per profile
-- Can boost preferred groups, block unwanted content
-- Scored alongside the built-in formats, not as a separate final step
-
-For the full mechanics and worked examples, see [Quality Scoring](quality-scoring).
-
-### Why scores matter
-
-Scores enable automatic selection of the best available release. Higher scores indicate better quality matches to your preferences. The system uses scores to:
-
-- Rank available releases
-- Filter out low-quality options
-- Make automatic selection decisions
-- Determine when upgrades are worthwhile
-
-For a complete explanation of the scoring algorithm, see [Quality Scoring](quality-scoring).
-
-## Handling multiple indexers
-
-Cinephage searches across all your configured indexers simultaneously.
-
-### How multi-indexer search works
-
-**Tiered Queries:**
-- When an item has searchable external IDs (TMDB/IMDB/TVDB), Cinephage tries ID-based search first against indexers that support it, then falls back to text search (title/year) for indexers that don't or when the ID search comes up empty
-- All eligible indexers for the current tier are queried in parallel
-- Per-host rate limiting and concurrency limits keep any one tracker from being hammered, and results are cached briefly to avoid re-querying on rapid repeat searches
-- No single indexer is a bottleneck
-
-**Result Deduplication:**
-- Identical releases from different indexers are merged
-- Shows best indexer for each unique release
-- Prevents duplicate downloads
-
-**Failure Handling:**
-- If one indexer fails, others continue
-- Failed indexers don't block the search
-- Results show which indexer provided each release
-
-### Indexer diversity
-
-Different indexers provide different benefits:
-
-**Content Coverage:**
-- Some indexers specialize in older content
-- Others focus on new releases
-- Niche indexers may have rare content
-
-**Quality Variations:**
-- Same release may have different seeds/peers
-- Some indexers have better quality control
-- Release availability varies by indexer
-
-**Geographic Considerations:**
-- Indexers may focus on specific regions
-- Language availability differs
-- Release timing varies
-
-### Best practices for indexers
-
-**Multiple Indexers:**
-- Use several indexers for better coverage
-- Different indexers have different content
-- Redundancy if one indexer goes down
-
-**Indexer Selection:**
-- Enable indexers that match your content preferences
-- Consider both general and specialized indexers
-- Balance between coverage and search speed
-
-**Rate Limits:**
-- Each indexer has API limits
-- Too many indexers can cause rate limiting
-- Configure reasonable search intervals
-
-## Search best practices
-
-Understanding how to use the search system effectively helps you build a better library with less effort.
-
-### Quality over speed
-
-**Patience Pays Off:**
-- Do not grab the first available release
-- Better quality releases often appear later
-- Use cutoff settings to prevent endless upgrading
-
-**Understanding the Trade-off:**
-- Early releases (HDTV) are often lower quality
-- WEB-DL releases appear days after broadcast
-- BluRay releases may take months but offer best quality
-
-### Diversify indexers
-
-**Why Multiple Indexers Matter:**
-- Different indexers have different content libraries
-- Some specialize in specific types of content
-- Redundancy ensures coverage if one indexer fails
-
-**Finding the Right Mix:**
-- Include both general and specialized indexers
-- Consider indexers for different content types
-- Test which indexers work best for your needs
-
-### Monitor, do not just search
-
-**The Power of Automatic Search:**
-- Add items with monitoring enabled
-- Let automatic search work in the background
-- Manual search for immediate needs only
-
-**Benefits:**
-- Set-and-forget workflow
-- Catches new releases automatically
-- Handles upgrades without intervention
-
-### Respect rate limits
-
-**Indexer Limits:**
-- Indexers have API rate limits
-- Too frequent searches can get you banned
-- Use reasonable monitoring intervals
-
-**Best Practices:**
-- Default hourly monitoring is usually sufficient
-- Avoid excessive manual searches
-- Monitor indexer health in **Settings > Integrations > Indexers**
-
-### Review before grabbing
-
-**Check Release Details:**
-- Review release names for quality indicators
-- Verify file sizes are reasonable
-- Consider release groups if you have preferences
-
-**When to Override:**
-- Sometimes manual selection is worth the effort
-- Check for specific audio/subtitle tracks
-- Verify HDR format if that's important to you
-
-## Delay profiles
-
-Delay profiles add a waiting period before grabbing releases, allowing better quality versions to become available.
-
-**How Delays Work:**
-- Configurable waiting period (hours/days)
-- System waits before grabbing release
-- If better quality appears during wait, it takes priority
-- Prevents grabbing low-quality early releases
-
-**Use Cases:**
-- Wait for WEB-DL instead of HDTV
-- Allow time for proper releases over CAM/TS
-- Avoid initial rush of poor-quality uploads
-
-**Configuration:**
-- Set in **Settings > Library > Quality Settings > Delay Profiles**
-- Can be per-quality or global
-- Usenet often has shorter delays than torrents
-
-## Troubleshooting searches
-
-### Common issues
-
-**No Results:**
-- Verify indexers are enabled and working
-- Check media has correct metadata
-- Try alternate titles or TMDB ID
-- Review quality profile filters
-
-**Wrong Quality Selected:**
-- Check quality profile assignment
-- Review custom format scores
-- Verify cutoff settings
-- Check delay profile configuration
-
-**Slow Searches:**
-- Reduce number of enabled indexers
-- Check indexer response times
-- Verify network connectivity
-- Consider indexer timeout settings
-
-## See Also
-
-- [Search and Download](/guides/use/search-and-download) - Practical guide to searching
-- [Quality Scoring](quality-scoring) - Deep dive into scoring algorithm
-- [Configure Indexers](/guides/configure/indexers) - Setting up indexers
-- [Quality Profiles](/guides/configure/quality/quality-profiles) - Configuring quality preferences
-- [Delay Profiles](/guides/configure/quality/delay-profiles) - Managing release timing
-- [Workers and Tasks](workers-and-tasks) - Background processing
-- [Architecture](architecture) - System architecture overview
+When a search returns nothing, those fields distinguish "no indexer answered" from "indexers answered and every candidate was filtered".

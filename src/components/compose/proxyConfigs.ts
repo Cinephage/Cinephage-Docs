@@ -126,6 +126,8 @@ export function buildNginxConf(s: ResolvedStack): string {
 		blocks.push(`        proxy_set_header X-Real-IP $remote_addr;`);
 		blocks.push(`        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`);
 		blocks.push(`        proxy_set_header X-Forwarded-Proto $scheme;`);
+		blocks.push(`        proxy_buffering off;`);
+		blocks.push(`        proxy_read_timeout 3600s;`);
 		if (u.key === 'plex') {
 			blocks.push(`        proxy_set_header X-Plex-Client-Identifier $request_id;`);
 		}

@@ -1,102 +1,142 @@
 ---
-title: FAQ Overview
-description: Browse frequently asked questions about Cinephage by category
-sidebar_position: 0
-tags: [faq, support, help, questions]
-keywords: [faq, frequently asked questions, support, help]
+title: Frequently asked questions
+description: Every FAQ entry grouped by area, with the page that answers it and the settings each answer depends on.
 ---
 
-# Frequently Asked Questions
+# Frequently asked questions
 
-Welcome to the Cinephage FAQ! Find answers to common questions organized by category.
+The FAQ answers questions about how Cinephage behaves. Answers are written against the source, so
+they name the setting that decides the outcome rather than describing the intent behind it.
 
-## Quick Navigation
+Seven pages, grouped by the part of the app they touch:
 
-| Category | Description | Questions |
-|----------|-------------|-----------|
-| [📋 General](/support/faq/general) | What is Cinephage, features, and capabilities | 5 |
-| [⚙️ Installation & Setup](/support/faq/installation) | System requirements, Docker, updates, backups | 7 |
-| [🔧 Configuration](/support/faq/configuration) | Environment variables, permissions, external access | 4 |
-| [📚 Library Management](/support/faq/library) | Importing, organizing, Root Folders | 7 |
-| [⬇️ Downloading](/support/faq/downloading) | Quality profiles, indexers, automation | 6 |
-| [📺 Streaming & Live TV](/support/faq/streaming) | NZB Streaming, Live TV setup | 4 |
-| [🔍 Troubleshooting](/support/faq/troubleshooting) | Errors, logs, common issues, advanced topics | 13 |
+| Page | Questions about |
+|---|---|
+| [General](/support/faq/general) | What the app is, what it replaces, licensing, accounts |
+| [Installation](/support/faq/installation) | Docker, bare metal, data layout, updates, backups |
+| [Configuration](/support/faq/configuration) | Environment variables, proxies, permissions, URLs |
+| [Library](/support/faq/library) | Root folders, scans, matching, monitoring, the calendar |
+| [Downloading](/support/faq/downloading) | Indexers, clients, categories, quality and upgrades |
+| [Streaming](/support/faq/streaming) | Streaming indexers, `.strm` files, Live TV |
+| [Troubleshooting](/support/faq/troubleshooting) | Startup, logs, recovery, hard limits |
 
-## FAQ Categories
+## Asked most often
 
-### 📋 [general questions](/support/faq/general)
-New to Cinephage? Start here to learn what it does, its features, and whether it's right for you.
+These come up in support more than anything else.
 
-**Topics:** Overview, features, licensing, advantages, library import
+| Question | Answer |
+|---|---|
+| Why is the calendar empty? | [Library](/support/faq/library) — episodes need the series and the episode monitored |
+| Why did nothing download after I added a movie? | [Downloading](/support/faq/downloading) — no indexer, no enabled client, or the profile allows no matching protocol |
+| Why is my media not showing up after a scan? | [Library](/support/faq/library) — root folder not attached to a library, or files landed in Unmatched |
+| Why can I not log in after a restart? | [Troubleshooting](/support/faq/troubleshooting) — `BETTER_AUTH_SECRET` changed |
+| Why does the container start but do nothing? | [Troubleshooting](/support/faq/troubleshooting) — the database is created on the first request, not at boot |
+| Why do the `.strm` files not play in Jellyfin? | [Streaming](/support/faq/streaming) — missing Media Streaming API key, or the server address is wrong |
+| Why do files import to the wrong place? | [Downloading](/support/faq/downloading) — download client path mapping and category |
+| Why does the login page reload instead of signing me in? | [Configuration](/support/faq/configuration) — `ORIGIN` and trusted proxy addresses |
 
----
+## General
 
-### ⚙️ [installation & setup](/support/faq/installation)
-Everything you need to get Cinephage running, from system requirements to backups.
+The questions people ask before committing to an install.
 
-**Topics:** Requirements, TMDB API, Docker vs native, updates, data storage, backups
+- What is Cinephage, and what does it replace?
+- Is it free, and under what licence?
+- Does it host or distribute media?
+- Do I need a download client at all?
+- Can I keep using tools that expect a Radarr or Sonarr API?
+- How many people can use one instance?
+- Do I need the Cinephage Network, and what does it send?
 
----
+Read [General](/support/faq/general).
 
-### 🔧 [configuration](/support/faq/configuration)
-Setting up environment variables, authentication, and fixing permission issues.
+## Installation
 
-**Topics:** ORIGIN/BETTER_AUTH_URL, external access, PUID/PGID, permissions
+Docker is the supported path; bare metal works and has its own requirements.
 
----
+- What are the system requirements?
+- Do I need Docker?
+- Where does my data live in the container, and why can I not mount `/app`?
+- What do the image tags mean?
+- Does Cinephage update itself?
+- How do I back up before an update, and how do I roll back?
+- Can I run two instances against the same data?
+- What is the default port, and how do I change it?
 
-### 📚 [library management](/support/faq/library)
-Managing your media collection, importing existing files, and organization.
+Read [Installation](/support/faq/installation).
 
-**Topics:** Importing, Root Folders, monitored vs unmonitored, file organization, matching
+## Configuration
 
----
+Almost every "it works locally but not from my phone" question is answered here.
 
-### ⬇️ [downloading](/support/faq/downloading)
-Automated downloads, quality profiles, and indexer configuration.
+- What is the difference between `ORIGIN`, `BETTER_AUTH_URL` and the External URL setting?
+- What happens if I lose or change `BETTER_AUTH_SECRET`?
+- Why do `X-Forwarded-For` and client IPs not do what I expect?
+- Why are files written with permissions my media server cannot read?
+- How do `PUID` and `PGID` work?
+- Can I serve Cinephage under a subpath?
+- Where do I put the TMDB key?
 
-**Topics:** Quality profiles, cutoff, search tasks, slow searches, Custom Formats
+Read [Configuration](/support/faq/configuration).
 
----
+## Library
 
-### 📺 [streaming & live tv](/support/faq/streaming)
-NZB Streaming and Live TV setup for Live TV.
+Root folders, libraries, scans, matching, and the calendar.
 
-**Topics:** NZB streaming, Live TV setup, M3U playlists
+- What is the difference between a library and a root folder?
+- How do I adopt a collection I already have on disk?
+- Why are files landing in Unmatched Files?
+- What does monitored actually change?
+- Why does the calendar show no episodes?
+- Can Cinephage write `.nfo` files and artwork for Jellyfin or Kodi?
+- Should I copy, move, hardlink or symlink imports?
+- How do I fix file names in bulk?
 
----
+Read [Library](/support/faq/library).
 
-### 🔍 [troubleshooting](/support/faq/troubleshooting)
-Solutions to common problems and advanced configuration.
+## Downloading
 
-**Topics:** Logs, debug mode, database issues, startup problems, VPN, getting help, API, contributing
+From "nothing happens" to "the wrong release was grabbed".
 
-## 💡 Search Tip
+- Why are no downloads starting?
+- What is a quality profile, and how is it different from a custom format?
+- What does the cutoff do, and what counts as an upgrade?
+- Where do torrents land, and why does the category matter?
+- What are Client Path and Local Path?
+- Why is a finished download not imported?
+- What are delay profiles for?
+- Why was a release rejected?
 
-Use your browser's search (Ctrl+F / Cmd+F) on any FAQ page to quickly find specific keywords. Each category page focuses on a specific topic area for easier browsing.
+Read [Downloading](/support/faq/downloading).
 
----
+## Streaming
 
-## Didn't Find Your Answer?
+Streaming indexers, `.strm` files, and Live TV exports.
 
-If you can't find what you're looking for:
+- How does streaming work without a download client?
+- What is inside a `.strm` file, and can I share it?
+- Why will Jellyfin or Kodi not play the `.strm` file?
+- How does usenet streaming differ from torrent streaming?
+- Why do streaming results rank below torrents?
+- How do I get my channels into Jellyfin, Emby or Plex?
+- Can Cinephage record Live TV?
 
-- 💬 **[Discord Community](https://discord.gg/scGCBTSWEt)** - Real-time help from the community
-- 🐛 **[GitHub Issues](https://github.com/cinephage/cinephage/issues)** - Bug reports and feature requests
-- 📖 **[Documentation](/getting-started/)** - Browse all guides and tutorials
-- 🔧 **[Troubleshooting Guide](/guides/deploy/troubleshooting)** - Detailed troubleshooting steps
+Read [Streaming](/support/faq/streaming).
 
-**When asking for help, include:**
-1. What you were trying to do
-2. What actually happened (with error messages)
-3. Your configuration (sanitized)
-4. Cinephage version
-5. Relevant logs
+## Troubleshooting
 
----
+When the app will not start, or something is beyond fixing from the UI.
 
-## See Also
+- Where are the logs, and how do I get more of them?
+- The app will not start. What do I check first?
+- How do I restore a database backup?
+- Why is my database file missing after the container starts?
+- Can I use PostgreSQL?
+- Can I route Cinephage through a VPN?
+- Why is the UI slow with a large library?
+- I forgot my password. How do I get back in?
 
-- [Getting Started](/getting-started/) - Installation and first steps
-- [Troubleshooting Guide](/guides/deploy/troubleshooting) - Detailed problem-solving
-- [Getting Help](/getting-started/getting-help) - All support resources
+Read [Troubleshooting](/support/faq/troubleshooting).
+
+## If the answer is not here
+
+The FAQ covers behaviour that is stable enough to document. For a bug, a crash, or a provider that changed its API, use [Help and support](/support) — the bug report page under **Settings → Monitoring** collects the version and log window a maintainer needs.

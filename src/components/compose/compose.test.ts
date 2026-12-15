@@ -26,6 +26,7 @@ describe('generateStackOutput', () => {
 		expect(out.dotEnv.length).toBeGreaterThan(20);
 		expect(out.composeYaml).toContain('cinephage-stack');
 		expect(out.composeYaml).toContain('BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}');
+		expect(out.composeYaml).toContain('shm_size: 256m');
 		expect(out.dotEnv).toContain('BETTER_AUTH_SECRET=');
 		expect(out.caddyfile).toBeNull();
 		expect(out.traefikDynamicYaml).toBeNull();
@@ -46,6 +47,16 @@ describe('generateStackOutput', () => {
 		expect(out.traefikDynamicYaml).toContain('http:');
 		expect(out.traefikDynamicYaml).toContain('cinephage.example.com');
 		expect(out.composeYaml).toContain('traefik:');
+	});
+
+	it('generates an nginx config without response buffering', () => {
+		const out = generateStackOutput({
+			...stackWithTz,
+			proxyMode: 'nginx',
+			apexDomain: 'example.com'
+		});
+		expect(out.nginxConf).toContain('proxy_buffering off;');
+		expect(out.nginxConf).toContain('proxy_read_timeout 3600s;');
 	});
 
 	it('uses Caddy Docker Proxy with Docker socket when proxyMode is caddy', () => {

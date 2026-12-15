@@ -1,0 +1,163 @@
+---
+title: Requests
+description: Letting other people ask for titles, with quotas, approval and notifications.
+---
+
+# Requests
+
+Requests turn "can you get this" into a queue. A non-admin account files a request, an admin approves or declines it, and approval runs the same add-and-search path as adding the title by hand.
+
+## Who can do what
+
+| Role | Can |
+|---|---|
+| Admin | Request anything (auto-approved), approve, decline, bulk-approve, remove requests, change every setting on this page |
+| Non-admin | File requests within their quota, cancel their own pending request, see their request history and quota |
+
+Admins skip the queue entirely: a request filed by an admin is approved immediately, regardless of the auto-approve settings.
+
+The Requests page shows **All requests** to an admin — defaulting to the pending filter — and **My requests** to everyone else, with a quota card at the top.
+
+## Filing a request
+
+The **Request** button appears on Discover pages for titles that are not in the library: **Request movie**, **Request series**, **Request album**.
+
+- A movie or album request is one call.
+- A series request asks which seasons or episodes you want. **Select all seasons** ticks everything; unaired episodes are counted and shown separately so nobody is surprised by a request for episodes that do not exist yet.
+
+The button is stateful. Once a request exists it shows the status instead — and a pending request gets a cancel control next to it.
+
+Requests are refused when:
+
+| Refusal | Meaning |
+|---|---|
+| This is already in your library | The title is owned |
+| Already in the library and being acquired | Owned and already being downloaded |
+| An active request already covers this selection | Duplicate |
+| This media is blocked and cannot be requested | An admin blocked the title from Discover and library |
+| Your movie request limit has been reached / Your TV request limit has been reached | Quota exhausted for the window |
+| This media was recently declined and cannot be requested again yet | The re-request cooldown has not elapsed |
+| Requesting is disabled for your account | Per-user switch |
+| Requests are currently disabled | Global switch |
+| Your account is banned | Account state |
+
+## Quotas
+
+Quotas are per user, per media type, with an optional rolling window:
+
+| Setting | Effect |
+|---|---|
+| Movie quota | Limit and window in days |
+| Series quota | Limit and window in days |
+| Music quota | Limit and window in days |
+| Count series quota in | **Episodes** or **Seasons** — what one series request costs |
+| Window (days) | Rolling window; blank means all time |
+| Unlimited | No limit |
+
+The default for all three media types is unlimited, so quotas only bite once you configure them.
+
+Not every request consumes quota. Declined, expired and cancelled requests do not count; everything else does, including pending and failed. That means a queue full of pending requests is a queue that has already spent its budget.
+
+:::note
+Counting series quota in **episodes** makes a 24-episode season request cost 24 against the movie-sized number next to it. Most installs that use quotas switch this to **seasons** first.
+:::
+
+## Approval and decline
+
+Approving a request does the work:
+
+1. It resolves a writable root folder for the media type.
+2. If none exists, the request becomes **Waiting for destination** (`awaiting_target`) rather than failing, and is retried when a root folder is added.
+3. It adds the title to the library monitored, with subtitles requested and a search on add, at minimum availability **Released**.
+4. If the title is already in the library, it turns monitoring on and searches instead of adding a duplicate.
+
+A failed approval — TMDB unavailable, folder validation refused, import path broken — leaves the request in **Failed** with the reason, and notifies the admins. Failed requests can be retried, or removed.
+
+Declining requires a reason. The requester sees it, so "no" without an explanation is not an option the UI offers.
+
+Admins can act on many requests at once: select rows, then approve or decline in bulk.
+
+## Statuses
+
+| Status | Meaning |
+|---|---|
+| Pending | Waiting for an admin decision |
+| Auto-approved | Approved at submission by an admin account or an auto-approve rule |
+| Approved | An admin accepted it and the add ran |
+| Waiting for destination | Accepted, but there is no writable root folder to file it in |
+| Declined | Rejected, with a reason |
+| Cancelled | Withdrawn by the requester |
+| Expired | Aged out while still pending |
+| Fulfilled | The title is available in the library |
+| Failed | The add or search failed; the reason is on the request |
+
+**Mark fulfilled** exists for the cases where availability tracking will not settle by itself — a title you sourced outside Cinephage, for example. It skips the tracking and closes the request.
+
+## Expiry and cooldown
+
+Two timers keep the queue from rotting:
+
+- **Pending request expiry (days)** — pending requests are declined automatically when they age out. The default is 30 days; `0` disables expiry.
+- **Re-request cooldown after a decline (days)** — blocks the same title for a number of days after a decline. The default is 7; `0` allows an immediate re-request.
+
+Expiry declines the request the same way an admin would, and the requester is notified.
+
+## Auto-approval
+
+Three levels decide auto-approval, first match wins:
+
+1. The requester is an admin — always approved.
+2. The user has an auto-approve override on their account — that value.
+3. The global **Auto-approve movie / series / music requests** switches — the default is off for all three.
+
+A per-user override is set on the user's page under **Auto-approve override**, where **Use global setting** is the inherit option. The same page can disable requesting for that account entirely.
+
+## Notifications
+
+Requests have their own notification feed — the bell on the Requests page — with a live update channel, plus external delivery if you have a notification connection configured.
+
+| Event | Goes to |
+|---|---|
+| New request waiting for approval | Every admin |
+| Request sent automatically | Requester |
+| Request approved | Requester |
+| Request declined | Requester |
+| Request expired | Requester |
+| Request failed to process | Admins |
+| Request is ready | Requester |
+
+Every event is written default-on; there is no per-event toggle yet. **Mark all read** clears the feed.
+
+## Settings reference
+
+The global settings live under **Settings → System → Requests**:
+
+| Setting | Default | Notes |
+|---|---|---|
+| Enable requests | On | Off stops new requests everywhere |
+| Auto-approve movie requests | Off | |
+| Auto-approve series requests | Off | |
+| Auto-approve music requests | Off | |
+| Default quotas for new users: movie / series / music | Unlimited | Limit plus window in days, applied to accounts that have no per-user override |
+| Count series quota in | Episodes | Or seasons |
+| Pending request expiry | 30 days | `0` disables |
+| Re-request cooldown after a decline | 7 days | `0` allows immediate |
+
+Per-user overrides — auto-approval, disabled requesting, quota overrides — are on the user's own settings page.
+
+## What requests do not do
+
+A request is a library instruction, not a download. Approval adds the title, monitors it and triggers a search; if no indexer returns a release, the request sits at approved and the title sits in the library with no file, exactly as a manual add would. The request is closed by availability, not by the search.
+
+Requests also never bypass quality rules. A requester cannot ask for a specific release, only for the title; which release is grabbed is still the quality profile's decision.
+
+## Troubleshooting
+
+| Symptom | Cause |
+|---|---|
+| Requester sees "Waiting for destination" | No writable root folder for that media type — add one under **Settings → Library & Storage → Root Folders** |
+| Request approved but nothing downloads | No indexer match, or the title is below minimum availability |
+| Quota says full with nothing pending | Failed or approved-but-unfulfilled requests still count |
+| Can't re-request a declined title | Cooldown window; wait it out or clear the setting |
+| Requests page missing for a user | Requests are disabled globally, or the account's requesting is switched off |
+| Every request auto-approves | The user has an auto-approve override, or the global switch for that media type is on |

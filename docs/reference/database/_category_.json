@@ -1,9 +1,0 @@
-{
-  "label": "Database",
-  "position": 3,
-  "link": {
-    "type": "generated-index",
-    "title": "Database",
-    "description": "Database schema and table reference"
-  }
-}

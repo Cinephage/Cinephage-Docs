@@ -1,509 +1,175 @@
 ---
-title: Design Decisions
-description: Understanding the key architectural and design choices behind Cinephage
-sidebar_position: 5
-tags: [design, decisions, explanation, architecture, philosophy]
-keywords: [design, decisions, architecture, philosophy]
+title: Design decisions
+description: "The trade-offs visible in the Cinephage source: one SQLite file, one process, the database as a queue, kind-specific tables and arr compatibility."
 ---
 
 # Design decisions
 
-This document explains the key design decisions behind Cinephage - why it was built the way it is, and the trade-offs made along the way.
-
-## Why a Single Application?
-
-### The unified philosophy
-
-Cinephage was built around a simple idea: media management doesn't need to be complicated.
-
-Instead of juggling multiple applications, databases, and configurations, Cinephage unifies everything into a single, cohesive platform:
-
-```
-┌──────────────────────────────────┐
-│                                  │
-│          Cinephage               │
-│                                  │
-│  • Movies                        │
-│  • TV Shows                      │
-│  • Indexer Management            │
-│  • Subtitles                     │
-│  • Requests & Discovery          │
-│  • Live TV & Streaming           │
-│                                  │
-└──────────────┬───────────────────┘
-               │
-               ▼
-       ┌──────────────┐
-       │   SQLite     │
-       └──────────────┘
-```
-
-**Benefits of Unification:**
-
-| Aspect | Benefit |
-|--------|---------|
-| **Installation** | Single Docker container |
-| **Memory** | 200-500 MB typical usage |
-| **Database** | One unified database |
-| **Configuration** | Single settings interface |
-| **Updates** | One update process |
-| **Integration** | Everything works together seamlessly |
-
-### Trade-offs
-
-**Advantages:**
-- ✅ Simpler deployment
-- ✅ Lower resource usage
-- ✅ Consistent UI/UX across all features
-- ✅ Shared configuration
-- ✅ Easier backups
-- ✅ Faster development cycle
-
-**Considerations:**
-- ⚠️ Single point of failure (but easily restorable from backup)
-- ⚠️ Can't upgrade components independently (trade-off for simplicity)
-- ⚠️ Unified feature set (covers most common use cases)
-
-**Our Decision:**
-The unified approach provides the best experience for most users. By consolidating functionality into one application, we reduce complexity while maintaining all the features users need.
-
-## Why SQLite?
-
-### Database options considered
-
-**Option 1: PostgreSQL**
-- ✅ Excellent performance
-- ✅ Advanced features
-- ✅ Handles large scale
-- ❌ Requires separate installation
-- ❌ Complex configuration
-- ❌ Higher resource usage
-- ❌ Backup complexity
-
-**Option 2: MySQL/MariaDB**
-- ✅ Widely supported
-- ✅ Good performance
-- ❌ Still requires separate service
-- ❌ Configuration overhead
-- ❌ More complex backups
-
-**Option 3: SQLite**
-- ✅ Zero configuration
-- ✅ Single file database
-- ✅ Easy backups (just copy file)
-- ✅ Low resource usage
-- ✅ No separate service needed
-- ✅ ACID compliant
-- ❌ Not ideal for very high concurrency
-- ❌ Single writer limitation
-
-### SQLite in production
-
-**Addressing Concerns:**
-
-"SQLite isn't for production" - This is outdated thinking.
-
-Modern SQLite is used in production by:
-- Chrome (bookmarks, history)
-- Firefox (user data)
-- Android (system databases)
-- macOS (system services)
-- Dropbox (client metadata)
-
-**SQLite is appropriate when:**
-- Read-heavy workload ✓
-- Single server deployment ✓
-- Moderate concurrency ✓
-- Need simplicity ✓
-
-**SQLite limitations we accept:**
-- Single writer (Cinephage queues writes)
-- No built-in replication (backup strategy handles this)
-- Not for distributed systems (Cinephage is single-node)
-
-### Our decision
-
-SQLite provides the best balance for Cinephage's use case:
-- Simpler deployment
-- Easier backups
-- Lower resources
-- Sufficient performance for home/small office use
-
-## Why YAML for Indexers?
-
-### The indexer problem
-
-Indexers (torrent sites, usenet sites) frequently:
-- Change their layout
-- Update their API
-- Add anti-bot measures
-- Block certain user agents
-
-**Traditional Solutions:**
-
-1. **Hardcoded Indexers**
-   - ❌ Requires code updates for every change
-   - ❌ Slow to adapt
-   - ❌ Users must wait for new release
-
-2. **JavaScript/CSS Selectors**
-   - ✅ More flexible
-   - ❌ Still requires app updates
-   - ❌ Complex to write
-
-3. **Cardigann YAML**
-   - ✅ User-updatable
-   - ✅ Community-maintained
-   - ✅ No code changes needed
-
-### YAML indexer definitions
-
-Cinephage uses YAML-based indexer definitions inspired by Cardigann:
-
-```yaml
-name: Example Tracker
-description: A private tracker
-language: en
-protocol: torrent
-
-settings:
-  - name: username
-    type: text
-    label: Username
-  - name: password
-    type: password
-    label: Password
-
-search:
-  paths:
-    - path: /search
-  inputs:
-    q: "{{ .Keywords }}"
-    category: "{{ .Categories }}"
-
-results:
-  selector: table.torrents tr
-  fields:
-    title:
-      selector: td.name a
-    download:
-      selector: td.download a
-      attribute: href
-    seeders:
-      selector: td.seeders
-    leechers:
-      selector: td.leechers
-```
-
-**Benefits:**
-
-| Benefit | Description |
-|---------|-------------|
-| **Community** | Users can create and share definitions |
-| **Rapid Updates** | Update indexer without app update |
-| **Version Control** | Track changes to indexers |
-| **Flexibility** | Support for complex login flows |
-| **Safety** | Sandboxed execution |
-
-### Trade-offs
-
-**Advantages:**
-- ✅ User can fix broken indexers immediately
-- ✅ Community contributions
-- ✅ No waiting for app updates
-- ✅ Supports custom/private indexers
-
-**Considerations:**
-- ⚠️ Requires learning YAML format
-- ⚠️ Complex sites may need complex definitions
-- ⚠️ Some sites need custom handling
-
-**Our Decision:**
-The flexibility and community aspect of YAML indexers outweigh the complexity. Most users use built-in definitions and never touch YAML.
-
-## Why TypeScript/Svelte?
-
-### Technology stack choices
-
-**Backend: TypeScript/Node.js**
-
-Considered alternatives:
-- **Python** - Familiar, but single-threaded
-- **Go** - Fast, but less ecosystem for media management
-- **Rust** - Fast, but steeper learning curve
-- **TypeScript** - Good balance of speed and productivity
-
-**Why TypeScript:**
-- ✅ Type safety catches bugs early
-- ✅ Excellent async/await support
-- ✅ Huge npm ecosystem
-- ✅ Full-stack TypeScript possible
-- ✅ Good performance with modern V8
-- ✅ Easy to hire/contract developers
-
-**Frontend: Svelte 5**
-
-Considered alternatives:
-- **React** - Popular, but boilerplate-heavy
-- **Vue** - Good, but less community momentum
-- **Svelte** - Compiles to efficient JS, less code
-- **Angular** - Too heavy for this use case
-
-**Why Svelte 5:**
-- ✅ Less code to write (no virtual DOM overhead)
-- ✅ Excellent performance
-- ✅ Built-in state management
-- ✅ Modern runes-based reactivity
-- ✅ Great developer experience
-- ✅ Growing ecosystem
-
-### Trade-offs
-
-**TypeScript Advantages:**
-- Type safety
-- Great tooling (VS Code)
-- Strong ecosystem
-- Good async support
-
-**TypeScript Considerations:**
-- Build step required
-- npm dependency complexity
-- Memory usage (V8)
-
-**Our Decision:**
-TypeScript + Svelte provides the best balance of developer productivity, performance, and maintainability for a project of this scope.
-
-## Why No Built-in VPN?
-
-### The VPN question
-
-Users often ask: "Why doesn't Cinephage include VPN/proxy support?"
-
-**Arguments for Built-in VPN:**
-- ✅ One-click privacy
-- ✅ Easier setup
-- ✅ App-level control
-
-**Arguments Against:**
-- ❌ Significant complexity
-- ❌ VPN protocols constantly evolving
-- ❌ Licensing/legal issues
-- ❌ Better handled at system level
-- ❌ Container/VPN integration is messy
-
-### Recommended approach
-
-**Use System-Level VPN:**
-
-```yaml
-# Docker Compose with VPN container
-version: '3'
-services:
-  gluetun:  # VPN container
-    image: qmcgaw/gluetun
-    cap_add:
-      - NET_ADMIN
-    environment:
-      - VPN_SERVICE_PROVIDER=mullvad
-      - VPN_TYPE=wireguard
-      - WIREGUARD_PRIVATE_KEY=...
-    networks:
-      - vpn-network
-
-  cinephage:
-    image: cinephage/cinephage:latest
-    network_mode: service:gluetun
-    depends_on:
-      - gluetun
-```
-
-**Benefits of This Approach:**
-- ✅ VPN container maintained by VPN specialists
-- ✅ Supports all VPN providers
-- ✅ Easy to swap VPN providers
-- ✅ Clean separation of concerns
-- ✅ No VPN code in Cinephage to maintain
-
-**Our Decision:**
-VPN functionality is better handled by dedicated VPN containers. This keeps Cinephage focused on media management while giving users maximum flexibility.
-
-## Why Docker-First?
-
-### Deployment options
-
-**Native Installation:**
-- ✅ Maximum performance
-- ✅ No container overhead
-- ❌ Complex dependency management
-- ❌ Platform-specific issues
-- ❌ Harder to support
-
-**Docker Installation:**
-- ✅ Consistent environment
-- ✅ Easy deployment
-- ✅ Simple updates
-- ✅ Isolated dependencies
-- ✅ Better supportability
-- ❌ Small overhead (minimal)
-
-### Docker benefits for Cinephage
-
-**For Users:**
-- One command to install
-- Consistent across all platforms
-- Easy updates (pull new image)
-- Clean removal
-- Volume mounts for persistence
-
-**For Development:**
-- Consistent development environment
-- Easy CI/CD integration
-- Reproducible builds
-- Version pinning
-
-**For Support:**
-- Same environment for all users
-- No "works on my machine"
-- Clear separation of app/data
-- Easy log collection
-
-### Trade-offs
-
-**Docker Advantages:**
-- Simpler deployment
-- Consistent environment
-- Better support
-- Easier backups
-
-**Docker Considerations:**
-- Requires Docker knowledge
-- Volume mount complexity
-- Networking considerations
-- Small resource overhead (~50MB)
-
-**Our Decision:**
-Docker-first approach with native installation as secondary option. Docker solves 95% of deployment issues and provides the best user experience.
-
-## Why GPL-3.0 License?
-
-### License philosophy
-
-Cinephage is licensed under GPL-3.0 (GNU General Public License v3.0).
-
-**GPL-3.0 Requirements:**
-- ✅ Free to use
-- ✅ Free to modify
-- ✅ Free to distribute
-- ❌ Must share source code if distributed
-- ❌ Derivative works must be GPL
-- ❌ Can't be made proprietary
-
-### Why not mit/apache?
-
-**MIT/Apache Permits:**
-- ✅ Commercial use
-- ✅ Private modification
-- ✅ Can be made proprietary
-
-**Concerns:**
-- Commercial entities could take code private
-- Community contributions could be locked away
-- "Open core" model fragmentation
-
-### Why gpl-3.0?
-
-**Protects the Community:**
-- Ensures Cinephage stays open source
-- Prevents proprietary forks
-- Encourages contribution back
-- Aligns with user interests
-
-**Philosophy:**
-Media management tools should be free and open. Users shouldn't be locked into paid services or proprietary software.
-
-**Trade-off:**
-- Some commercial users may avoid GPL
-- But aligns with project values
-
-**Our Decision:**
-GPL-3.0 protects the open-source nature of Cinephage and ensures it remains free for the community forever.
-
-## Design Principles Summary
-
-### Core principles
-
-1. **Simplicity First**
-   - One unified application
-   - SQLite for straightforward data management
-   - Docker for easy deployment
-
-2. **User Empowerment**
-   - YAML indexers users can modify
-   - Open source (GPL-3.0)
-   - Extensive configuration options
-
-3. **Pragmatic Performance**
-   - Good enough performance for 99% of users
-   - Don't over-engineer for edge cases
-   - Optimize for common operations
-
-4. **Community Focus**
-   - Open source encourages contributions
-   - YAML indexers enable community definitions
-   - GPL protects user freedoms
-
-5. **Modern Stack**
-   - TypeScript for type safety
-   - Svelte for performance
-   - Docker for deployment
-   - Current best practices
-
-### Trade-offs we accept
-
-| Decision | Trade-off | Why It's Worth It |
-|----------|-----------|-------------------|
-| Single app | Can't upgrade components separately | Simplicity wins |
-| SQLite | Single writer limitation | Simplicity wins |
-| GPL-3.0 | Commercial restrictions | Freedom wins |
-| Docker-first | Requires Docker knowledge | Consistency wins |
-| No built-in VPN | Users must configure separately | Separation of concerns |
-| YAML indexers | Learning curve | Flexibility wins |
-
-## Future Considerations
-
-### Potential changes
-
-**Under Evaluation:**
-- PostgreSQL option for very large libraries (100K+ items)
-- Plugin system for extensibility
-- API for third-party integrations
-- Multi-user support enhancements
-
-**Not Planned:**
-- Built-in VPN (use system-level)
-- Native apps (PWA works well)
-- Cloud hosting (self-hosted only)
-- Premium/enterprise version (stays open source)
-
-## Conclusion
-
-Every design decision in Cinephage balances:
-- **Simplicity vs. Power**
-- **Flexibility vs. Complexity**
-- **Performance vs. Resources**
-- **Features vs. Maintainability**
-
-Our choices reflect a focus on:
-1. Making media management accessible
-2. Keeping the stack simple and maintainable
-3. Empowering users with open source
-4. Prioritizing the common use cases
-
-These decisions serve Cinephage's goal of being a simple, effective self-hosted media management solution.
-
-## See Also
-
-- [Architecture](architecture) - System architecture details
-- [Concepts](concepts) - Core concepts explained
-- [Workers and Tasks](workers-and-tasks) - Background processing
-- [Contributing](https://github.com/cinephage/cinephage/blob/main/CONTRIBUTING.md) - Get involved
+Every architecture is a set of bets about where complexity belongs. These are the ones this codebase makes visibly, what they buy, and where they cost you.
+
+## One SQLite file
+
+**The decision:** the entire application state lives in one SQLite database, opened through `better-sqlite3` and queried through Drizzle.
+
+The evidence is in `src/lib/server/db/connection.ts`. One connection is created lazily and shared by Drizzle and the auth layer, because they used to open separate connections with different pragmas and could silently split into two databases when `AUTH_DATABASE_URL` and `DATA_DIR` disagreed. The pragmas are chosen for a single-writer workload: WAL journalling, `synchronous=NORMAL`, a 5 s busy timeout, a 32 MB page cache, foreign keys on. The file and its WAL companions are chmodded to `0600` on every open.
+
+**What it buys**
+
+- No database server to run, expose or back up separately. A backup is a file copy, which is why `DbBackupService` can take a pre-update snapshot before migrations run.
+- Transactions are cheap and synchronous, which is what makes the atomic claim patterns elsewhere in the code possible without extra machinery.
+- The whole app is one directory (`DATA_DIR`, default `./data`) you can move between hosts.
+
+**What it costs**
+
+- One writer. Concurrent writes serialise; a long transaction blocks every other write for up to the busy timeout.
+- `better-sqlite3` is synchronous, so a slow query blocks the event loop for everyone, including HTTP requests. The code compensates by keeping statements short and by yielding between items in long jobs, not by threading.
+- No horizontal scaling. Two instances against one file would both run schedulers.
+- Maintenance is real: the database initialisation path (run by the first HTTP request, not at process boot) runs an incremental vacuum every time and a one-time full `VACUUM` to switch `auto_vacuum` mode. That `VACUUM` is deliberately wrapped in a try/catch, because on a constrained host it can fail and previously left the app unstartable.
+
+**When it hurts:** large libraries during a full metadata refresh, or a host with slow storage. Both show up as request latency, not as database errors.
+
+## One process, one container
+
+**The decision:** the web server, the API, the schedulers and the workers all run in one Node process. `docker-compose.yaml` defines exactly one service.
+
+`server.js` starts adapter-node's server and nothing else. Background services are registered with `ServiceManager` and started in-process by `initializer.ts`. Worker concurrency is capped by counters in `WorkerManager`, not by a pool of processes. Shutdown is a single handler that stops services, checkpoints the WAL and closes the connection.
+
+**What it buys**
+
+- No IPC, no shared cache invalidation, no serialisation boundary. A scheduler can call the same singleton the request path uses.
+- Deployment is one image and one volume. There is no "did you start the worker?" class of misconfiguration.
+- Resource limits are one container's limits, which is what most self-hosters actually want to reason about.
+
+**What it costs**
+
+- A long import competes with page loads for the same event loop.
+- A crash takes the scheduler with it. Recovery depends on state being in the database, not in memory — which is why queue rows, pending releases, acquisition intents and library jobs are all persisted.
+- You cannot scale the API separately from the workers, and you cannot run a second copy for redundancy.
+
+## The database is the queue
+
+**The decision:** durable work is a row, not a message. There is no Redis, no RabbitMQ, no job server.
+
+| Work | Table | Claim mechanism |
+|---|---|---|
+| Library scans, imports, matches | `library_jobs`, `library_job_items` | atomic select plus guarded update in `claimNextJob()` |
+| Downloads in flight | `download_queue` | unique hash handling and status transitions |
+| Delayed grabs | `pending_releases` | `process_at` timestamp, swept by a task |
+| Acquisition exclusivity | `acquisition_intents`, `acquisition_reservations` | partial unique indexes on target keys |
+| Task runs | `task_history` | single-flight set in `TaskHistoryService` |
+| Removed downloads | `download_queue_tombstones` | suppression window so a removed item is not re-added |
+
+`LibraryJobWorker` is explicit about why: the claim runs as one synchronous select-and-update, so two worker loops cannot take the same job. `AcquisitionService` goes further and enforces slot exclusivity in SQL rather than with an in-process lock, so it holds across restarts, concurrent tasks and every entry point.
+
+**What it buys**
+
+- Restart safety without a broker. A crash leaves rows in `queued` or `running`, and recovery is a query.
+- Everything is inspectable with `sqlite3` and visible in the UI, because it is the same data the UI reads.
+- Exclusivity is a database constraint, not a convention that one code path can forget.
+
+**What it costs**
+
+- Latency is poll-based. The library job loop waits a second when idle; the scheduler ticks every 30 seconds. Nothing is pushed the instant work appears.
+- Polling has to be cheap, so claims and their indexes are written carefully.
+- A stuck `running` row needs a recovery path. The code has one for imports (`import_operations`) and for queue items, but it is per-subsystem, not a general lease framework.
+
+## Kind-specific tables with a shared spine
+
+**The decision:** movies, series and music each get their own tables, and a `media_items` row exists only for kinds that have no tree of their own.
+
+The schema comment on `media_items` is the clearest statement of the trade-off in the codebase: albums are its first client, and cross-cutting tables (`download_queue`, `requests`, monitoring) reach an album through `media_item_id` "instead of growing another nullable FK pair per kind". Movies and series keep their own trees. `kind` is deliberately unconstrained, with the note that adding a value "must not be a table rebuild (that is the trap the five `media_type` CHECKs already set)".
+
+**What it buys**
+
+- Real foreign keys and real column types per kind. `episodes` can require `season_id`; `albums` can key on a MusicBrainz ID; neither pays for the other's columns.
+- Queries for one kind stay simple and indexed, which matters when a library page reads tens of thousands of rows.
+- New kinds do not require migrating existing tables.
+
+**What it costs**
+
+- Cross-kind features become unions or joins. "Search everything" is not one query.
+- Two conventions coexist: `movieId`/`seriesId` columns and a `mediaItemId` spine. Every new cross-cutting table has to decide which to use.
+- The comment admits the end state: movies and series are meant to be backfilled onto the spine eventually. That has not happened, so the mixed model is the current one.
+
+## An embedded browser instead of a proxy container
+
+**The decision:** Cloudflare and DDoS-Guard challenges are solved by a headless browser inside the app, not by an external FlareSolverr.
+
+`CaptchaSolver` drives Camoucat (the project was renamed from Camoufox), a hardened Firefox build, and the app provisions and updates it in the background once services start; the `CAMOUFOX_*` environment variable names stay for compatibility. Session cookies are persisted per indexer in `indexer_status`, so a solved challenge is reused rather than re-solved.
+
+**What it buys**
+
+- One less container and one less integration to configure. There is no solver URL to point at.
+- Cookies can be stored and reused per indexer, which a stateless solver proxy cannot do as naturally.
+
+**What it costs**
+
+- Memory. Each browser is a full Firefox process; the app hard-caps concurrency (`CAPTCHA_MAX_BROWSERS`, default 2, minimum 1) and `docker-compose.yaml` raises `shm_size` to 256 MB because the default 64 MB crashes it. Proxmox LXC hosts may need the same change at the host level.
+- A cold solve is slow, which is why search timeouts are generous and why timeouts are not counted as indexer failures.
+
+This is a case where the trade-off is clearly stated in the config, not hidden: the environment file tells you to lower the cap on a memory-constrained host.
+
+## YAML indexer definitions
+
+**The decision:** indexers are data, not code. `IndexerManager` describes itself as a "YAML-only architecture".
+
+Definitions live under `data/indexers/definitions` (overridable with `INDEXER_DEFINITIONS_PATH`), declare their capabilities, categories, request templates and response mappings, and are loaded at runtime. Prowlarr and Jackett are not special-cased integrations but sources whose indexers are mirrored into the same `indexers` table, with `upstream_enabled` and `orphaned` tracking when they disappear upstream.
+
+**What it buys**
+
+- A new tracker is a file, not a release. Users can add or fix one without waiting for a build.
+- Capabilities are declarative, so the search layer can decide whether an indexer supports ID search, which episode formats it understands, and which categories it covers, before making a request.
+- The same mechanism covers an internal indexer: `cinephage-stream` is a definition whose query executor reads the local database.
+
+**What it costs**
+
+- A bad definition looks like an application bug. Most "indexer returns nothing" reports are a definition or a category mismatch, which is why the search response reports per-indexer rejections.
+- Behaviour varies by definition, so tests have to cover individual ones rather than one generic path.
+- The capability declaration has to be maintained alongside the site, and a wrong capability silently excludes an indexer from a search type.
+
+## Additive scoring, not quality tiers
+
+**The decision:** a release's quality is the sum of independent format scores, with no cap and no fixed ladder of quality names.
+
+`src/lib/server/scoring/profiles.ts` states the philosophy at the top: "Clean Additive Scoring (0-1000+ scale, no cap)" and "NO combo formats — resolution and source are scored SEPARATELY". A 1080p WEB-DL and a 1080p BluRay differ by the source points alone; a release is never forced into a single named bucket.
+
+**What it buys**
+
+- Any dimension can be tuned without disturbing the others. Custom formats compose into the same sum, so "prefer this group" and "avoid this codec" do not need new tiers.
+- A release that is excellent in one dimension and poor in another gets a proportional score rather than being sorted into a coarse bucket.
+
+**What it costs**
+
+- The numbers are large and only meaningful relative to each other. A profile's `minScore` of `300` says nothing without knowing the format table.
+- Scores from two different profiles are not comparable, which is why indexer allowlists and protocol rules live on the profile rather than globally.
+- Cutoffs stopped being meaningful. A fixed threshold on an unbounded sum was arbitrary, so hard cutoffs were removed and `minScoreIncrement` took over the job of preventing churn. That is a smaller mechanism doing a bigger job, and it is the behaviour most likely to surprise someone arriving from Radarr.
+
+## An arr-compatible API surface
+
+**The decision:** Cinephage answers Radarr and Sonarr-shaped requests under `/api/radarr/api/v3/**` and `/api/sonarr/api/v3/**`, in addition to its own API.
+
+The routes mirror the arr resources — `movie`, `series`, `queue`, `history`, `release`, `command`, `qualityprofile`, `system/status`, `rootfolder`, `manualimport` — so an existing tool can be pointed at Cinephage. Compatibility extends to authentication details: `apikey` is accepted as a query parameter on those routes only, because Seerr-style clients send it that way, and `/api/radarr/ping` is unauthenticated like the real thing.
+
+**What it buys**
+
+- Existing ecosystem tools (request managers, dashboards, automation) work without a Cinephage-specific connector.
+- The mapping forces the internal model to be explicit: every arr field has to be answered from a real column or computed, which is a useful pressure on the schema.
+
+**What it costs**
+
+- Two API shapes to keep consistent as the app changes. A change to queue semantics has to be reflected in both.
+- Credentials in a query string are a real risk, which is why the exception is scoped to those routes and not the general API.
+- Some arr concepts do not map cleanly (`qualityprofile`, `releaseprofile`), so the compatible surface is necessarily approximate.
+
+## What the decisions add up to
+
+| Decision | Buys | Costs | Hurts most when |
+|---|---|---|---|
+| SQLite, one file | Zero-ops storage, cheap transactions, trivial backup | One writer, synchronous queries, no HA | Large libraries, slow disks |
+| One process, one container | No IPC, simple deployment | Shared event loop, no partial scaling | Heavy imports during interactive use |
+| Database as queue | Restart safety, inspectable work, SQL-enforced exclusivity | Poll latency, per-subsystem recovery | Very high grab rates |
+| Kind tables plus spine | Real constraints, indexed queries | Cross-kind joins, two conventions | Cross-media features |
+| Embedded browser | One less container, cookie reuse | Memory, shm requirements | Small hosts, many challenged indexers |
+| YAML definitions | New sites without a build | Definition bugs look like app bugs | Niche trackers |
+| Additive scoring | Tunable, composable | Unintuitive numbers, no natural cutoff | Migrating from tier-based apps |
+| arr-compatible API | Existing tools work | Two surfaces, approximate mapping | When arr semantics diverge |

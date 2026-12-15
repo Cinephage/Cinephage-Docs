@@ -1,501 +1,136 @@
 ---
-title: Key Concepts
-description: Fundamental concepts and terminology used throughout Cinephage
-sidebar_position: 2
-tags: [concepts, terminology, glossary, explanation]
-keywords: [concepts, terminology, Root Folders, monitoring]
+title: Concepts
+description: The vocabulary Cinephage uses, defined as the app implements it, with the table and screen behind each term.
 ---
 
-# Key concepts
+# Concepts
 
-This document explains fundamental concepts and terminology used throughout Cinephage.
+Most support questions are vocabulary problems. "It downloaded but it is not in my library" is a grab that never imported. "The cutoff is met but it keeps upgrading" is an expectation left over from another app. These are the terms as this codebase uses them.
 
-## Core Concepts
+## The short version
 
-### Root Folders
+| Term | One line |
+|---|---|
+| Library | A named scope over a root folder: which files belong to movies, TV or music, and what defaults new items inherit |
+| Indexer | A configured search source, driven by a YAML definition |
+| Release | One candidate a search returned: a title, a size, a protocol, a download link |
+| Grab | The decision to send one release to a download client |
+| Download client | The external program that actually transfers the release |
+| Queue item | A row tracking one grab through the client until it is imported |
+| Import | Moving or linking the finished file into the library and recording it |
+| Quality profile | A named scoring policy; called a scoring profile in the code |
+| Custom format | A named condition set that adds or subtracts score |
+| Monitor | The flag that makes an item eligible for automatic searches |
+| Cutoff | The point at which a file is "good enough", used for upgrade status |
+| Smart list | A saved query or imported list that refreshes its own matches |
+| Request | A household member asking for a title, queued for approval |
+| Media server | Jellyfin, Emby or Plex, notified when files change |
+| Streaming source | A playable remote source used instead of a download |
 
-**Definition:** Physical directories where your media library is stored.
+## Library
 
-**Explanation:**
-Root folders are the foundation of your library organization. When you add media to Cinephage, you specify which root folder to store it in.
+A library is a row in `libraries` that binds a media type (`movie` or `tv`), an optional sub-type (`standard`, `anime`, `custom`), a default root folder, a default quality profile and default monitor/search-on-add flags. `library_root_folders` maps libraries to root folders; `root_folders` holds the paths and their read-only and symlink settings.
 
-**Examples:**
+Libraries are how the same instance can keep a 4K movie library and a 1080p one, or route anime into its own folder with its own defaults. Manage them under [Libraries](/libraries); the per-type pages are [Movies](/libraries/movies), [TV](/libraries/tv) and [Music](/libraries/music).
 
-- `/media/movies` - For movie files
-- `/media/tv` - For TV Shows
-- `/mnt/nas/movies` - Network-attached storage
+## Indexer
 
-**Key Points:**
+An indexer is a row in `indexers` plus a YAML definition. The row holds what is yours: the name, the base URL, priority, enable toggles for automatic and interactive search, credentials (encrypted at rest), and an optional per-indexer rate limit. The definition holds what the site is: how to build a search request, which categories it exposes, how to parse its response.
 
-- Must be accessible by Cinephage (read/write permissions)
-- Should be separate from download folder
-- Can be on local disk, NAS, or cloud mount
-- Multiple Root Folders allowed
+Nothing in the search path is hard-coded per site. `src/lib/server/indexers/IndexerManager.ts` loads definitions from `data/indexers/definitions` (override with `INDEXER_DEFINITIONS_PATH`) and instantiates them. Prowlarr and Jackett can also be attached as sources, and their indexers are mirrored into the same table with `upstream_enabled` and `orphaned` tracking.
 
-**See:** [Configure Download Clients](../guides/configure/download-clients#path-mapping-basics)
+See [Indexers](/integrations/indexers) for setup and [Indexer definitions](/reference/yaml/indexer-definitions) for the format.
 
-### Monitoring
+## Release
 
-**Definition:** The state of actively watching for and downloading content.
+A release is one search result, not a stored download. It carries a title, an indexer, a protocol, a size, seeders where the protocol has them, a publish date and one or more download URLs. Releases only become rows once something happens to them: a grab writes a `download_queue` row, a refused grab candidate is written to `rejected_releases`, and a delayed candidate goes to `pending_releases`.
 
-**Explanation:**
-When an item is "monitored," Cinephage actively searches for it and will download it when available. When "unmonitored," the item is tracked in your library but Cinephage will not search for or download it.
+Release titles are parsed, not trusted. `src/lib/server/indexers/parser/ReleaseParser.ts` extracts resolution, source, codec, audio, HDR formats, release group, edition and episode information from the name.
 
-**Use Cases:**
+## Grab
 
-- **Monitored** - You want Cinephage to find and download this
-- **Unmonitored** - You already have it, or do not want it automatically downloaded
+A grab is the transition from "candidate" to "queued download". `GrabService.grab()` resolves the release's identity (info hash, indexer GUID or provider hash), reserves the target through `acquisition_intents` and `acquisition_reservations`, runs the [grab decision pipeline](/explanation/quality-scoring), and hands the release to the handler for its protocol: torrent, usenet, streaming, NZB streaming or debrid.
 
-**Visual Indicators:**
+A grab can be refused. The pipeline returns a decision with a `rejectionType` such as `not_upgrade`, `below_minimum`, `blocklisted`, `duplicate_hash` or `media_occupied`, and the release is not sent.
 
-- Blue bookmark icon = Monitored
-- Gray bookmark icon = Unmonitored
+## Download client
 
-**Levels of Monitoring:**
+A download client is a row in `download_clients`: qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd, NZBGet, slskd (Soulseek), or a debrid provider (Real-Debrid, TorBox, Debrid-Link, AllDebrid, Premiumize). It stores connection details, a category or save path, optional temp paths for SABnzbd's dual-folder mode, mount mode, and health tracking columns.
 
-- Movie level - Entire movie
-- Series level - All episodes in series
-- Season level - Specific season
-- Episode level - Individual episode
+Clients are the only part of the pipeline Cinephage does not implement itself. If the client is unreachable the grab fails and the failure is recorded. Queue rows track `import_attempts`, and monitoring searches stop retrying an item after five consecutive failures (`DEFAULT_MAX_CONSECUTIVE_FAILURES`).
 
-### Quality Profiles
+## Queue item
 
-**Definition:** Rules that determine which releases to download and when to upgrade.
+A queue item is a row in `download_queue`. It records which client holds the download, the client-side ID, the hash, the title, the indexer, the protocol, the linked movie/series/episodes, progress, status and the import outcome. Status runs through `queued`, `downloading`, `paused`, `completed`, `postprocessing`, `importing`, `imported`, `failed`, `seeding` and `removed`.
 
-**Explanation:**
-Quality profiles define your preferences for video quality. They include:
+The queue is not the client's queue. It is Cinephage's record of what it asked for, reconciled against the client on every poll.
 
-- Preferred qualities (4K, 1080p, 720p)
-- Upgrade behavior
-- Cutoff quality (when to stop upgrading)
+## Import
 
-**Example Profile Flow:**
+An import is the step that puts bytes in your library: choose the destination path from the naming settings, copy, hardlink, move or symlink the file, probe it with ffprobe, record it in `movie_files` or `episode_files`, and write sidecars if configured. `import_operations` journals each multi-step import so a crash mid-way can be recovered instead of leaving a half-imported item.
 
-```
-Initial download: 720p HDTV
-Better found: 1080p WEB-DL (upgrade)
-Better found: 1080p BluRay (upgrade)
-Cutoff reached: Stop upgrading
-```
+Import is separate from download on purpose. A completed download that cannot be matched to a movie or episode stays visible under [Unmatched](/libraries/unmatched) rather than being dumped into a folder.
 
-**Built-in Profiles:**
+## Quality profile
 
-- **Quality** - Maximum quality (4K HDR)
-- **Balanced** - Good quality/size balance (1080p)
-- **Compact** - Smaller files (720p)
-- **Streamer** - Streaming-optimized (HEVC)
+A quality profile — `scoring_profiles` in the database, "Profiles" under **Settings → Library & Storage → Quality Settings** — is the policy that turns a release into a score and a decision. It carries `upgradesAllowed`, `minScore`, `minScoreIncrement`, `upgradeUntilScore`, `preventDowngrades`, resolution bounds, allowed sources and protocols, size limits, and a map of format IDs to points.
 
-**See:** [Set Up Quality Profiles](../guides/configure/quality/quality-profiles)
+Five profiles ship built in: Quality, Balanced, Compact, Anime and Streamer. They are seeded on first start and marked `is_built_in`. See [Quality profiles](/quality/quality-profiles) and [Scoring](/quality/scoring).
 
-### Custom Formats
+## Custom format
 
-**Definition:** User-defined rules that add or subtract score from releases.
+A custom format is a row in `custom_formats`: a name, a category, and a list of conditions matched against parsed release attributes. Formats are what profiles assign points to, so "prefer x265" or "avoid this release group" is expressed as a format plus a score, not as a checkbox.
 
-**Explanation:**
-Custom formats let you define specific preferences beyond basic quality profiles. They match release names against patterns and adjust the score accordingly.
+The format registry merges built-in formats with enabled custom formats at runtime, and the merged list is what scoring matches against. See [Custom formats](/quality/custom-formats).
 
-**Examples:**
+## Scoring
 
-- Boost x265/HEVC releases (+20 points)
-- Block CAM/TS releases (-1000 points)
-- Prefer specific release groups (+15 points)
+A score is an integer sum. Every matched format contributes its configured points, positive or negative, and the total is compared against `minScore` and against the existing file's score. There is no cap and no normalisation: the numbers in a profile are relative to each other.
 
-**Scoring Impact:**
+`BANNED_SCORE` is `-999999`. A format scored at or below it bans the release outright rather than merely lowering its total.
 
-- Positive scores increase likelihood of selection
-- Negative scores decrease likelihood
-- Very negative scores (-1000+) effectively block
+## Monitor
 
-**See:** [Custom Formats in Quality Profiles](../guides/configure/quality/quality-profiles#part-4-custom-formats)
+Monitoring is a per-item boolean (`monitored` on `movies`, `series`, `seasons`, `episodes`, `artists`, `albums`, `media_items`). It does not download anything by itself; it makes the item eligible for the automatic search tasks.
 
-### Cutoff
+The distinction matters for the [Calendar](/libraries/calendar): the calendar is empty until series and episodes are monitored, because there is nothing scheduled to show.
 
-**Definition:** The quality threshold where upgrades stop.
+## Cutoff
 
-**Explanation:**
-The cutoff prevents endless upgrading. Once a release reaches the cutoff quality, Cinephage will not upgrade it further, even if "better" releases appear.
+Cutoff is the score at which a file is considered good enough, stored as `upgrade_until_score` on the profile. In this version it is informational: hard cutoffs have been removed, and a profile with upgrades enabled will keep searching for better releases regardless of the current score. What prevents pointless churn is `minScoreIncrement`, which requires a candidate to beat the existing file by a margin.
 
-**Why Use Cutoffs:**
+So the "Cutoff Unmet" task means "items that have a file and whose profile allows upgrades", not "items below a numeric threshold". [Quality scoring](/explanation/quality-scoring) has the detail.
 
-- Prevents storage waste from frequent upgrades
-- Reduces bandwidth usage
-- Avoids re-downloading for minor improvements
+## Smart list
 
-**Setting Cutoffs:**
+A smart list is a row in `smart_lists` holding a media type, a list source (TMDB discover filters by default; also external JSON or Trakt lists, manual/CSV imports, music playlists or MusicBrainz new releases), a refresh interval and an auto-add policy. Refresh writes the current matches to `smart_list_items`, and the list can add matches to the library automatically.
 
-- Quality profile: "Cutoff: 1080p BluRay"
-- Once 1080p BluRay downloaded, no more upgrades
-- Even if 4K becomes available
+Smart lists are stored filters, not stored titles. Nothing is added to a library until the list is refreshed and, if auto-add is on, the item passes the library's own rules. See [Smart lists](/libraries/smart-lists).
 
-### Indexers
+## Request
 
-**Definition:** Sources that provide information about available media releases.
+A request is a row in `requests`: a title a non-admin user asked for, with a status, an optional season or episode scope, and a link to the library row created on approval. `user_request_settings` holds quotas and approval policy.
 
-**Explanation:**
-Indexers are how Cinephage discovers what media is available for download. They search across torrent trackers, usenet sites, and streaming providers.
+Requests are a separate workflow from monitoring. Approval is what creates or re-monitors the library item; the request then tracks whether that item became available. See [Requests](/libraries/requests).
 
-**Types:**
+## Media server
 
-- **Torrent** - BitTorrent trackers
-- **Usenet** - NNTP indexers (Newznab)
-- **Streaming** - Direct streaming sources
+A media server is a row in `media_browser_servers`: Jellyfin, Emby or Plex, with a host, an encrypted API key, path mappings, and per-event toggles for import, upgrade, rename and delete. When a file changes, `MediaBrowserNotifier` queues a library update so the server rescans that path instead of the whole library.
 
-**Configuration:**
+Plex, Jellyfin and Emby accounts can also be linked to Cinephage users for sign-in (Plex, Jellyfin and Emby sign-in). See [Media servers](/integrations/media-servers).
 
-- Added via YAML definitions
-- Priority levels (search order)
-- Category filtering (movies vs TV)
-- Authentication (API keys, cookies)
+## Streaming source
 
-**See:** [Configure Indexers](../guides/configure/indexers)
+A streaming source is a playable remote file used in place of a download. Two things carry this name:
 
-### Download clients
+- The Cinephage Streaming provider, exposed as an internal indexer (`cinephage-stream`) whose results are played through the streaming routes rather than downloaded.
+- Your own Live TV and IPTV accounts in `livetv_accounts`, which feed channels and EPG but are not part of the movie/TV download pipeline.
 
-**Definition:** Applications that actually download the media files.
+In the library, a streaming item is a `.strm` file pointing at a Cinephage URL. Media servers play it like any other file; Cinephage resolves and proxies the bytes. See [Streaming](/integrations/streaming).
 
-**Explanation:**
-While Cinephage finds and selects releases, download clients handle the actual downloading. Cinephage monitors these clients and imports completed downloads.
+## Related terms
 
-**Supported Clients:**
-
-- **Torrent:** qBittorrent, Transmission, Deluge, rTorrent, aria2
-- **Usenet:** SABnzbd, NZBGet
-
-**Integration:**
-
-- Cinephage sends releases to download client
-- Monitors download progress
-- Imports completed files
-- Organizes into library structure
-
-**See:** [Configure Download Clients](../guides/configure/download-clients)
-
-## Library Management Concepts
-
-### Library scanning
-
-**Definition:** The process of detecting and importing existing media files.
-
-**Explanation:**
-Scanning discovers files already on your disk and adds them to Cinephage's database. It matches files to TMDB entries and extracts metadata.
-
-**Scan Types:**
-
-- **Full Scan** - Entire library
-- **Partial Scan** - Specific folder
-- **Real-time** - File system watching
-- **Scheduled** - Periodic automatic scans
-
-### Matching
-
-**Definition:** Associating a file with the correct movie or TV episode.
-
-**Explanation:**
-When scanning or importing, Cinephage must determine what movie/episode a file represents. This is done through multiple methods:
-
-**Matching Methods:**
-
-1. **External IDs** - Most reliable (e.g., `{tmdb-27205}`)
-2. **Folder names** - Movie name with year
-3. **File names** - Parsed from filename
-4. **Manual** - User selects correct match
-
-**File Naming for Best Matching:**
-
-```
-Inception (2010)/Inception (2010) 1080p.mkv
-Breaking Bad/Season 01/Breaking Bad - S01E01.mkv
-```
-
-### Unmatched files
-
-**Definition:** Files that could not be automatically matched to TMDB entries.
-
-**Explanation:**
-When scanning cannot determine what a file is, it goes to the Unmatched Files queue for manual intervention.
-
-**Common Causes:**
-
-- Obscure or foreign titles
-- Very new releases not in TMDB
-- Poor file naming
-- Corrupted or mislabeled files
-
-**Resolution:**
-
-- Manually match to correct title
-- Delete if unwanted
-- Rename file and rescan
-
-## Download Concepts
-
-### Queue
-
-**Definition:** Active downloads currently in progress.
-
-**Explanation:**
-The queue shows all downloads currently being handled by your download client. Cinephage monitors this queue and imports completed items.
-
-**Queue States:**
-
-- **Downloading** - In progress
-- **Paused** - Manually paused
-- **Completed** - Download done, awaiting import
-- **Failed** - Download error
-
-### History
-
-**Definition:** Record of all past download operations.
-
-**Explanation:**
-History tracks everything that has been downloaded, imported, upgraded, or failed. It provides an audit trail of your library's growth.
-
-**History Types:**
-
-- **Grab** - Release sent to download client
-- **Import** - File imported to library
-- **Upgrade** - Replaced with better quality
-- **Fail** - Download or import failure
-
-### Blocklist
-
-**Definition:** Releases that should not be downloaded again.
-
-**Explanation:**
-When a release fails repeatedly, it is added to the blocklist. Cinephage will not attempt to download blocklisted releases again.
-
-**Auto-Blocklist Triggers:**
-
-- Failed download
-- Failed import (corrupt file)
-- Hash mismatch
-- User manually blocked
-
-**Management:**
-
-- View in Activity > Blocklist
-- Remove if you want to retry
-- Permanent until removed
-
-### Upgrades
-
-**Definition:** Replacing an existing file with a higher-quality version.
-
-**Explanation:**
-When a better quality release becomes available, Cinephage can automatically upgrade your existing file.
-
-**Upgrade Criteria:**
-
-- Must be monitored
-- New release must score higher
-- Must not exceed cutoff
-- Must pass custom format checks
-
-**Upgrade Process:**
-
-1. Better release found
-2. Download new release
-3. Import new file
-4. Replace old file
-5. Old file deleted (if enabled)
-
-## Search Concepts
-
-### Automatic search
-
-**Definition:** Background process that searches for monitored content.
-
-**Explanation:**
-Automatic search runs on a schedule (each monitoring task has its own configurable interval - missing content search defaults to daily) and searches for:
-
-- Missing monitored items
-- Upgrade opportunities
-- New episodes (TV)
-
-**Trigger Conditions:**
-
-- Item is monitored
-- Monitoring task is enabled
-- Interval time elapsed
-- Indexers available
-
-### Manual search
-
-**Definition:** User-initiated search on specific item.
-
-**Explanation:**
-Manual search lets you see all available releases and choose specific ones. It is useful for:
-
-- Immediate needs
-- Selecting specific releases
-- Bypassing automatic selection
-- Testing indexer configuration
-
-### Scoring
-
-**Definition:** Numerical evaluation of release quality.
-
-**Explanation:**
-Each release receives a score based on multiple factors. Higher scores indicate better matches for your quality profile.
-
-**Scoring Factors:**
-
-- Resolution (4K, 1080p, 720p)
-- Source (BluRay, WEB-DL, HDTV)
-- Codec (x265, x264, AV1)
-- Audio (Atmos, DTS-HD, AAC)
-- HDR format (Dolby Vision, HDR10)
-- Custom formats
-
-**Score Example (using the built-in Quality profile's point values):**
-
-```
-Resolution (1080p): 200
-Source (BluRay): +200
-Codec (x265): +30
-Audio (DTS-HD MA): +140
-Custom (Trusted group): +10
-Total: 580
-```
-
-Point values are not fixed system-wide - each quality profile assigns its own score to every matched attribute, so the same release can score differently under different profiles.
-
-## Subtitle Concepts
-
-### Language profiles
-
-**Definition:** Preferences for subtitle languages.
-
-**Explanation:**
-Language profiles define which languages you want subtitles in and whether they are required or optional.
-
-**Profile Options:**
-
-- **Required** - Must have this language
-- **Cutoff** - Stop searching once found
-- **Upgrade** - Continue searching for better match
-
-**Example Profile:**
-
-```
-1. English (Required, Cutoff)
-2. Spanish (Optional, Upgrade)
-```
-
-### Subtitle scoring
-
-**Definition:** Quality assessment of subtitle matches.
-
-**Explanation:**
-Subtitles are scored based on how well they match your media file:
-
-**Scoring Factors:**
-
-- **Hash match** - Exact file match (best)
-- **Filename match** - Same release name
-- **Metadata match** - Title/year/episode
-- **Uploader reputation**
-
-## Advanced Concepts
-
-### Smart Lists
-
-**Definition:** Dynamic lists that automatically populate based on criteria.
-
-**Explanation:**
-Smart Lists use TMDB queries to automatically find content matching your criteria. They can auto-add items to your library.
-
-**Use Cases:**
-
-- "All 2024 movies rated 7.5+"
-- "Action movies with Dwayne Johnson"
-- "Movies from my IMDb watchlist"
-
-**Features:**
-
-- TMDB discover integration
-- Auto-refresh on schedule
-- Auto-add to library
-- Import from IMDb lists, JSON URLs, or TMDB lists
-
-### Live TV
-
-**Definition:** Live TV streaming.
-
-**Explanation:**
-Cinephage can manage Live TV subscriptions, organize channels, and provide EPG (Electronic Program Guide) functionality.
-
-**Components:**
-
-- Channel management
-- EPG data
-- Portal scanning (Stalker)
-- M3U playlist support
-- HLS streaming
-
-### NZB Streaming
-
-**Definition:** Direct streaming from usenet without downloading.
-
-**Explanation:**
-Unlike traditional downloading, NZB streaming allows you to watch content directly from usenet servers without saving the entire file first.
-
-**Requirements:**
-
-- NNTP server configuration
-- NZB files
-- Compatible player
-
-**Benefits:**
-
-- No disk space needed
-- Instant playback
-- Selective downloading
-
-### Indexer backoff
-
-**Definition:** Pattern that prevents repeated calls to a failing indexer.
-
-**Explanation:**
-Rather than a classic circuit breaker with open/closed/half-open states, Cinephage tracks each indexer's failure count and applies exponential backoff with jitter: consecutive failures push out the retry time further (starting around a minute, capping around an hour), and Cinephage skips a disabled indexer's requests until that retry time passes. This prevents a single struggling indexer from slowing down or spamming every search.
-
-**Key Points:**
-
-- Backoff is per-indexer, tracked persistently (survives restarts)
-- Delay grows with consecutive failures, up to a cap
-- A small random jitter is added so many indexers don't retry at the exact same moment
-- A successful request resets the failure count
-
-## Glossary
-
-| Term            | Definition                                   |
-| --------------- | -------------------------------------------- |
-| **API Key**     | Authentication token for accessing services  |
-| **Category**    | Content type (movies, TV)                    |
-| **Codec**       | Video compression format (H.264, H.265, AV1) |
-| **CSRF**        | Cross-Site Request Forgery protection        |
-| **EPG**         | Electronic Program Guide (TV listings)       |
-| **HDR**         | High Dynamic Range video                     |
-| **HLS**         | HTTP Live Streaming protocol                 |
-| **Indexer**     | Content source/search provider               |
-| **Library**     | Your media collection in Cinephage           |
-| **Monitoring**  | Active tracking for downloads                |
-| **NZB**         | Usenet binary file format                    |
-| **Priority**    | Search order (lower = higher priority)       |
-| **Protocol**    | Type of indexer (torrent, usenet, streaming) |
-| **Quality**     | Video resolution and characteristics         |
-| **Release**     | Specific version of media file               |
-| **Root Folder** | Base directory for media storage             |
-| **Scan**        | Process of detecting existing files          |
-| **Source**      | Original media (BluRay, WEB-DL, HDTV)        |
-| **Subtitle**    | Text transcription of dialogue               |
-| **TMDB**        | The Movie Database (metadata provider)       |
-| **Tracker**     | Torrent peer coordinator                     |
-| **Upgrade**     | Replacing with better quality                |
-
-## See Also
-
-- [Architecture Overview](architecture)
-- [Quality Scoring](quality-scoring)
-- [Getting Started](/getting-started/) - Installation and setup
-- [How-To Guides](/guides/) - Configuration and usage guides
+- **Blocklist** — releases that must not be grabbed again, with a reason and an expiry. Stored in `blocklist`.
+- **Delay profile** — a hold period before an automatic grab, so a better release can arrive first. Stored in `delay_profiles`, queued in `pending_releases`.
+- **Task** — a scheduled or manual unit of work with its own history. See [Workers and tasks](/explanation/workers-and-tasks).
+- **History** — `download_history` is the durable record of completed, failed and rejected downloads; `monitoring_history` is the per-item result of a monitoring search.

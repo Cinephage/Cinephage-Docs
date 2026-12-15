@@ -327,6 +327,7 @@ function buildCinephageService(s: ResolvedStack, publishHostPorts: boolean): Rec
 		container_name: 'cinephage',
 		restart: 'unless-stopped',
 		init: true,
+		shm_size: '256m',
 		security_opt: ['no-new-privileges:true'],
 		environment: envList({
 			PUID: LINUXSERVER_DEFAULT_PUID,

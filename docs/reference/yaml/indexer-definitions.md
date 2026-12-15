@@ -1,593 +1,260 @@
 ---
-title: Indexer Definitions
-description: YAML format reference for defining custom indexers in Cinephage
-sidebar_position: 1
-tags: [yaml, indexers, torrent, usenet, streaming, reference]
-keywords: [yaml, indexers, torrent, usenet, streaming]
+title: Indexer definitions
+description: "The Cardigann-compatible YAML schema Cinephage parses: required keys, request and response blocks, selectors, filters, login, and categories."
 ---
 
-# YAML indexer definitions
+# Indexer definitions
 
-This reference documents the YAML format for defining custom indexers in Cinephage.
+Every indexer in Cinephage is a YAML file. The format is Cardigann's, the one Prowlarr and Jackett use, so definitions written for those projects usually load unchanged. Cinephage validates each file against a strict schema, then runs it through its own request builder, template engine, selector engine, and filter engine.
 
-## Overview
+## Where definitions live
 
-Cinephage uses a **unified YAML-only indexer architecture**. All indexers are defined entirely through YAML files - no code changes needed to add new indexers. The format is derived from the Cardigann format used by Jackett/Prowlarr community indexer definitions, extended with Cinephage-specific fields for usenet and internal streaming protocols.
+| Path | Purpose |
+|---|---|
+| `data/indexers/definitions/` | Stock definitions, loaded recursively |
+| `INDEXER_DEFINITIONS_PATH` | Overrides the stock directory |
+| `INDEXER_CUSTOM_DEFINITIONS_PATH` | Second directory for your own files; same schema |
 
-### Architecture features
+Both directories are read when the indexer manager first initialises, not at process start. A file that fails validation is logged with its path and the schema issue, and skipped; the rest still load. The loader caches what it read; adding or editing a file requires a restart (there is no reload control in the UI).
 
-- **YAML-only definitions** - All indexer logic in declarative YAML files
-- **Cardigann-compatible core** - `caps`, `login`, `search`, `download` blocks follow the Jackett/Prowlarr definition format
-- **Protocol handlers** - `torrent`, `usenet`, and `streaming` protocols, each with an optional `protocolConfig` block
-- **CSS-selector based scraping** for HTML indexers, or JSON/XML response parsing for API-based ones (Newznab, Torznab)
+Definitions flagged `internal: true` are hidden from the picker and seeded by a subsystem — `cinephage-stream.yaml` is one. Do not add those by hand.
 
-### Protocol support
+## Required keys
 
-| Protocol | `protocol:` value | Notes |
-|----------|---------------------|-------|
-| **Torrent** | `torrent` | HTML scraping (CSS selectors) or Torznab (XML) |
-| **Usenet** | `usenet` | Newznab XML API |
-| **Streaming** | `streaming` | Internal library database queries, or external HTTP APIs |
+| Key | Type | Meaning |
+|---|---|---|
+| `id` | string | Unique identifier, used by indexer rows and migrations |
+| `name` | string | Display name |
+| `links` | string[] | Base URLs; the first builds relative requests |
+| `caps` | object | Categories and supported search modes |
+| `search` | object | How to query and how to parse the response |
 
-## YAML Structure
+Optional keys, with defaults: `description`, `type` (`public`, `semi-private`, `private`; default `public`), `protocol` (`torrent`, `usenet`, `streaming`; default `torrent`), `language` (base tag attached to results), `encoding` (`UTF-8`), `requestdelay` (seconds between requests), `requesttimeout` (30000 ms), `legacylinks`, `followredirect`, `testlinktorrent`, `certificates`, `internal` (`false`), `replaces`, `settings`, `login`, `ratio`, `download`, `features`, `protocolConfig`.
 
-### Root fields
-
-These map directly to the Zod schema in `yamlDefinition.ts` that validates every definition:
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `id` | string | Yes | Unique identifier (filename without `.yaml`, also used as indexer type) |
-| `name` | string | Yes | Display name shown in UI |
-| `description` | string | No | Optional description |
-| `type` | string | No | `public`, `semi-private`, or `private` (default: `public`) |
-| `language` | string | No | Content language, e.g. `en-US` (default: `en-US`) |
-| `encoding` | string | No | Response encoding (default: `UTF-8`) |
-| `protocol` | string | No | `torrent`, `usenet`, or `streaming` (default: `torrent`) |
-| `links` | string[] | Yes | Base URLs for the indexer (first is primary) |
-| `legacylinks` | string[] | No | Deprecated/fallback URLs |
-| `replaces` | string[] | No | Indexer IDs this definition replaces (migration) |
-| `requestdelay` | number | No | Minimum delay between requests (seconds) |
-| `requesttimeout` | number | No | Per-request HTTP timeout in ms (overrides the default 30s) |
-| `followredirect` | boolean | No | Follow HTTP redirects |
-| `testlinktorrent` | boolean | No | Validate `.torrent` download links during testing |
-| `certificates` | string[] | No | Accepted TLS certificate fingerprints |
-| `internal` | boolean | No | Hides the definition from the indexer picker; seeded/owned by a Cinephage subsystem (default: `false`) |
-| `protocolConfig` | object | No | Protocol-specific config - see [Protocol configuration](#protocol-configuration) |
-| `settings` | array | No | User-configurable fields - see [Settings fields](#settings-fields) |
-| `caps` | object | Yes | Search capabilities - see [Capabilities block](#capabilities-block) |
-| `login` | object | No | Authentication configuration - see [Authentication](#authentication) |
-| `ratio` | object | No | Ratio-tracking selector (torrent sites) |
-| `search` | object | Yes | Search request/parsing configuration - see [Search block](#search-block) |
-| `download` | object | No | Download-link resolution - see [Download block](#download-block) |
-
-There is no `enabled`, `priority`, or `categories: [movies, tv]` field at the YAML level - `enabled` and search priority are set per-instance in the UI/database when an indexer is added from a definition, not in the YAML file itself.
-
-### Settings fields
-
-`settings` is an **array** of field definitions (not a plain object), rendered as UI inputs when adding an indexer:
-
-```yaml
-settings:
-  - name: apikey
-    type: password
-    label: API Key
-    required: false
-  - name: downloadlink
-    type: select
-    label: Download link
-    default: 'magnet:'
-    options:
-      'magnet:': Magnet
-      'http://itorrents.org/': iTorrents.org
-```
-
-| Field | Type | Description |
-|-------|------|--------------|
-| `name` | string | Setting key, referenced in templates as `{{ .Config.<name> }}` |
-| `type` | string | `text`, `password`, `checkbox`, `select`, `info`, `info_cookie`, `info_cloudflare`, `info_flaresolverr`, `info_useragent`, `info_category_8000`, or `cardigannCaptcha` |
-| `label` | string | Optional (info types often omit it) |
-| `default` | string \| boolean \| number | Default value |
-| `required` | boolean | Whether the field must be filled in |
-| `options` | object | For `select` type: `{ value: label }` |
-
-## Protocol configuration
-
-### Torrent (`protocolConfig.torrent`)
-
-```yaml
-protocolConfig:
-  torrent:
-    supportsMagnet: true      # default: true
-    supportsInfoHash: true    # default: true
-    freeleechPatterns: ["FREELEECH"]
-    internalPatterns: ["INTERNAL"]
-```
-
-### Usenet (`protocolConfig.usenet`)
-
-```yaml
-protocolConfig:
-  usenet:
-    apiType: newznab           # newznab | spotweb | custom (default: newznab)
-    supportsCategories: true   # default: true
-    defaultApiPath: /api       # default: /api
-    extendedAttributes:
-      - name: size
-        attribute: size
-```
-
-### Streaming (`protocolConfig.streaming`)
-
-```yaml
-protocolConfig:
-  streaming:
-    type: internal          # internal (local DB) | external (HTTP), default: external
-    dataSource: database    # database | http, default: http
-    qualityTiers: ['4k', '1080p', '720p', '480p']
-```
-
-## Capabilities block
-
-`caps` is **required** and describes what the indexer can search for:
+## Capabilities
 
 ```yaml
 caps:
-  categories:
-    '2000': Movies
-    '5000': TV
-  categorymappings:
-    - id: 42
-      cat: Movies/HD
-      desc: 'Movies/HD'
-      default: true
   modes:
     search: [q]
-    movie-search: [q, imdbid, tmdbid]
-    tv-search: [q, imdbid, tvdbid, season, ep]
-  searchFormats:
-    episode: [standard, absolute]
-    movie: [standard]
+    movie-search: [q, imdbid]
+    tv-search: [q, imdbid, season, ep]
+  categories:
+    '2000': Movies
+    '2040': Movies/HD
+  categorymappings:
+    - id: '1080p'
+      cat: '2040'
+    - id: Movies
+      cat: '2000'
+      default: true
 ```
 
-| Field | Description |
-|-------|-------------|
-| `categories` | Map of Newznab category ID (as a string key) to display name |
-| `categorymappings` | Array mapping the indexer's own category IDs to a Newznab `cat` name, with an optional `default: true` |
-| `modes` | Supported search modes and the query parameters each accepts |
-| `allowrawsearch` | Whether raw/unstructured search queries are permitted |
-| `searchFormats.episode` | Preferred episode formats, in order: `standard` (S01E05), `european` (1x05), `compact` (105), `daily` (2024.01.15), `absolute` (125, for anime) |
-| `searchFormats.movie` | Preferred movie formats: `standard`, `yearOnly`, `noYear` |
+`modes` declares which parameters the indexer accepts; a query needing `imdbid` is only sent if the mode lists it. `categories` maps the tracker's own ids to Newznab category names. `categorymappings` maps each tracker-side id to a Newznab category (id or name) and is used both to label results and to translate requested categories into tracker ids; `default: true` marks a mapping as a fallback category when a requested category has no mapping. Unmapped values fall back to `8000` (Other). `resolveCategoryId` accepts a numeric string or a Newznab name such as `Movies/HD`.
 
-## Authentication
+## Search blocks
 
-The `login` block supports several `method` values: `post`, `form`, `cookie`, `get`, `oneurl`, `apikey`, `basic`, `passkey`, `none`.
-
-### Cookie authentication
+`search.paths` is a list of requests, each with `path`, `method`, `inputs`, and an optional `response`. `categories` on a path limits it to searches whose tracker categories match one of those ids or category names (prefix with `!` to exclude); `inheritinputs` merges the top-level `inputs` unless set to `false`; `followredirect` overrides the global setting per path.
 
 ```yaml
-login:
-  method: cookie
-  cookies:
-    - uid={{ .Config.uid }}
-    - pass={{ .Config.pass }}
+search:
+  paths:
+    - path: /api/v2/list_movies.json
+      method: get
+      inputs:
+        query_term: '{{ or .Query.IMDBID .Keywords }}'
+        limit: '50'
+      response:
+        type: json
 ```
 
-### Form login
+`search.inputs` sends values with every path. `$raw` appends a literal query fragment instead of a named parameter, which is how category ids get into a query: `$raw: '{{ range .Categories }}f[]={{ . }}&{{ end }}'`.
+
+`rows` selects the repeating element, `fields` maps each row onto a release:
+
+```yaml
+search:
+  rows:
+    selector: data.movies
+    multiple: torrents
+  fields:
+    title:
+      text: '{{ .Result.title }} ({{ .Result.year }}) {{ .Result.quality }}'
+    download:
+      selector: url
+    date:
+      selector: date_uploaded_unix
+      filters:
+        - name: dateparse
+          args: unix
+```
+
+`rows.selector` is a CSS selector for HTML or a dotted path for JSON. `multiple` iterates a nested array per row — above, one result per torrent inside each movie. `after` skips the first N rows, `dateheaders` reads a date header block, `count` reads a result count, `missingAttributeEqualsNoResults` treats a missing attribute as "no results".
+
+Field names the runtime consumes: `title` (a row without one is dropped), `download`, `details`, `magnet`, `infohash`, `size`, `date`, `seeders`, `leechers`, `grabs`, `category`, `imdbid`, `tmdbid`, `tvdbid`, `rageid`, `downloadvolumefactor`, `uploadvolumefactor`, `minimumratio`, `minimumseedtime`, `description`, `files`. Any other name is still extracted and published as `.Result.<name>`, so a definition can compute intermediate values.
+
+### Selector blocks
+
+Every field is either a string (a selector) or a block:
+
+| Key | Effect |
+|---|---|
+| `selector` | CSS selector, JSON path, or XML selector |
+| `attribute` | Read an attribute instead of text |
+| `text` | Literal text or template, ignoring `selector` |
+| `remove` | Remove matching children before reading |
+| `case` | Map a matched selector or value to another value |
+| `default` | Value when nothing matched |
+| `optional` | A missing value is not an error |
+| `filters` | Filters applied in order to the extracted string |
+
+For XML, a `prefix|attr` form such as `torznab|attr[name='seeders']` is rewritten to the namespaced selector cheerio expects.
+
+## Filters
+
+62 filters are registered. The common ones:
+
+| Filter | Args | Result |
+|---|---|---|
+| `re_replace` | `[pattern, replacement]` | Global regex replace |
+| `replace` | `[from, to]` | Literal replace |
+| `regexp` | pattern | First capture group |
+| `split` | `[separator, index]` | One part; negative counts from the end |
+| `trim`, `trimprefix`, `trimsuffix` | optional chars | Strip whitespace or affixes |
+| `prepend`, `append`, `tolower`, `toupper` | text | Wrap or change case |
+| `dateparse` | layout, `unix`, `unixms` | Normalise a date |
+| `timeago`, `reltime`, `fuzzytime` | none | Relative dates |
+| `parseint`, `parsefloat`, `parsesize` | none | Numbers |
+| `urlencode`, `urldecode`, `htmldecode`, `htmlencode` | none | Encoding |
+| `diacritics`, `validfilename` | optional (`replace` for `diacritics`) | Clean a name |
+| `absoluteurl`, `baseurl`, `pathcombine` | `absoluteurl` uses `.Config.sitelink`; `pathcombine` takes extra segments | Resolve or join URLs |
+| `jsonjoinarray` | `[path, separator]` | Join a JSON array |
+| `coalesce`, `default`, `ifthenelse` | values | Fallbacks |
+| `contains`, `startswith`, `endswith` | value | Original value if it matches, empty otherwise |
+
+An unknown filter is logged and the value passes through unchanged, so one typo never breaks a definition outright.
+
+### Template variables
+
+| Variable | Value |
+|---|---|
+| `.Keywords` | Free-text query, after `keywordsfilters` |
+| `.Query.Type` | `basic`, `movie`, `tv`, `music`, `book` |
+| `.Query.Q` | Raw query string |
+| `.Query.Year`, `.Query.IMDBID`, `.Query.TMDBID`, `.Query.TVDBID`, `.Query.TraktID` | Ids and year when supplied |
+| `.Query.Season`, `.Query.Ep` | Season and episode |
+| `.Query.Episode` | Episode in the preferred format (`S01E02`, `1x02`, `102`, absolute) |
+| `.Query.Episode.Standard`, `.European`, `.Compact`, `.Daily`, `.Absolute` | Every format at once |
+| `.Config.<name>` | A `settings` value, or the built-in `sitelink` |
+| `.Result.<name>` | A previously resolved field in the same row |
+| `.Today.Year` | Current year |
+| `.Query.Categories`, `.DownloadUri` | Ids for `range`; download URL during the download phase |
+
+`caps.searchFormats.episode` and `.movie` decide which format `.Query.Episode` renders.
+
+## Login
 
 ```yaml
 login:
   method: form
-  path: /login.php
-  form: '#loginform'
+  path: /forum/login.php
+  submitpath: /forum/login.php
   inputs:
-    username: '{{ .Config.username }}'
-    password: '{{ .Config.password }}'
-  error:
-    - selector: '.error'
+    login_username: '{{ .Config.username }}'
+    login_password: '{{ .Config.password }}'
   test:
-    path: /
-    selector: '.logout'
+    path: /forum/index.php
+    selector: "a[href*='logout.php']"
 ```
 
-### API key authentication
+| `method` | Behaviour |
+|---|---|
+| `form`, `post`, `get` | Send the `inputs` to `submitpath`, POST or as query parameters |
+| `cookie` | Replay cookies from settings; no request |
+| `oneurl` | Credentials embedded in one URL |
+| `apikey` | Key in a header, query parameter, or both (`apikey.location`) |
+| `basic` | HTTP basic auth from `basic.username` / `basic.password` |
+| `passkey` | URL template containing the passkey |
+| `none` | No login step |
+
+`inputs` are literal templates, `selectorinputs` read values out of the login page, and `getselectorinputs` read them from a GET before submitting. `error` blocks detect a failed login by selector or message; `test` confirms success by finding a selector only a logged-in user sees. Login runs once per indexer, not once per request — concurrent searches share the session instead of racing.
+
+## A real definition
+
+`data/indexers/definitions/yts.yaml`, trimmed:
 
 ```yaml
-login:
-  method: apikey
-  apikey:
-    location: query      # header | query | both (default: query)
-    queryParam: apikey    # default: apikey
-    headerName: X-Api-Key # default: X-Api-Key
-    source: '{{ .Config.apikey }}'
-```
-
-### Passkey authentication (URL-embedded)
-
-```yaml
-login:
-  method: passkey
-  passkey:
-    urlTemplate: '/torrents/rss/{{ .Config.passkey }}'
-```
-
-### Basic HTTP authentication
-
-```yaml
-login:
-  method: basic
-  basic:
-    username: '{{ .Config.username }}'
-    password: '{{ .Config.password }}'
-```
-
-There is no generic `auth: { type: cookie | form }` block at the top level of `settings` - authentication is configured entirely under the root-level `login` block.
-
-## Search block
-
-`search` is **required**. It has an HTTP mode (the default, `type: http`) and a database mode (`type: database`, used by internal streaming indexers).
-
-### HTTP search (torrent/usenet, and external streaming)
-
-```yaml
-search:
-  paths:
-    - path: 'search/{{ .Keywords }}/1/'
-      method: get
-  keywordsfilters:
-    - name: re_replace
-      args: ['\bS(20\d{2})\b', '$1']
-  rows:
-    selector: 'tr:has(a[href^="/torrent/"])'
-  fields:
-    title:
-      selector: td[class^="coll-1"] a[href^="/torrent/"]
-    download:
-      selector: td[class^="coll-1"] a[href^="/torrent/"]
-      attribute: href
-    category:
-      selector: td[class^="coll-1"] a[href^="/sub/"]
-      attribute: href
-      optional: true
-      default: '42'
-    seeders:
-      selector: td[class^="coll-2"]
-    leechers:
-      selector: td[class^="coll-3"]
-    size:
-      selector: td[class^="coll-4"]
-    date:
-      selector: td[class^="coll-date"]
-      optional: true
-      filters:
-        - name: fuzzytime
-```
-
-The result container/fields are under `rows`/`fields`, **not** a `selectors:` block. `fields` is a map of field name to either a `SelectorBlock` object (`selector`, `attribute`, `text`, `default`, `optional`, `filters`, `case`, `remove`) or, for internal use, a plain string. There is no dedicated `magnet`/`torrent` shorthand field - the download URL is extracted via the `download` field (and/or the separate `download` block below) using `selector`/`attribute`.
-
-For JSON/XML APIs (e.g. Newznab), set `response.type`:
-
-```yaml
-search:
-  paths:
-    - path: /api
-      method: get
-      inputs:
-        t: search
-        q: '{{ .Keywords }}'
-        apikey: '{{ .Config.apikey }}'
-  response:
-    type: xml     # json | html | xml
-  rows:
-    selector: rss channel item
-  fields:
-    title:
-      selector: title
-    download:
-      selector: link
-    date:
-      selector: pubDate
-      filters:
-        - name: dateparse
-          args: 'ddd, DD MMM YYYY HH:mm:ss ZZ'
-```
-
-### Template variables
-
-Values inside `path`, `inputs`, and selector `filters` use Go-template-style variables:
-
-| Variable | Description |
-|----------|--------------|
-| `{{ .Keywords }}` | The search query string |
-| `{{ .Query.Season }}`, `{{ .Query.Ep }}` | Season/episode numbers |
-| `{{ .Query.IMDBIDShort }}`, `{{ .Query.TMDBID }}`, `{{ .Query.TVDBID }}` | External IDs |
-| `{{ .Categories }}` | Resolved category list for the request (often used with the `join` template function) |
-| `{{ .Config.<name> }}` | A value from a `settings` field |
-
-### Database search (internal streaming indexers)
-
-```yaml
-search:
-  type: database
-  movieQuery:
-    table: movies
-    conditions:
-      - field: tmdb_id
-        value: '{{ .Query.TMDBID }}'
-    outputMapping:
-      guid: 'stream://movie/{{ .Row.id }}'
-      title: '{{ .Row.title }}'
-      downloadUrl: 'stream://movie/{{ .Row.tmdb_id }}'
-    contentType: movie
-```
-
-`movieQuery`/`tvQuery`/`episodeQuery` each take a `table`, optional `join`, optional `conditions` (WHERE clauses with `field`/`operator`/`value`), and a required `outputMapping` (`guid`, `title`, `downloadUrl` required; `size`, `publishDate`, `commentsUrl`, `quality`, `provider` optional).
-
-## Download block
-
-For sites where the download link must be resolved from a details page (rather than being present directly in the search results):
-
-```yaml
-download:
-  selectors:
-    - selector: 'ul li a[href^="{{ .Config.downloadlink }}"]'
-      attribute: href
-    - selector: 'ul li a[href^="{{ .Config.downloadlink2 }}"]'
-      attribute: href
-  before:
-    path: '{{ .Result.Details }}'
-  infohash:
-    hash:
-      selector: '.infohash'
-```
-
-## Common Newznab categories
-
-| ID | Category |
-|------|-------------|
-| 2000 | Movies |
-| 2010 | Movies/Foreign |
-| 2040 | Movies/HD |
-| 2045 | Movies/UHD |
-| 2050 | Movies/BluRay |
-| 2060 | Movies/3D |
-| 5000 | TV |
-| 5040 | TV/HD |
-| 5045 | TV/UHD |
-| 5070 | TV/Anime |
-| 5080 | TV/Documentary |
-
-The full category table (including Console, Audio, PC, XXX, and Books groups) is defined in `NEWZNAB_CATEGORIES` in Cinephage's source and used to resolve category names like `Movies/Foreign` to their numeric ID.
-
-## Complete Examples
-
-### Example 1: public HTML torrent tracker
-
-Adapted from Cinephage's built-in `1337x.yaml` definition:
-
-```yaml
-id: 1337x
-name: 1337x
-description: A public torrent site that offers verified torrent downloads
-language: en-US
+---
+id: yts
+name: YTS
 type: public
-protocol: torrent
+language: en-US
 encoding: UTF-8
 requestdelay: 2
-
 links:
-  - https://1337x.to/
-
-settings:
-  - name: info_flaresolverr
-    type: info_flaresolverr
-
-caps:
-  categorymappings:
-    - { id: 42, cat: Movies/HD, desc: 'Movies/HD' }
-    - { id: 41, cat: TV/HD, desc: 'TV/HD' }
-  modes:
-    search: [q]
-    tv-search: [q, season, ep]
-    movie-search: [q]
-
-search:
-  paths:
-    - path: 'search/{{ .Keywords }}/1/'
-  rows:
-    selector: 'tr:has(a[href^="/torrent/"])'
-  fields:
-    title:
-      selector: td[class^="coll-1"] a[href^="/torrent/"]
-    download:
-      selector: td[class^="coll-1"] a[href^="/torrent/"]
-      attribute: href
-    seeders:
-      selector: td[class^="coll-2"]
-    leechers:
-      selector: td[class^="coll-3"]
-    size:
-      selector: td[class^="coll-4"]
-    date:
-      selector: td[class^="coll-date"]
-      optional: true
-      filters:
-        - name: fuzzytime
-
-download:
-  selectors:
-    - selector: 'ul li a[href^="magnet:"]'
-      attribute: href
-```
-
-### Example 2: Newznab usenet indexer
-
-Adapted from Cinephage's built-in `newznab.yaml` definition:
-
-```yaml
-id: newznab
-name: Newznab
-description: Connect to any Newznab-compatible usenet indexer API
-type: private
-language: en-US
-encoding: UTF-8
-protocol: usenet
-requestdelay: 0.2
-
-links:
-  - http://localhost/api
-
-settings:
-  - name: apikey
-    type: password
-    label: API Key
-    required: false
-
+  - https://yts.lt
 caps:
   modes:
     search: [q]
-    movie-search: [q, imdbid, tmdbid]
-    tv-search: [q, imdbid, tvdbid, season, ep]
+    movie-search: [q, imdbid]
   categories:
     '2000': Movies
-    '5000': TV
+    '2040': Movies/HD
   categorymappings:
-    - id: '2000'
-      cat: Movies
-    - id: '5000'
-      cat: TV
+    - id: Movies
+      cat: '2000'
       default: true
-
+    - id: '1080p'
+      cat: '2040'
 search:
   paths:
-    - path: /api
+    - path: /api/v2/list_movies.json
       method: get
       inputs:
-        t: search
-        cat: '{{ join .Categories "," }}'
-        q: '{{ .Keywords }}'
-        apikey: '{{ .Config.apikey }}'
-        limit: '100'
-  response:
-    type: xml
-  rows:
-    selector: rss channel item
-  fields:
-    title:
-      selector: title
-    download:
-      selector: link
-    date:
-      selector: pubDate
-      filters:
-        - name: dateparse
-          args: 'ddd, DD MMM YYYY HH:mm:ss ZZ'
-    size:
-      selector: enclosure
-      attribute: length
-      optional: true
-```
-
-### Example 3: internal streaming indexer (library)
-
-Adapted from Cinephage's built-in `cinephage-stream.yaml` definition, which queries the local database instead of a remote site:
-
-```yaml
-id: cinephage-stream
-name: Cinephage Library
-description: Stream content from your local media library
-type: private
-protocol: streaming
-language: en-US
-encoding: UTF-8
-internal: true
-
-links:
-  - https://api.cinephage.net
-
-protocolConfig:
-  streaming:
-    type: internal
-    dataSource: database
-
-caps:
-  modes:
-    search: [q]
-    movie-search: [q, tmdbid, imdbid]
-    tv-search: [q, tmdbid, tvdbid, imdbid, season, ep]
-  categories:
-    '2000': Movies
-    '5000': TV
-
-search:
+        query_term: '{{ or .Query.IMDBID .Keywords }}'
+        limit: '50'
+  keywordsfilters:
+    - name: re_replace
+      args: ["[^\\w]+", ' ']
   response:
     type: json
-  type: database
+  rows:
+    selector: data.movies
+    multiple: torrents
+  fields:
+    title:
+      text: '{{ .Result.title }} ({{ .Result.year }}) {{ .Result.quality }} {{ .Result.type }} {{ .Result.video_codec }}'
+    download:
+      selector: url
+    infohash:
+      selector: hash
+    size:
+      selector: size_bytes
+    seeders:
+      selector: seeds
+    category:
+      text: Movies
 ```
 
-## Testing Indexers
+No login, one search path, a JSON response, one nested array to flatten, one field map. That is the shape of most public-tracker definitions.
 
-1. Go to **Settings > Integrations > Indexers**
-2. Click **Add Indexer**
-3. Select **YAML Definition**
-4. Paste your YAML
-5. Click **Validate**
-6. Click **Test**
-7. Click **Save**
+## Validating a definition
 
-## Troubleshooting
+1. Drop the file into the custom definitions directory and restart.
+2. Add the indexer under **Settings → Integrations → Indexers** and run **Test**. A schema failure is reported with the failing key path, e.g. `search.paths.0.path: Required`.
+3. If the test passes but searches return nothing, check `rows.selector` first: an empty row set looks identical to "no results".
 
-### YAML parse / schema validation errors
+| Symptom | Usual cause |
+|---|---|
+| `Required` on `caps` or `search` | A required block is missing |
+| Test succeeds, zero results | Wrong `rows.selector`, or `response.type` does not match the payload |
+| Every result in `Other` | `categorymappings` missing or ids do not match the tracker |
+| Dates in 1970 | Wrong `dateparse` layout |
+| Login test fails, search works | `test.selector` does not match the logged-in page |
+| 403 after a few requests | `requestdelay` too low, or the captcha solver is disabled |
 
-**Problem:** "Invalid YAML" or a Zod validation error naming a specific field.
+## Related
 
-**Solutions:**
-
-- Check indentation (spaces, not tabs)
-- Confirm `id`, `name`, `links`, `caps`, and `search` are all present - these are required
-- Remember `settings` is a list of `{ name, type, ... }` objects, not a plain object
-- Use quotes around strings with colons
-
-### Selector not found
-
-**Problem:** No results from a working site.
-
-**Solutions:**
-
-- Test selectors in browser DevTools
-- Check if the site uses JavaScript rendering (Cinephage's built-in captcha solver/Camoufox browser may be needed for Cloudflare-protected sites)
-- Verify the selector matches the actual HTML under `rows`/`fields`
-
-### Authentication fails
-
-**Problem:** 401 or login errors.
-
-**Solutions:**
-
-- Verify credentials/cookies referenced via `{{ .Config.* }}`
-- Check the `login.method` matches what the site actually requires
-- Check if the site requires 2FA or IP whitelisting
-
-## Best Practices
-
-### Naming conventions
-
-- Use descriptive `id` values: `nyaa` not `indexer1`
-- Keep `name` concise but clear
-
-### Categories
-
-Only map categories the indexer actually supports, and give each a sensible `default: true` mapping in `categorymappings` so uncategorized results still resolve to something usable.
-
-### Security
-
-- Never commit API keys to version control
-- Use `settings` fields (referenced via `{{ .Config.* }}`) for credentials instead of hardcoding them in the YAML
-
-## See Also
-
-- [How to Configure Indexers](/guides/configure/indexers) - Step-by-step guide for adding and configuring indexers
-- [Naming Tokens Reference](naming-tokens) - Token reference for file naming patterns
-- [Search and Download](/guides/use/search-and-download) - Guide to using indexers for searches
-- [YAML Specification](https://yaml.org/spec/) - Official YAML specification
-- [CSS Selector Reference](https://developer.mozilla.org/en-US/Web/CSS/CSS_Selectors) - MDN CSS selector documentation
+- [Indexers](/integrations/indexers) for adding and testing an indexer
+- [Captcha solver](/integrations/captcha) for Cloudflare-protected definitions
+- [Search system](/explanation/search-system) for what happens to results

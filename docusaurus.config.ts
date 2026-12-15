@@ -4,20 +4,22 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
 	title: 'Cinephage',
-	tagline: 'One app to replace them all - self-hosted media management',
-	favicon: 'img/logo.png',
+	tagline: 'Movies, TV, music and live TV in one self-hosted app',
+	favicon: 'img/logo-64.png',
 
 	future: {
-		v4: true
+		v4: true,
+		faster: true
 	},
 
-	url: 'https://docs.cinephage.net',
+	url: 'https://cinephage.net',
 	baseUrl: '/',
 
 	organizationName: 'Cinephage',
 	projectName: 'Cinephage-Docs',
 
 	onBrokenLinks: 'throw',
+	onBrokenAnchors: 'warn',
 
 	markdown: {
 		hooks: {
@@ -38,17 +40,24 @@ const config: Config = {
 					sidebarPath: './sidebars.ts',
 					routeBasePath: '/',
 					editUrl: 'https://github.com/Cinephage/Cinephage-Docs/edit/main/',
-					exclude: ['**/superpowers/**']
+					showLastUpdateTime: false,
+					breadcrumbs: true
 				},
 				blog: false,
 				theme: {
 					customCss: './src/css/custom.css'
+				},
+				sitemap: {
+					changefreq: 'weekly',
+					priority: 0.5,
+					ignorePatterns: ['/tags/**']
 				}
 			} satisfies Preset.Options
 		]
 	],
 
 	plugins: [
+		'docusaurus-plugin-llms',
 		[
 			'@easyops-cn/docusaurus-search-local',
 			{
@@ -56,59 +65,65 @@ const config: Config = {
 				language: ['en'],
 				highlightSearchTermsOnTargetPage: true,
 				explicitSearchResultPath: true,
-				docsRouteBasePath: '/'
+				docsRouteBasePath: '/',
+				searchBarShortcutHint: true
 			}
 		]
 	],
 
 	themeConfig: {
-		image: 'img/logo.png',
+		image: 'img/screens/dashboard.webp',
+		metadata: [
+			{
+				name: 'keywords',
+				content:
+					'cinephage, self-hosted, media server, radarr, sonarr, lidarr, prowlarr, bazarr, jellyfin, indexers, usenet, torrents'
+			},
+			{ name: 'og:type', content: 'website' }
+		],
 		colorMode: {
 			defaultMode: 'dark',
+			disableSwitch: false,
 			respectPrefersColorScheme: true
+		},
+		docs: {
+			sidebar: {
+				hideable: true,
+				autoCollapseCategories: false
+			}
 		},
 		navbar: {
 			title: 'Cinephage',
 			logo: {
-				alt: 'Cinephage Logo',
-				src: 'img/logo.png'
+				alt: 'Cinephage',
+				src: 'img/logo-160.webp'
 			},
 			items: [
+				{ to: '/#features', label: 'Features', position: 'left' },
 				{
 					type: 'docSidebar',
 					sidebarId: 'docsSidebar',
 					position: 'left',
-					label: 'Documentation'
+					label: 'Docs'
 				},
+				{ to: '/api', label: 'API', position: 'left' },
+				{ to: '/support/releases', label: 'Releases', position: 'left' },
 				{
 					type: 'html',
 					position: 'left',
 					value:
-						'<a href="/deploy" class="navbar__link">Deploy <span class="badge badge--secondary">Beta</span></a>'
+						'<a href="/deploy" class="navbar__item navbar__link navbar-deploy">Deploy<span class="navbar-deploy__badge">Beta</span></a>'
 				},
 				{
 					href: 'https://discord.gg/scGCBTSWEt',
-					position: 'left',
-					label: 'Discord'
+					label: 'Discord',
+					position: 'right'
 				},
 				{
-					type: 'dropdown',
-					label: 'Source Code',
+					href: 'https://github.com/Cinephage/Cinephage',
 					position: 'right',
-					items: [
-						{
-							href: 'https://github.com/cinephage/cinephage',
-							label: 'Cinephage (main)'
-						},
-						{
-							href: 'https://github.com/cinephage/cinephage/tree/dev',
-							label: 'Cinephage (dev)'
-						},
-						{
-							href: 'https://github.com/cinephage/cinephage-Docs',
-							label: 'Documentation Repo'
-						}
-					]
+					className: 'header-github-link',
+					'aria-label': 'GitHub repository'
 				}
 			]
 		},
@@ -118,81 +133,55 @@ const config: Config = {
 				{
 					title: 'Documentation',
 					items: [
-						{
-							label: 'Getting Started',
-							to: '/getting-started'
-						},
-						{
-							label: 'Guides',
-							to: '/guides'
-						},
-						{
-							label: 'Reference',
-							to: '/reference'
-						}
+						{ label: 'Getting started', to: '/getting-started' },
+						{ label: 'Libraries', to: '/libraries' },
+						{ label: 'Integrations', to: '/integrations' },
+						{ label: 'Live TV', to: '/live-tv' }
 					]
 				},
 				{
-					title: 'Support',
+					title: 'Reference',
 					items: [
-						{
-							label: 'FAQ',
-							to: '/support/faq'
-						},
-						{
-							label: 'Troubleshooting',
-							to: '/guides/deploy/troubleshooting'
-						},
-						{
-							label: 'Roadmap',
-							to: '/support/roadmap'
-						},
-						{
-							label: 'Releases',
-							to: '/support/releases'
-						}
+						{ label: 'Environment variables', to: '/reference/environment-variables' },
+						{ label: 'HTTP API', to: '/reference/api' },
+						{ label: 'Indexer definitions', to: '/reference/yaml/indexer-definitions' },
+						{ label: 'Database schema', to: '/reference/database/schema-overview' }
 					]
 				},
 				{
-					title: 'Community',
+					title: 'Project',
 					items: [
+						{ label: 'Releases', to: '/support/releases' },
+						{ label: 'Roadmap', to: '/support/roadmap' },
+						{
+							label: 'GitHub',
+							href: 'https://github.com/Cinephage/Cinephage'
+						},
 						{
 							label: 'Discord',
 							href: 'https://discord.gg/scGCBTSWEt'
-						},
-						{
-							label: 'GitHub Discussions',
-							href: 'https://github.com/cinephage/cinephage/discussions'
-						},
-						{
-							label: 'Issues',
-							href: 'https://github.com/cinephage/cinephage/issues'
 						}
 					]
 				},
 				{
-					title: 'More',
+					title: 'Help',
 					items: [
-						{
-							label: 'GitHub',
-							href: 'https://github.com/cinephage/cinephage'
-						},
-						{
-							label: 'Changelog',
-							href: 'https://github.com/cinephage/cinephage/releases'
-						}
+						{ label: 'FAQ', to: '/support/faq' },
+						{ label: 'Troubleshooting', to: '/system/troubleshooting' },
+						{ label: 'Issues', href: 'https://github.com/Cinephage/Cinephage/issues' },
+						{ label: 'Discussions', href: 'https://github.com/Cinephage/Cinephage/discussions' }
 					]
 				}
 			],
-			copyright: `Copyright \u00A9 ${new Date().getFullYear()} Cinephage. Licensed under GPL-3.0. Built with Docusaurus.`
+			copyright: `Copyright \u00A9 ${new Date().getFullYear()} Cinephage \u00B7 GPL-3.0 \u00B7 Built with Docusaurus`
 		},
 		tableOfContents: {
 			minHeadingLevel: 2,
 			maxHeadingLevel: 3
 		},
 		prism: {
-			theme: prismThemes.github,
-			darkTheme: prismThemes.dracula,
+			theme: prismThemes.oneLight,
+			darkTheme: prismThemes.oneDark,
 			additionalLanguages: [
 				'bash',
 				'docker',
@@ -200,8 +189,8 @@ const config: Config = {
 				'yaml',
 				'toml',
 				'nginx',
-				'properties',
-				'ini'
+				'ini',
+				'diff'
 			]
 		}
 	} satisfies Preset.ThemeConfig

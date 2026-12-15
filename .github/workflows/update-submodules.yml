@@ -1,10 +1,9 @@
-name: Update Submodules
+name: Update Submodules And API Docs
 
 on:
   schedule:
-    # Run every 6 hours
+    # Every 6 hours
     - cron: '0 */6 * * *'
-  # Allow manual trigger from the Actions tab
   workflow_dispatch:
 
 permissions:
@@ -12,13 +11,19 @@ permissions:
 
 jobs:
   update:
-    name: Update Cinephage Submodules
+    name: Sync source and regenerate the API reference
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: true
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: repos/cinephage-dev/package-lock.json
 
       - name: Update submodules to latest
         # No --merge: submodules are in detached HEAD at the recorded SHA, and
@@ -32,10 +37,40 @@ jobs:
           git submodule foreach 'git fetch --prune origin "+refs/heads/*:refs/remotes/origin/*"'
           git submodule update --remote
 
+      - name: Install the app's toolchain
+        working-directory: repos/cinephage-dev
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Regenerate the OpenAPI document
+        # Reads every src/routes/api/**/+server.ts, so a route, body field or query
+        # parameter added upstream shows up in the interactive reference without a
+        # docs change. Fails when summaries drop below the checked-in baseline or
+        # when the number of undocumented endpoints grows.
+        working-directory: repos/cinephage-dev
+        run: npx tsx scripts/generate-api-docs.mts --out ../../static/openapi.json
+
+      - name: Sync release metadata and roadmap issues
+        # Rewrites the marker blocks in docs/support/releases.md and
+        # docs/support/roadmap.md.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run docs:sync
+
+      - name: Install docs toolchain
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate the regenerated site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run typecheck
+          npm test
+          npm run build
+
       - name: Check for changes
         id: changes
         run: |
-          if git diff --quiet; then
+          if git diff --quiet && git diff --cached --quiet && [ -z "$(git status --porcelain)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -46,10 +81,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add repos/
+          git add repos/ static/openapi.json docs/support/releases.md docs/support/changelog.md docs/support/roadmap.md
           MAIN_SHA=$(git -C repos/cinephage rev-parse --short HEAD)
           DEV_SHA=$(git -C repos/cinephage-dev rev-parse --short HEAD)
-          git commit -m "chore: update Cinephage submodules" \
+          git commit -m "chore: update Cinephage submodules, API reference and release metadata" \
             -m "cinephage (main): ${MAIN_SHA}" \
             -m "cinephage-dev (dev): ${DEV_SHA}"
           git push

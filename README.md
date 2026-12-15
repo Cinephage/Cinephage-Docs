@@ -19,29 +19,38 @@
 
 ## About
 
-This is the documentation site for [Cinephage](https://github.com/cinephage/cinephage) - a unified, self-hosted media management platform combining movies, TV shows, live TV, and streaming into a single Docker container with a single database.
+This is the website and documentation for [Cinephage](https://github.com/cinephage/cinephage) - a unified, self-hosted media management platform combining movies, TV shows, music, live TV, and streaming into a single Docker container with a single database. The root page is the product homepage; the docs, full user manual and generated HTTP API reference live on the same site.
 
 The site is built with [Docusaurus 3](https://docusaurus.io/) and deployed automatically to [Cloudflare Workers](https://workers.cloudflare.com/).
 
 ## What's Inside
 
-The documentation follows the [Diataxis](https://diataxis.fr/) framework:
+The documentation follows the [Diataxis](https://diataxis.fr/) framework and lives in `docs/`:
 
 | Section | Purpose |
 |---------|---------|
-| **Getting Started** | Step-by-step tutorials to get Cinephage installed and running |
-| **Guides** | Task-oriented how-tos for configuration, daily use, and deployment |
-| **Reference** | Technical reference for environment variables, database schema, YAML specs, and API |
-| **Explanation** | Architecture deep-dives, design decisions, and concept breakdowns |
-| **Support** | FAQ, release history, roadmap, and troubleshooting |
+| **Getting started** | Requirements, Docker and bare-metal installs, first run, adding media, interface tour |
+| **Libraries & content** | Movies, TV, music, Discover, smart lists, requests, calendar, activity, unmatched files, existing libraries |
+| **Integrations** | Indexers, download clients, media servers, subtitles, notifications, metadata, captcha, streaming |
+| **Quality & files** | Quality profiles, custom formats, scoring, delay profiles, blocklist, naming, file management |
+| **Live TV** | Portal accounts, channels, EPG, M3U/XMLTV exports and HDHomeRun emulation |
+| **System** | Settings, users and auth, tasks and logs, backups, performance, migration, troubleshooting |
+| **Reference** | Environment variables, HTTP API, YAML formats, database schema |
+| **Explanation** | Architecture, concepts, search pipeline, quality scoring, workers, design decisions |
+| **Help & support** | FAQ, releases, roadmap, getting help |
+
+`sidebars.ts` is an explicit tree, so a new page needs an entry there to appear in navigation.
 
 ## How It Works
 
-This site is fully automated - no manual builds or deployments needed:
-
 - **Auto-deploy** - Cloudflare Workers deploys the site on every push to `main`
-- **Build checks** - GitHub Actions validates the build on all pushes and pull requests
-- **Source sync** - Git submodules tracking the Cinephage source code auto-update every 6 hours via GitHub Actions, keeping the docs in sync with the latest codebase
+- **Build checks** - GitHub Actions runs `npm run typecheck`, `npm test`, `npm run docs:check` and `npm run build` on all pushes and pull requests
+- **API reference** - `npm run build` / `npm start` regenerate the endpoint reference from `static/openapi.json`: every endpoint, schema, auth requirement and example, searchable and linked from `/api`, with the OpenAPI 3.1 document at `/openapi.json`
+- **Source sync** - a scheduled workflow updates the `repos/` submodules, regenerates `static/openapi.json` from the `dev` branch, and runs `npm run docs:sync` every 6 hours
+- **Release, changelog and roadmap sync** - `scripts/sync-docs.mjs` rewrites the marker blocks in `docs/support/releases.md` (latest release, recent releases table), `docs/support/changelog.md` (every release's notes from GitHub) and `docs/support/roadmap.md` (open pull requests, open issues), plus the docker tag rows on the releases page
+- **Drift gate** - `scripts/check-docs.mjs` fails when a page is missing from `sidebars.ts`, a markdown link is dead, an image is missing, frontmatter is invalid, or an env var the app reads is undocumented
+
+The rest of the prose is hand-written from the application source.
 
 ## Contributing
 
@@ -58,16 +67,26 @@ For larger changes, fork the repository, create a branch, and submit a pull requ
 
 ```bash
 # Install dependencies
-npm install
+npm ci
 
-# Start local dev server (hot-reloading)
-npm start
+# Fetch the app submodules so docs:check can verify env-var coverage locally
+# (optional; CI checks them out automatically)
+git submodule update --init --recursive
 
-# Build static site
+# Run tests
+npm test
+
+# Sync release and roadmap metadata from GitHub, then check for drift
+npm run docs:sync
+npm run docs:check
+# Build static site (regenerates the API reference first)
 npm run build
 
+# Start local dev server (hot-reloading; default port 3000)
+npm start -- --port 3200
+
 # Serve the build locally
-npm run serve
+npm run serve -- --port 3100
 ```
 
 To deploy manually (requires Wrangler authentication):

@@ -1,280 +1,133 @@
 ---
-title: Adding Media
-description: Learn how to add movies and TV shows to your Cinephage library
-sidebar_position: 4
-tags: [media, library, tutorial, movies, tv]
-keywords: [movies, TV shows, library, discover, add media]
+title: Adding media
+description: Add a movie, a TV series and a music artist, choose what to monitor, and follow the download through to import.
 ---
 
-# Adding Media
-
-This tutorial teaches you how to add movies and TV shows to your Cinephage library. You will learn to search for content, configure monitoring, and initiate downloads.
-
-## Prerequisites
-
-- Cinephage installed and configured
-- Root folders set up
-- At least one indexer configured
-- TMDB API working
-
-## Part 1: Adding a Movie
-
-### Step 1: Navigate to Discover
-
-Click **Discover** in the navigation menu. This shows trending and popular **Movies** from TMDB.
-
-### Step 2: Search for a Movie
-
-Use the search bar at the top to find a specific movie:
-
-1. Type the movie title
-2. Results appear as you type
-3. Click on the movie poster to view details
-
-### Step 3: View Movie Details
-
-The movie detail page shows:
-
-- **Overview** - Plot summary and cast
-- **Technical Info** - Release date, runtime, rating
-- **Status** - Whether it is in your library
-- **Files** - Downloaded files (if any)
-- **History** - Download and import history
-
-### Step 4: Add to Library
-
-If the movie is not in your library:
-
-1. Click the **Add to Library** button
-2. Configure the following options:
-
-**Root Folder:**
-
-- Select your Movies root folder
-
-**Quality Profile:**
-
-- Choose a profile (Quality, Balanced, Compact, or Streamer)
-- Hover over the profile name to see scoring details
-
-**Monitoring:**
-
-- **Enabled** - Cinephage will search for and download this movie
-- **Disabled** - Movie is tracked but not automatically downloaded
-
-**Tags:** (Optional)
-
-- Add tags for organization (e.g., `favorite`, `4k-only`)
-
-3. Click **Add Movie**
-
-### Step 5: Automatic Search
-
-If monitoring is enabled:
-
-1. Cinephage automatically searches your configured indexers
-2. Releases are scored based on your quality profile
-3. The best release is sent to your download client
-4. Progress appears in **Activity** section
-
-### Step 6: Monitor Progress
-
-Click **Activity** in the navigation to see:
-
-- **Queue** - Active downloads
-- **History** - Completed downloads
-- Click on a queue item to see details
-
-## Part 2: Adding a TV Show
-
-### Step 1: Navigate to Discover
-
-Click **Discover** in the navigation menu. This shows trending and popular **TV Shows** from TMDB.
-
-### Step 2: Search for a TV Show
-
-Use the search bar at the top to find a specific TV show:
-
-1. Type the series title
-2. Results appear as you type
-3. Click on the series poster to view details
-
-### Step 3: View Show Details
-
-The series detail page shows:
-
-- **Overview** - Series description and cast
-- **Seasons** - All seasons with episode counts
-- **Status** - Whether it is in your library and its monitored state
-- **History** - Download and import history (if previously added)
-
-### Step 4: Add to Library
-
-If the series is not in your library, click **Add to Library** and configure the following:
-
-**Root Folder:**
-
-- Select your TV Shows root folder
-
-**Quality Profile:**
-
-- Choose a profile (Quality, Balanced, Compact, or Streamer)
-
-**Series Type:**
-
-- **Standard** - Regular weekly episodes
-- **Daily** - Daily shows (talk shows, news)
-- **Anime** - Anime with absolute episode numbering
-
-**Monitoring:**
-
-- **All Episodes** - Monitor and download the entire series
-- **Future** - Only new episodes going forward
-- **Missing** - Only episodes not already in your library
-- **Existing** - Only episodes you already have files for
-- **First Season** - Season 1 only
-- **Last Season** - The latest season only
-- **Recent** - Only recently aired episodes
-- **Pilot** - Only the pilot episode
-- **None** - Add to library without automatic downloading
-
-**Season Folders:**
-
-- Enable to organize episodes into per-season subfolders (recommended)
-
-Click **Add Series** to confirm.
-
-### Step 5: Automatic Search
-
-If monitoring is enabled:
-
-1. Cinephage automatically searches your configured indexers for each monitored episode
-2. Releases are scored against your quality profile
-3. The best match for each episode is sent to your download client
-4. Progress appears in the **Activity** section
-
-### Step 6: Monitor Progress
-
-Click **Activity** in the navigation to see:
-
-- **Queue** - Active downloads
-- **History** - Completed downloads
-- Click on a queue item to see per-episode details
-
-### Customizing Season and Episode Monitoring
-
-After adding a series you can fine-tune which episodes are monitored:
-
-1. Go to **Library > TV** and click on the series
-2. Expand a season to see individual episodes
-3. Toggle the eye icon on any episode or season header
-
-**Monitoring icons:**
-
-- **Eye icon (highlighted)** - Monitored (will be downloaded)
-- **Eye-off icon (muted)** - Not monitored
-
-## Part 3: Manual Import
-
-If you already have media files, use manual import:
-
-### Import Media
-
-1. Go to **Library > Import** in the navigation
-2. Choose the media type (Movie or TV)
-3. Select the folder containing your files
-4. Cinephage scans and matches files to TMDB
-5. Review the detected matches and confirm the import
-
-### Handling Unmatched Files
-
-If files cannot be automatically matched:
-
-1. Go to **Library > Unmatched**
-2. See list of files awaiting matching
-3. Click **Match** on a file
-4. Search for the correct movie/series
-5. Select the match
-6. File is imported and organized
-
-## Part 4: Understanding the Workflow
-
-### Complete Download Workflow
-
-```
-Add to Library → Search Indexers → Score Releases → Send to Download Client → Monitor Download → Import File → Organize → Notify
-```
-
-### Monitoring vs Library
-
-- **In Library** - Item is tracked in Cinephage database
-- **Monitored** - Cinephage actively searches for and downloads it
-- **Unmonitored** - Tracked but not automatically downloaded
-
-### Quality Profiles in Action
-
-When searching:
-
-1. Cinephage finds all available releases
-2. Each release is scored based on:
-   - Resolution (4K, 1080p, 720p)
-   - Source (BluRay, WEB-DL, HDTV)
-   - Codec (H.265, H.264)
-   - Audio (DTS-HD, Dolby Atmos)
-   - Custom format rules you define
-3. The highest-scoring release is selected
-4. If a better release appears later, it upgrades
-
-## What You Have Accomplished
-
-You have successfully:
-
-- Added movies to your library
-- Added TV shows with season monitoring
-- Initiated automatic searches
-- Monitored download progress
-- Imported existing media files
-- Understood the monitoring workflow
-
-## Next Steps
-
-Now that you can add media, continue to [Understanding the Interface](understanding-interface) to learn how to navigate Cinephage efficiently and use advanced features.
-
-## Tips and Best Practices
-
-### Organizing Your Library
-
-- Use tags to categorize content (e.g., `kids`, `4k`, `hdr`)
-- Create separate Root Folders for different quality tiers
-- Enable season folders for TV shows
-
-### Efficient Searching
-
-- Start with monitoring disabled if you are just tracking
-- Enable monitoring when you are ready to download
-- Use Custom Formats to prefer specific release groups or sources
-
-### Managing Upgrades
-
-- Enable upgrade monitoring to get better quality over time
-- Set cutoff qualities in profiles to prevent endless upgrades
-- Review blocklist if releases keep failing
-
-## See Also
-
-### Next Steps
-- [Understanding the Interface](./understanding-interface) - Navigate the Cinephage UI and discover advanced features
-- [Search and Download](../guides/use/search-and-download) - Detailed guide to finding and acquiring content
-
-### Related Guides
-- [Import Existing Files](../guides/use/import-existing-files) - Add your current media library to Cinephage
-- [Configure Quality Profiles](../guides/configure/quality/quality-profiles) - Understand and customize quality settings
-- [Monitor and Upgrade](../guides/use/monitor-and-upgrade) - Set up automatic quality improvements
-
-### Concepts
-- [Quality Scoring](../explanation/quality-scoring) - How Cinephage calculates release quality
-- [Key Concepts](../explanation/concepts) - Understanding monitoring, Root Folders, and more
-
----
-
-**Next:** [Understanding the Interface →](understanding-interface)
+# Adding media
+
+Titles are added from **Discover**. Adding a title creates the library entry with a root folder, a
+quality profile and a monitoring choice; whether a file is fetched immediately is up to the options
+in the add dialog.
+
+Only administrators see the add actions. Users with the User role browse Discover and submit
+requests instead.
+
+## Before the first add
+
+Three things must exist, or the add dialog stops you:
+
+- A **root folder** for the media type — otherwise the dialog shows **No root folders configured**.
+- A **TMDB API key** — without it, search returns nothing and adding fails.
+- For automatic downloads, at least one **indexer** and one **download client**.
+
+## Add a movie
+
+1. Open **Discover**.
+2. Search for the title, or browse the rows on the page.
+3. Select the poster to open its detail page, or select the plus on the card to open the add dialog
+   directly.
+4. Review the options:
+
+   | Option | What it decides |
+   |---|---|
+   | **Root Folder** | Where the file goes. Only folders of the matching media type are offered. |
+   | **Quality Profile** | Which releases are acceptable and when an upgrade stops (the cutoff). |
+   | **Search immediately** | Run a search as soon as the title is added. Off means it waits for the next scheduled search or a manual one. |
+   | **Minimum availability** | **Announced**, **In Theaters** or **Released** — the release state at which searching starts. |
+   | **Availability Delay** | Days to wait after release before searching. 0–365. |
+   | **Monitored** | Monitored titles are searched and upgraded; unmonitored titles are listed but never fetched. |
+   | **Desired Qualities** | Optional multi-quality targets, when the profile allows more than one. |
+   | **Auto-download subtitles** | Fetch subtitles for this title after import, using its language profile. |
+   | **Add entire collection** | Shown when the movie belongs to a collection with missing entries. |
+
+5. Select **Add**. The dialog closes and the movie appears in **Library → Movies**.
+
+:::tip
+Leave **Search immediately** on for a title you want now, and off when you are adding a large batch of
+unreleased films — otherwise every add spends indexer queries on releases that do not exist yet.
+:::
+
+## Add a TV series
+
+The dialog is the same until the TV-specific options:
+
+1. Open **Discover**, find the series, open the add dialog.
+2. Choose the root folder and quality profile.
+3. Choose **Monitor**:
+
+   | Value | Monitors |
+   |---|---|
+   | **All Episodes** | Every episode in every season |
+   | **Future** | Episodes that have not aired yet |
+   | **Missing** | Episodes that have aired and have no file |
+   | **Existing** | Only episodes that already have files |
+   | **First Season** | Season 1 only |
+   | **Last Season** | The most recent season only |
+   | **Recent** | Episodes aired recently |
+   | **Pilot** | The first episode only |
+   | **None** | Nothing — the series is a placeholder |
+
+4. Set **Monitor new items** to **All** or **None**. This decides what happens to episodes that air
+   after the series is added; with **None**, a currently airing show stops growing.
+5. Optionally enable **Monitor specials**, and set **Series type** — **Standard**
+   (season/episode numbering), **Anime** (absolute numbering) or **Daily** (date-based).
+6. Season selection lets you pick individual seasons; the dialog shows a **Monitoring Preview** with
+   the episode count it will monitor.
+7. Select **Add**.
+
+The calendar shows episodes only once both the series and its episodes are monitored, and library
+movies appear from their release events. If **Calendar** looks empty, check monitoring and the
+calendar preferences first.
+
+## Add a music artist or album
+
+1. Open **Discover** and switch to music, or search for the artist.
+2. Select the plus on an artist or album row.
+3. Choose the root folder and quality profile, decide whether to search immediately, and set
+   **Monitored**.
+4. Add it.
+
+Music is organised as artist folder, then album folder named `Album Title (Year)`. A monitored artist
+picks up new albums; album completeness is shown in the artist grid and drives missing-album searches.
+See [Music](/libraries/music).
+
+## Manual search
+
+When automatic search finds nothing acceptable, or you want a specific release:
+
+- **Movie detail → Auto-grab** runs the normal search and grabs the best scored release.
+- **Movie detail → Manual** (tooltip **Manual search**) opens the interactive search: every release
+  from every indexer with its score, size, age and rejections. Select **Grab** on the one you want.
+- **Episode rows** have an **Interactive search** action that works the same way for a single episode.
+- **Activity → Searches** shows past searches, including releases that were rejected and why, which is
+  the fastest way to understand a profile that never grabs anything.
+
+Grabbing from the interactive search lets you override the automatic choice; blocklisted releases stay
+blocked.
+
+## What happens after the grab
+
+1. The release is sent to the download client and appears in **Activity → Active Downloads** with
+   progress and speed.
+2. When the client reports completion, Cinephage imports the file: it renames according to the naming
+   settings, moves or hardlinks it into the root folder, and writes the media info it probes.
+3. The item moves to **Activity → History**, and the library entry shows a file, its quality and its
+   size.
+4. If subtitles are enabled for the item, subtitle search runs after import.
+5. An upgrade repeats the loop when a better release appears, until the profile's cutoff is reached.
+
+A file that cannot be matched to a title lands in **Library → Unmatched Files**, where you can match
+it by hand. Files already on disk that were never added can be brought in through **Library →
+Import**; see [Import existing files](/libraries/import-existing).
+
+## When nothing downloads
+
+| Symptom | Check first |
+|---|---|
+| Search returns no results | Indexers configured and enabled? The indexer's test button in Settings → Integrations → Indexers. |
+| Results found, nothing grabbed | Quality profile and custom format scores — every release may be rejected. **Activity → Searches** lists the rejections. |
+| Grabbed, never progresses | Download client connection and its category/save path. |
+| Downloaded, never imports | Path mismatch between the client and Cinephage, or a root folder the process cannot write to. |
+| Imported to the wrong place | The item's root folder on its detail page, and the library's default root folder. |
+
+Deeper causes and log locations are covered in [Troubleshooting](/system/troubleshooting).

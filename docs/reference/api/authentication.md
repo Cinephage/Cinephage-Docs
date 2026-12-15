@@ -1,283 +1,192 @@
 ---
 title: API authentication
-description: API authentication methods, API keys, and security
-sidebar_position: 2
-tags: [api, authentication, security, api-keys, reference]
-keywords: [api, authentication, security, api keys]
+description: How Cinephage authenticates requests - session cookies, main and streaming API keys, and the install key.
 ---
 
 # API authentication
 
-Cinephage uses **Better Auth** for authentication with session-based login and API key support.
+Every request is authenticated by a session cookie from the login form, a user API key (main,
+streaming or calendar), or — outbound only — an install key. Session cookies and main API keys are
+interchangeable for most of the API; the scoped keys are not, and the install key is not a
+request credential at all: it only authenticates this install to the hosted Cinephage gateway.
 
-## Authentication Methods
+Authentication is Better Auth running in-process, mounted at `/api/auth`. Its tables live in the
+same SQLite file as the rest of the app, and every request revalidates against the database — the
+cookie cache is deliberately off so a sign-out, a password reset or a ban takes effect on the
+next request rather than after a timeout.
 
-| Method        | Use Case                        | Auth Type      |
-| ------------- | ------------------------------- | -------------- |
-| **Session**   | Web UI access                   | Cookie-based   |
-| **Main API Key** | Full API access, automation  | Header/Query   |
-| **Streaming API Key** | Media server integration | Header/Query   |
+## Session cookies
 
-## Session Authentication
+The login form calls `POST /api/auth/sign-in/username` with a username and password. On success
+the response sets:
 
-### Login flow
+| Property | Value |
+|---|---|
+| Cookie name | `cinephage.session_token` |
+| Lifetime | 7 days |
+| Refresh | Session expiry is extended on use, at most once a day |
+| HttpOnly | Yes |
+| SameSite | Lax |
+| Secure | Yes only when the configured base URL is HTTPS and the request did not arrive as plain HTTP from a private address |
+| Prefix | Never `__Secure-`; the prefix is applied per response, not to the name |
 
-1. POST to `/api/auth/sign-in/credential` with username and password
-2. Server creates session and sets cookie
-3. Subsequent requests include session cookie automatically
+That last row is the interesting one. A reverse proxy terminating TLS in front of a plain-HTTP app,
+reached over the LAN, would otherwise hand a browser a `Secure` cookie the browser silently drops,
+or a `__Secure-` prefixed name the server never looks for. Cinephage sets the attribute per
+response from the request's real scheme, so both cases work.
 
-### Session properties
+Sessions are managed from the UI: **Settings → Users** lists active sessions per account and can
+revoke individual ones. A password reset revokes every other session for that account.
 
-| Property      | Value            |
-| ------------- | ---------------- |
-| Duration      | 7 days           |
-| Refresh       | Every 24 hours   |
-| Cookie Name   | `cinephage.session_token` (prefix changes to `__Secure` when served over HTTPS) |
-| HttpOnly      | Yes              |
-| SameSite      | Lax              |
+## User API keys
 
-### Multi-user accounts
+API keys are issued per user and belong to that user's account, so a key inherits the owner's
+role. Admin-owned keys can do anything an admin session can. There are two kinds, and the
+distinction matters more than it looks.
 
-Cinephage supports multiple accounts as of v0.18.0, with two roles:
+### Main API key
 
-- **Admin** (`role: admin`) - the first registered user; full access to every endpoint
-- **User/viewer** (`role: user`) - confined to a read-only allowlist (discover, TMDB, calendar, library reads, system status) plus self-scoped endpoints for their own profile, sessions, preferences, avatar, and media requests; everything else under `/api/` returns 403
+Full access. The key carries the permission `default: ["*"]`, and the request hook bridges it into
+its owner's session, which is why a main key works on every route that a signed-in admin can
+reach — including the arr compatibility layer.
 
-A banned account is blocked regardless of role. Additional accounts are created via admin-issued invites, or by importing accounts from a connected media server's user directory.
-
-## API Key Authentication
-
-### API key types
-
-| Key Type             | Permissions                    | Use Case                    |
-| -------------------- | ------------------------------ | --------------------------- |
-| **Main API Key**     | Full access to all endpoints   | Automation, scripts, tools  |
-| **Streaming API Key**| Live TV, EPG, streaming only   | Media server integration    |
-
-### Streaming API key permissions
-
-A streaming-scoped key is only ever checked against a fixed allowlist of playback routes - it never resolves a login session on any other endpoint, so every other route treats it as unauthenticated (401). It isn't a permissions grant layered on top of a session.
-
-| Allowed (streaming-scoped routes) |
-| ---------------------------------- |
-| `/api/livetv/playlist.m3u`         |
-| `/api/livetv/epg.xml`              |
-| `/api/livetv/stream/*`             |
-| `/api/streaming/session/*`         |
-| `/api/streaming/usenet/*`          |
-| `/api/streaming/library/*`         |
-
-A **Main API Key** also works on all of the above (it's tried as a streaming-permission key first, falling back to a full-access check), in addition to the rest of the API.
-
-### Using API keys
-
-**Via Header (Recommended):**
+Send it as a header:
 
 ```bash
-curl -H "x-api-key: cinephage_your_key_here" \
-  http://localhost:3000/api/library/movies
+curl -s -H "x-api-key: cinephage_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
+  http://localhost:3000/api/library/series
 ```
 
-**Via Query Parameter:**
+On the arr routes — and only there — the key may also travel as `apikey` or `api_key` in the query
+string, because Jellyseerr, Overseerr and Seerr send it that way:
 
 ```bash
-curl "http://localhost:3000/api/livetv/playlist.m3u?api_key=cinephage_your_key_here"
+curl -s "http://localhost:3000/api/radarr/api/v3/movie?apikey=cinephage_xxx"
 ```
 
-:::tip[When to Use Query Parameter]
-Some media servers (Plex, Jellyfin) can't send custom headers. Use the query parameter for M3U playlist URLs.
+Query-string credentials leak into proxy access logs, browser history and `Referer` headers, which
+is why they are accepted nowhere else.
+
+### Streaming API key
+
+Playback only. The key carries the `streaming: ["*"]` permission (the created key row also records `livetv: ["*"]`) and is checked against a fixed list of routes:
+
+| Allowed for a streaming key |
+|---|
+| `/api/livetv/playlist.m3u` |
+| `/api/livetv/epg.xml` |
+| `/api/livetv/stream/*` |
+| `/api/streaming/session/*` |
+| `/api/streaming/usenet/*` |
+| `/api/streaming/library/*` |
+| `/api/streaming/music/*` |
+
+A streaming key never resolves a login session anywhere else. Presenting one on
+`/api/library/movies` leaves the request anonymous, and it gets a `401`, not a `403`. That is
+deliberate: these keys are routinely embedded in `.strm` files, M3U playlists and media-server
+proxy logs, so a leaked one must not be able to list a library, change settings or mint more keys.
+The hook also refuses a streaming key on `/api/auth/*` outright, because Better Auth's API-key
+plugin would otherwise bridge any valid key into a full session there.
+
+Two related scopes exist for the same reason:
+
+- **Calendar keys** hold `calendar: ["read"]` and open exactly `/api/calendar/feed.ics` for one
+  account. See [Calendar](/libraries/calendar) for the subscription flow.
+- **Tuner authentication** on the HDHomeRun emulation routes accepts a streaming key as the password half of HTTP Basic auth (username `tuner`), because Plex's tuner setup sends Basic. The lineup route does not accept the key in `x-api-key`.
+
+### Where keys are created
+
+1. Sign in as an admin.
+2. Open **Settings → System → General**.
+3. Under **Main API Key**, select **Generate API Keys** if no key exists, or **Regenerate** to
+   replace one.
+4. Copy the value with the copy button. The field is masked until you reveal it.
+
+The same page shows **Media Streaming API Key** with its permission badges — M3U playlist, EPG
+data, Live TV streams and streaming content — and a **Library Access** badge marked as not
+granted. Regenerating either key invalidates the old one immediately; anything holding the old
+value, including a media server's saved credentials, starts failing with `401`.
+
+Keys are 64 characters with the prefix `cinephage_`. The database keeps Better Auth's hash plus an
+encrypted recoverable copy, which is what lets the UI show the key again instead of only once.
+The recoverable copy is encrypted with the credential master key, so changing that key without
+carrying the old one forward makes existing keys unrecoverable — see
+[Environment variables](/reference/environment-variables).
+
+Keys belong to the account that created them. In the UI they are created only for the signed-in
+admin: **Generate API Keys** creates the main and streaming pair for that account, and each card's
+**Regenerate** button replaces one key in place. Both endpoints behind those buttons are
+admin-only, and neither takes a target user — so in the current UI there is no supported way to
+issue a key for a second, non-admin account. Sharing an admin streaming key with a media server is
+the only path the UI offers.
+
+A ban or a demotion disables every key the account owns, because the admin plugin revokes sessions
+but a key would otherwise keep authenticating — a demoted admin's main key would still pass the
+full-access check. Re-enabling the account restores its keys.
+
+## The install key
+
+The install key — prefix `ck_`, shown only once — authenticates *this install* to the hosted
+Cinephage gateway. It is an outbound credential: the app presents it when it calls the gateway for
+streaming sources and IPTV, and the gateway rate-limits and revokes per install. It cannot
+authenticate an inbound request to your server, and it is not accepted on any `/api/*` route.
+
+You register for one under **Settings → System → Cinephage**: enter a registration email
+and select **Register this install**. The same panel offers **Rotate key** and **Revoke key**, and
+a manual paste field for the case where registration is rate-limited and you are moving an install
+between hosts. The stored key is encrypted at rest and never echoed back — the panel shows a
+prefix only.
+
+If the gateway rejects a request with `401` and no key is stored, the app tells you to register.
+If a key is stored and still rejected, it refreshes its version/commit identity and asks you to
+check the configured version override.
+
+## What each credential can do
+
+| Credential | Header | Reaches | Cannot reach |
+|---|---|---|---|
+| Session cookie | `Cookie: cinephage.session_token=...` | Everything the account's role allows | Nothing beyond the role |
+| Main API key | `x-api-key` (or `apikey` on arr routes) | Every route the owner's role allows (and the calendar feed and playback token routes) | Admin-only routes, if the owner is a viewer |
+| Streaming key | `x-api-key` or `api_key` query (Basic auth on the tuner lineup) | The playback routes listed above and tuner Basic auth | Library, settings, tasks, arr, auth |
+| Calendar key | `api_key` query | `/api/calendar/feed.ics` for its owner | Everything else |
+| Install key | none — outbound only | The Cinephage gateway | Every local route |
+| Tuner Basic auth | `Authorization: Basic` (username `tuner`) | HDHomeRun `lineup.json` | Everything else |
+
+## Roles
+
+Two roles exist. The first account created is an admin; additional accounts are created by an
+admin or imported from a media server. Admin-only page sections are `/settings/*` and `/livetv/*`,
+and the hook enforces that boundary rather than the page loads, so a crafted
+`?x-sveltekit-invalidated=` request cannot skip it.
+
+A viewer is confined to a read-only allowlist: catalogue and TMDB lookups, images, calendar reads,
+movie and series reads, library title search, music reads, and `/api/system/status`. Their own
+profile, sessions, notification feed, preferences, avatar and media requests are self-scoped and
+allowed. Everything else under `/api/` returns `403` with `code: "FORBIDDEN"`.
+
+A banned account fails closed everywhere, whatever its role.
+
+## Telling 401s apart
+
+The body differs by cause, and the difference tells you which fix applies.
+
+| Situation | Status | Body |
+|---|---|---|
+| No credential on a normal API route | 401 | `{"success":false,"error":"Unauthorized","code":"UNAUTHORIZED"}` |
+| Credential present but invalid | 401 | same body — an invalid key is treated as anonymous |
+| No key on a playback route | 401 | `{"success":false,"error":"API key required","code":"API_KEY_REQUIRED"}` |
+| Key valid but wrong scope on a playback route | 401 | `{"success":false,"error":"Unauthorized","code":"UNAUTHORIZED"}` |
+| Key verification threw | 401 | `{"success":false,"error":"API key validation failed","code":"INVALID_API_KEY"}` |
+| Streaming key on `/api/auth/*` | 401 | `{"success":false,"error":"Unauthorized","code":"UNAUTHORIZED"}` |
+| Session valid, role too low | 403 | `{"success":false,"error":"Forbidden. Admin access required.","code":"FORBIDDEN"}` |
+| Session valid, account banned | 403 | `{"success":false,"error":"Account is banned","code":"FORBIDDEN"}` |
+
+`API_KEY_REQUIRED` only ever comes from a route that authenticates by key alone. Seeing
+`UNAUTHORIZED` on one of those routes means a key was sent and rejected — usually a streaming key
+on a calendar feed, or the reverse.
+
+:::note
+A `401` on a route you expect to work, with a key you believe is valid, is worth checking against
+**Settings → System → General** before anything else. Regenerating the key invalidates the old
+value, and the UI does not warn anyone still holding it.
 :::
-
-### Managing API keys
-
-Navigate to **Settings > System**:
-
-| Action           | Description                              |
-| ---------------- | ---------------------------------------- |
-| **View**         | Show full key value                      |
-| **Copy**         | Copy to clipboard                        |
-| **Regenerate**   | Create new key (old key invalidates)     |
-
-:::warning[Regenerating Keys]
-Regenerating a key immediately invalidates the old key. Update any services using the key before regenerating.
-:::
-
-### API key storage
-
-API keys are encrypted at rest:
-
-- Algorithm: AES-256-GCM
-- Encryption key derived from `BETTER_AUTH_SECRET`
-- Stored in `userApiKeySecrets` database table
-
-## Rate Limiting
-
-Session cookies and the Main API Key are not subject to a built-in request-count limit. Only the Streaming API Key and unauthenticated requests are throttled - see [Rate Limiting](rate-limiting) for the full policy, including the separate per-IP limiter applied to unauthenticated requests.
-
-### API key rate limits
-
-| Key Type         | Window     | Max Requests |
-| ---------------- | ---------- | ------------ |
-| Streaming API    | 1 hour (default) | 10,000 (default) |
-
-Configure via environment variables:
-
-| Variable                                 | Default   | Description          |
-| ---------------------------------------- | --------- | -------------------- |
-| `STREAMING_API_KEY_RATE_LIMIT_WINDOW_MS` | 3600000   | Window in ms (1 hr)  |
-| `STREAMING_API_KEY_RATE_LIMIT_MAX`       | 10000     | Max requests/window  |
-
-### Login rate limiting
-
-| Limit         | Value                      |
-| ------------- | -------------------------- |
-| Max Attempts  | 5                          |
-| Window        | 15 minutes                 |
-
-## Endpoint Authorization
-
-### Authorization levels
-
-| Level          | Function            | Description                    |
-| -------------- | ------------------- | ------------------------------ |
-| **None**       | -                   | Public endpoint                |
-| **requireAuth**| `requireAuth()`     | Any authenticated user         |
-| **requireAdmin**| `requireAdmin()`   | Admin role required            |
-
-### Response codes
-
-| Code | Meaning                           |
-| ---- | --------------------------------- |
-| 200  | Success                           |
-| 401  | Not authenticated                 |
-| 403  | Authenticated but not authorized  |
-
-### Common endpoint patterns
-
-A global check in `hooks.server.ts` requires a valid session or API key (`event.locals.user`) on every `/api/*` route before it even reaches the route handler, then a second central gate restricts any non-admin ("viewer") session to a fixed allowlist of read-only paths - everything else under `/api/` is admin-only regardless of whether the route handler itself calls `requireAdmin`. Banned users are blocked everywhere.
-
-**Public (no auth):**
-- `/health`, `/api/health`, `/api/ready`
-- `/api/radarr/ping`, `/api/sonarr/ping` (real Radarr/Sonarr's own health check is unauthenticated)
-- `/api/auth/*` (sign-in, sign-up, session endpoints)
-- `/api/settings/logs/client-report` (POST) - crash reports can fire before login
-
-**Viewer-allowed (non-admin sessions, GET/HEAD only unless noted):**
-- `/api/discover/*`, `/api/tmdb/*`, `/api/calendar/*`
-- `/api/library/movies/*`, `/api/library/series/*` (reads)
-- `/api/system/status`
-- `/api/requests` and `/api/requests/*` (own requests: create, read, cancel)
-- Self-scoped `/api/user/*` routes - language, sessions, media-server link, preferences, avatar, notifications
-
-**Admin only (everything else under `/api/`):**
-- `/api/settings/*`
-- `/api/indexers/*`, `/api/download-clients/*` (including reads - not just writes)
-- `/api/radarr/*`, `/api/sonarr/*` (except the `/ping` routes above)
-- Any other `/api/*` route not in the viewer allowlist
-
-### Authentication methods accepted per route
-
-- Most `/api/*` routes: session cookie, or a full-access API key via the `x-api-key` header.
-- `/api/radarr/*` and `/api/sonarr/*` additionally accept the full-access key as an `apikey` or `api_key` query parameter, since arr-compatible clients (e.g. Jellyseerr/Overseerr) send it that way for Radarr/Sonarr connections. Query-string credentials are not accepted anywhere else.
-- The streaming-scoped routes listed above never resolve a session at all - only a streaming-scoped or full-access API key (header or query param) is checked.
-
-## Environment Variables
-
-### Required
-
-| Variable             | Description                          |
-| -------------------- | ------------------------------------ |
-| `BETTER_AUTH_SECRET` | Secret for session signing and encryption |
-
-### Optional
-
-| Variable                      | Default               | Description                    |
-| ----------------------------- | --------------------- | ------------------------------ |
-| `BETTER_AUTH_URL`             | From settings         | Base URL for auth callbacks    |
-| `BETTER_AUTH_TRUSTED_ORIGINS` | None                  | Additional trusted origins     |
-
-### Generating BETTER_AUTH_SECRET
-
-```bash
-# Using openssl
-openssl rand -base64 32
-
-# Using Node.js
-node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
-```
-
-:::danger[Changing BETTER_AUTH_SECRET]
-Changing this secret will:
-- Invalidate all active sessions (users must re-login)
-- Make encrypted API keys unreadable (must regenerate)
-- Cannot be undone
-:::
-
-## Trusted Origins
-
-Cinephage automatically trusts:
-
-1. **Local development:** `localhost:3000`, `localhost:5173`, `127.0.0.1`
-2. **Private networks:** RFC1918 addresses (10.x, 172.16-31.x, 192.168.x)
-3. **Environment configured:** `BETTER_AUTH_URL`, `ORIGIN`
-4. **Settings configured:** External URL from **Settings > System**
-
-## Security Best Practices
-
-### API key security
-
-- **Don't commit keys** to version control
-- **Use environment variables** in scripts
-- **Use Streaming API Key** for media servers (least privilege)
-- **Regenerate compromised keys** immediately
-
-### BETTER_AUTH_SECRET
-
-- **Generate a unique value** for each installation
-- **Back it up securely** - needed for database restoration
-- **Don't change it** unless absolutely necessary
-- **Treat it like a password** - keep it secret
-
-### Network security
-
-- **Use HTTPS** in production
-- **Restrict admin endpoints** with reverse proxy rules
-- **Use VPN** for remote access when possible
-
-## Troubleshooting
-
-### "401 unauthorized"
-
-**Session auth:**
-- Session may have expired - log in again
-- Cookie may be blocked - check browser settings
-
-**API key auth:**
-- Key may be invalid - verify in **Settings > System**
-- Key may be wrong type - use Main API Key for library access
-
-### "403 forbidden"
-
-- Authenticated but not admin
-- Check if endpoint requires admin role
-- Streaming API Key used for non-streaming endpoint
-
-### API key not working
-
-1. **Check key is correct** - Copy from **Settings > System**
-2. **Check header name** - Must be `x-api-key`
-3. **Check permissions** - Streaming key has limited access
-4. **Check rate limits** - May be temporarily blocked
-
-### Sessions invalid after restart
-
-If all sessions are invalidated after restart:
-- `BETTER_AUTH_SECRET` may have changed
-- Database may have been reset
-- This is expected behavior with new secret
-
-## See Also
-
-- [Endpoints Overview](endpoints-overview) - Available API endpoints
-- [Environment Variables](../configuration/environment-variables) - Configuration reference
-- [Settings Explained](../configuration/settings-explained) - UI configuration

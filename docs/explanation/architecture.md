@@ -1,485 +1,128 @@
 ---
-title: Architecture Overview
-description: High-level overview of Cinephage's system architecture and components
-sidebar_position: 1
-tags: [architecture, system, components, explanation]
-keywords: [architecture, system, components, svelte]
+title: Architecture
+description: "How a Cinephage process is built: SvelteKit routes, the server modules behind them, one SQLite handle, and the background services they share."
 ---
 
-# Architecture overview
+# Architecture
 
-This document provides a high-level overview of Cinephage's architecture, explaining how the major components work together.
+Cinephage is one Node process that serves a SvelteKit application, answers an HTTP API, and runs its own background work on the same event loop. There is no worker container, no message broker and no second process to keep alive. That single decision explains most of what follows.
 
-## System Architecture
+## The process
 
-Cinephage follows a modern web application architecture with clear separation of concerns:
+The production entry point is `server.js`. It loads `.env`, raises the keep-alive timeout so reverse proxies do not see spurious 502s, sets a 10 MB request body limit, and then imports `build/index.js` from adapter-node. The server listens on `PORT`, which defaults to `3000`.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     User Interface                          │
-│                    (SvelteKit + Svelte 5)                   │
-└───────────────────────┬─────────────────────────────────────┘
-                        │ HTTP/WebSocket
-                        ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    API Layer                                │
-│         (SvelteKit Routes + Request Handlers)               │
-└───────────────────────┬─────────────────────────────────────┘
-                        │
-        ┌───────────────┼───────────────┐
-        ▼               ▼               ▼
-┌──────────────┐ ┌──────────────┐ ┌──────────────┐
-│   Services   │ │   Database   │ │  External    │
-│   (Business  │ │   (SQLite)   │ │  Services    │
-│    Logic)    │ │              │ │              │
-└──────────────┘ └──────────────┘ └──────────────┘
-        │               │               │
-        ▼               ▼               ▼
-┌─────────────────────────────────────────────────────────────┐
-│              Background Services (Workers)                  │
-│    (Download Monitoring, Library Scanning, Searching)       │
-└─────────────────────────────────────────────────────────────┘
+```text
+one Node process
+├── HTTP server (adapter-node, port 3000)
+│   ├── SvelteKit pages      src/routes/**/+page.server.ts, +page.svelte
+│   ├── HTTP API             src/routes/api/**/+server.ts
+│   ├── arr-compat API       src/routes/api/radarr/**, src/routes/api/sonarr/**
+│   └── SSE streams          src/lib/server/sse.ts
+├── background services      src/lib/server/services/service-manager.ts
+│   ├── schedulers           monitoring, library, EPG, Prowlarr/Jackett sync
+│   ├── loops                download monitor, import service
+│   └── on-demand pools      import/search/portal-scan workers, NNTP, extraction cache
+└── one SQLite handle        src/lib/server/db/connection.ts
 ```
 
-## Core Components
+Runtime requirements are in `package.json`: Node `>=22.17.0`, SvelteKit with adapter-node, Svelte 5, Drizzle ORM over `better-sqlite3`. The published container image builds on a Debian slim Node base and ships the compiled `build/` output plus `server.js`; the source tree is not needed at runtime.
 
-### 1. Web interface
+## Layers
 
-**Technology:** SvelteKit + Svelte 5
+| Layer | Location | Responsibility |
+|---|---|---|
+| Pages | `src/routes/**` | Server-rendered UI. `+page.server.ts` loads data, `+page.svelte` renders it, `+page.server.ts` actions mutate. |
+| HTTP API | `src/routes/api/**/+server.ts` | JSON endpoints used by the UI and by external tools. Most call `requireAdmin(event)` before doing anything. |
+| arr compatibility | `src/routes/api/radarr/api/v3/**`, `src/routes/api/sonarr/api/v3/**` | Radarr/Sonarr-shaped endpoints so existing tools can talk to Cinephage. |
+| Domain services | `src/lib/server/*` | Singleton services holding the real logic: `QualityFilter`, `IndexerManager`, `GrabService`, `ImportService`, `MonitoringScheduler`. |
+| Data access | `src/lib/server/db` | Drizzle schema (`schema.ts`), runtime DDL (`schema-sync.ts`), one shared connection. |
+| Cross-cutting | `src/hooks.server.ts` | CSRF, locale, correlation IDs, authentication, authorisation, rate limiting, security headers. |
 
-The user interface is a modern, reactive web application:
+A page load is not required to go through a service. `src/routes/library/movies/+page.server.ts` builds its own Drizzle query against `movies`, `movie_files`, `root_folders`, `libraries` and `scoring_profiles` because the page needs a shaped list, not a domain operation. Services exist where logic is shared, stateful, or runs outside a request.
 
-- **Server-Side Rendering (SSR)** - Fast initial page loads
-- **Client-Side Hydration** - Interactive after load
-- **Real-time Updates** - WebSocket connections for live data
-- **Responsive Design** - Works on desktop, tablet, and mobile
+## Request lifecycle
 
-**Key UI Modules:**
+`src/hooks.server.ts` composes three handlers with `sequence(csrfGuard, localeHandler, customHandler)`. In order:
 
-- Dashboard - Overview and statistics
-- Library - Movie and TV management
-- Discover - TMDB browsing and search
-- Settings - Configuration interface
-- Activity - Download queue and history
+1. **CSRF** — unsafe methods with a cross-site `Origin` are rejected unless the origin is trusted. A missing `Origin` means a non-browser client and is allowed through.
+2. **Locale** — Paraglide resolves the request language and rewrites `%sveltekit.lang%` in the page chunk.
+3. **Main handler** — assigns a correlation ID and a support ID, opens a request log context, and calls `ensureServicesInitialized()` so the first request of a cold start begins service startup.
 
-### 2. API layer
+The main handler then decides access. Health routes and `/login` are public. Before setup completes, everything redirects to `/setup`. After that, a request without a session is redirected to `/login`, or answered with a `401` JSON body if it is under `/api/`. API keys are accepted through `x-api-key`, and on arr-compat routes also as an `apikey` query parameter, because Seerr-style clients use the query form. Only full-access keys can bridge to their owner's session; streaming-scoped keys are confined to playback routes.
 
-**Technology:** SvelteKit Routes
+Two further gates sit here rather than in layouts: `/settings/**` and `/livetv/**` require the `admin` role, and non-admin sessions are restricted to a narrow API allowlist (read-only library, discover, calendar and search surfaces, plus a few self-scoped user actions such as own requests and preferences). A layout load is not an authorisation boundary in SvelteKit, so these checks live where a crafted `__data.json` request cannot skip them.
 
-RESTful API endpoints handle all data operations:
+Responses get a correlation header, rate-limit headers on `/api/`, security headers, and cookie hardening. Streaming routes get a sandboxed content policy instead of the page policy.
 
-```
-/api/library/movies      - Movie CRUD operations
-/api/search             - Multi-indexer search
-/api/download/*         - Download management
-/api/queue/*            - Queue operations
-/api/settings/*         - Configuration
-```
+## Server modules
 
-**Features:**
+Everything under `src/lib/server` is grouped by domain:
 
-- Request validation with Zod schemas
-- Authentication via Better Auth
-- API key support for external access
-- Rate limiting for protection
+| Directory | Contains |
+|---|---|
+| `indexers/` | Definition loading, the search orchestrator, parser, protocol clients, rate limits, status tracking |
+| `quality/` | Quality filter, release enrichment, TMDB matching, multi-quality buckets |
+| `scoring/` | Format registry, matcher, scorer, built-in profiles |
+| `filters/` | Decision and content pipelines, including the grab decision stages |
+| `acquisition/` | Acquisition intents and reservations, media occupancy locks |
+| `downloads/`, `downloadClients/` | Grab handlers, queue, client adapters, import pipeline, stalled-download rules |
+| `monitoring/` | Scheduler, tasks, specifications, monitoring search |
+| `tasks/`, `workers/` | Task registry, task settings and history, worker base classes and pools |
+| `library/` | Scans, matching, naming, file organisation, library jobs |
+| `subtitles/`, `streaming/`, `livetv/`, `music/` | Media-specific subsystems |
+| `db/`, `auth/`, `logging/`, `settings/`, `services/` | Storage, identity, logs, configuration, service lifecycle |
 
-**Radarr/Sonarr-compatible API:**
+## Database
 
-Alongside its native REST API, Cinephage exposes a compatibility layer under `/api/radarr` and `/api/sonarr` that speaks the Radarr v3 / Sonarr v3 API dialect. This lets tools built for Radarr/Sonarr (request managers like Overseerr/Seerr/Pulsarr, notification tools, etc.) talk to Cinephage without modification. See [Arr Compatibility API](/guides/configure/system/arr-compat) for details.
+There is exactly one SQLite connection per process. `src/lib/server/db/connection.ts` resolves the path in one order — `AUTH_DATABASE_URL`, then `DATABASE_URL`, then `DATA_DIR/cinephage.db` — opens it with `better-sqlite3`, and applies pragmas: WAL journal, `synchronous=NORMAL`, a 5 s busy timeout, `foreign_keys=ON`, a 32 MB page cache. It also chmods the database and its `-wal`/`-shm` companions to `0600`, because the file holds sessions and password hashes.
 
-### 3. Services layer
+Types and runtime schema are two different files on purpose:
 
-**Business Logic**
+- `src/lib/server/db/schema.ts` declares the Drizzle tables. Queries are typed from it.
+- `src/lib/server/db/schema-sync.ts` contains the DDL that actually runs. When the database is initialised — lazily, on the first HTTP request (see [Startup and shutdown](#startup-and-shutdown)) — it creates `schema_migrations`, backfills migration records for older databases, repairs column drift, runs every `CREATE TABLE IF NOT EXISTS`, applies pending migrations and then verifies integrity. `CURRENT_SCHEMA_VERSION` is `210`.
 
-Services contain the core application logic:
+The tables are created by `schema-sync.ts` rather than by a separate migration tool, so a fresh database and an upgraded one take the same code path. Before applying pending migrations on an existing install, the app writes a pre-update database backup.
 
-| Service             | Responsibility                      |
-| ------------------- | ----------------------------------- |
-| `LibraryService`    | Media management, file organization |
-| `SearchService`     | Multi-indexer search orchestration  |
-| `DownloadService`   | Download client integration         |
-| `MonitoringService` | Automated content monitoring        |
-| `SubtitleService`   | Subtitle search and management      |
-| `QualityService`    | Scoring and format evaluation       |
+## Background work
 
-**Design Pattern:**
+Services implement a `BackgroundService` interface with `start()`, `stop()` and a status. `src/lib/server/services/initializer.ts` registers them and calls `startAll()`, which returns immediately; each service then initialises on its own. Among them:
 
-- Singleton services with lazy initialization
-- Clear interfaces for testability
-- Error handling with typed errors
+- `MonitoringScheduler` — the task scheduler described in [Workers and tasks](/explanation/workers-and-tasks).
+- `DownloadMonitorService` — polls download clients and moves queue items forward.
+- `ImportService` — copies or links completed downloads into the library.
+- `LibraryScheduler` plus `LibraryJobWorker` instances — scans and library jobs.
+- `EpgScheduler`, `LiveTvAccountManager`, `StalkerPortalManager` — Live TV.
+- `ProwlarrSyncScheduler`, `JackettSyncScheduler` — mirror indexers from upstream managers.
+- `CaptchaSolver`, `NntpManager`, `ExtractionCacheManager`, `MediaBrowserNotifier`, `ReconciliationService`, `DebridPollService`, `CinephageApiService` — infrastructure.
 
-### 4. Database
+Long operations that a browser is waiting on report progress over Server-Sent Events (`text/event-stream`), not WebSockets. The library scan status, job events and auto-search endpoints all use the shared helpers in `src/lib/server/sse.ts`.
 
-**Technology:** SQLite 3
+## Startup and shutdown
 
-Single-file embedded database:
+Startup is lazy: the process starts listening without touching the database, and the first HTTP request calls `ensureServicesInitialized()` without waiting for it. That kicks off database initialisation (schema sync, then a VACUUM pass that is allowed to fail, then keyword blocklist defaults), seeds the default scoring profiles, and registers and starts the background services. Because `/api/health` is itself a request, the Docker healthcheck triggers this path; the route answers immediately and reports `"starting"` until `ServiceManager` has started the services. Nothing runs before the first request arrives.
 
-**Advantages:**
+Shutdown handles `SIGTERM` and `SIGINT`. It stops the import service, stops all registered services, checkpoints the WAL and closes the connection. If that takes longer than 30 seconds the process exits anyway, so a stuck service cannot block a container restart forever.
 
-- No separate database server required
-- Easy backups (simple file copy)
-- Zero configuration
-- Excellent performance for single-user workloads
+## Following one action end to end
 
-**Schema Organization:**
+Pressing Search on a movie detail page touches most of the layers in order. This is the actual path through the code:
 
-- 60+ tables organized by feature
-- Foreign key relationships
-- Indexes for query performance
-- Schema versioning for migrations
+1. The browser calls `GET /api/search` with the movie's TMDB ID and title.
+2. `hooks.server.ts` resolves the session, checks the admin role, and applies the API rate limit.
+3. The route builds `SearchCriteria`, resolves title variants through `AlternateTitleService`, and asks `IndexerManager` for an enhanced search.
+4. `SearchOrchestrator` filters indexers, fans out with per-indexer timeouts, deduplicates, filters, parses and scores.
+5. The response returns sorted releases with a score and a `parsed` block, plus per-indexer and rejection diagnostics.
+6. The user picks one, and the UI posts to the grab endpoint, which calls `GrabService.grab()`.
+7. `GrabService` runs `GrabDecisionPipeline`, reserves the target through `AcquisitionService` using the pipeline's decision, and hands the release to the protocol handler.
+8. The handler adds the torrent, NZB or stream to the download client and writes a `download_queue` row.
+9. `DownloadMonitorService` polls the client, updates the row, and hands completed downloads to `ImportService`.
+10. `ImportService` moves or links the file into the library, records it in `movie_files`, and emits `file:imported`.
+11. `MediaBrowserNotifier` queues a targeted library update so Jellyfin, Emby or Plex rescans that path.
 
-**Major Table Groups:**
+Every step leaves a record: a log entry with the correlation ID, a queue row, a history row. When something does not happen, the first question is which of the eleven steps stopped.
 
-- Authentication (Better Auth tables)
-- Library (movies, series, episodes)
-- Downloads (queue, history, clients)
-- Indexers (definitions, status)
-- Quality (profiles, formats, scoring)
-- Subtitles (providers, languages, files)
-- Live TV (portals, channels, EPG)
+## What this architecture does not have
 
-### 5. External integrations
-
-Cinephage integrates with numerous external services:
-
-**Metadata:**
-
-- TMDB - Movie, TV metadata, and external ID lookups (TVDB/IMDB IDs are resolved via TMDB's external IDs API)
-- IMDB - External ID linking
-
-**Download Clients:**
-
-- Torrent: qBittorrent, Transmission, Deluge, rTorrent, aria2
-- Usenet: SABnzbd, NZBGet
-
-**Indexers:**
-
-- Torrent trackers (via YAML definitions)
-- Usenet indexers (Newznab/Torznab)
-- Streaming providers
-
-**Subtitles:**
-
-- 12 subtitle providers
-- OpenSubtitles, Addic7ed, SubDL, etc.
-
-**Media Servers:**
-
-- Jellyfin notifications
-- Emby notifications
-- Plex notifications
-- Optional Kodi-style `.nfo`/artwork sidecar files written alongside imports, so `.strm`-based libraries have metadata media servers can read without probing the stream (see [Sidecar Files](/guides/configure/system/sidecar-files))
-
-### 6. Background services
-
-**Technology:** Node.js with custom worker system
-
-Long-running background processes:
-
-**Service Manager:**
-
-- Registers all background services
-- Manages startup/shutdown
-- Handles service health monitoring
-
-**Key Services:**
-
-| Service                | Purpose                                                                                   | Schedule     |
-| ----------------------- | ------------------------------------------------------------------------------------------- | ------------ |
-| `MonitoringScheduler`   | Single scheduler driving all scheduled tasks (missing/upgrade/cutoff-unmet search, new episode checks, subtitle search/upgrade, smart list refresh, library reconciliation, history cleanup, DB backup) | Configurable per task |
-| `DownloadMonitorService`| Queue monitoring and import                                                                | Real-time    |
-| `ExternalIdService`     | TMDB ID caching                                                                            | Periodic     |
-| `SubtitleSyncService`   | Native subtitle sync engine                                                                | On-demand    |
-| `EpgScheduler`          | EPG data updates                                                                           | Configurable |
-| `CaptchaSolver`         | Cloudflare bypass                                                                          | On-demand    |
-| `MediaBrowserNotifier`  | Jellyfin/Emby/Plex updates                                                                 | Event-driven |
-
-### 7. Worker system
-
-**Concurrent Task Processing**
-
-Workers handle background operations with concurrency limits:
-
-**Worker Types:**
-
-- `ImportWorker` - File import operations
-- `SearchWorker` - Indexer searches
-- `SubtitleSearchWorker` - Subtitle downloads
-- `StreamWorker` - HLS streaming
-- `PortalScanWorker` - Stalker portal scanning
-- `ChannelSyncWorker` - Channel synchronization
-
-**Concurrency Control:**
-
-```yaml
-environment:
-  - WORKER_MAX_STREAMS=10
-  - WORKER_MAX_IMPORTS=5
-  - WORKER_MAX_SCANS=2
-```
-
-## Data Flow
-
-### Adding a movie
-
-```
-User clicks "Add to Library"
-    ↓
-API receives request
-    ↓
-Validate input with Zod
-    ↓
-Insert into movies table
-    ↓
-If monitored: Trigger search
-    ↓
-SearchWorker queries indexers
-    ↓
-Score releases
-    ↓
-Grab best release
-    ↓
-Send to download client
-    ↓
-DownloadMonitor waits for completion
-    ↓
-ImportWorker imports file
-    ↓
-Organize file according to naming settings
-    ↓
-Send notifications
-```
-
-### Library scanning
-
-```
-Scheduler triggers scan
-    ↓
-Scan directory for video files
-    ↓
-For each file:
-    - Extract metadata (ffprobe)
-    - Match to TMDB
-    - Insert/update database
-    ↓
-Mark unmatched files
-    ↓
-Update library statistics
-```
-
-### Search and download
-
-```
-Monitoring task or manual search
-    ↓
-Query all enabled indexers
-    ↓
-Aggregate results
-    ↓
-Remove duplicates
-    ↓
-Score each release:
-    - Base score (resolution)
-    - Source bonus (BluRay, WEB-DL)
-    - Codec bonus (x265, AV1)
-    - Custom format scores
-    ↓
-Select highest scoring
-    ↓
-Send to download client
-    ↓
-Add to download queue
-```
-
-## Authentication System
-
-**Technology:** Better Auth
-
-Modern authentication with multiple methods:
-
-**Features:**
-
-- Session-based authentication
-- API key support
-- Role-based access control
-- CSRF protection
-- Secure password hashing
-
-**Components:**
-
-- User table - Account storage
-- Session table - Active sessions
-- API key table - External access
-- Rate limiting - Abuse prevention
-
-## Configuration Management
-
-**Environment Variables**
-
-Server-level configuration via environment:
-
-- Server binding (HOST, PORT)
-- URLs (ORIGIN, BETTER_AUTH_URL)
-- System (PUID, PGID, TZ)
-- Workers (WORKER*MAX*\*)
-- Advanced (timeouts, limits)
-
-**Database Settings**
-
-User-configurable via UI:
-
-- Quality profiles
-- Indexer configurations
-- Download client settings
-- Language profiles
-- All stored in database
-
-**YAML Definitions**
-
-Indexer definitions (Cardigann-style YAML, one file per site):
-
-- Loaded from YAML files on disk (bundled definitions plus an optional custom definitions directory)
-- Cached in memory and reloadable without restarting Cinephage
-- Indexer *instances* (credentials, priority, category mappings) are configured via the UI and stored in the database; the definitions themselves are files, not database rows
-
-## Scalability Considerations
-
-### Single-User design
-
-Cinephage is optimized for personal use:
-
-- SQLite handles single-user workloads excellently
-- No need for complex database clustering
-- Simple deployment model
-
-### Resource limits
-
-Worker limits prevent resource exhaustion:
-
-- Concurrent operations capped
-- Memory usage controlled
-- CPU-intensive tasks queued
-
-### Caching strategy
-
-Multiple cache layers:
-
-- In-memory caching for hot data
-- Database caching for metadata
-- File system caching for streams
-- External ID caching to reduce TMDB calls
-
-## Security Architecture
-
-### Defense in depth
-
-Multiple security layers:
-
-1. **Authentication** - Verify user identity
-2. **Authorization** - Check permissions
-3. **Input Validation** - Zod schemas
-4. **CSRF Protection** - Token validation
-5. **Rate Limiting** - Prevent abuse
-6. **API Keys** - Scoped access
-
-### Secrets management
-
-Sensitive data handling:
-
-- API keys stored encrypted
-- Environment variables for server secrets
-- Database for user credentials (hashed)
-- Never log sensitive data
-
-### Network security
-
-- HTTPS recommended for production
-- Origin validation for CSRF
-- Trusted origins whitelist
-- Secure cookie settings
-
-## Deployment Architecture
-
-### Docker (recommended)
-
-Containerized deployment:
-
-- Single container with all components
-- Volume mounts for persistence
-- Environment variables for configuration
-- Health checks for monitoring
-
-### Process model
-
-Inside the container:
-
-```
-Main Process (Node.js)
-├── SvelteKit Server (HTTP requests)
-├── Service Manager (background services)
-└── Worker Pool (concurrent tasks)
-```
-
-## Monitoring and Observability
-
-### Logging
-
-Structured logging throughout:
-
-- Request/response logging
-- Service activity logging
-- Error logging with stack traces
-- Configurable log levels
-
-### Health checks
-
-Endpoints for monitoring:
-
-- `/api/health` - Basic health (DB connectivity, services)
-- `/api/ready` - Ready for traffic (services started)
-- Service status reporting
-
-### Metrics
-
-Key metrics tracked:
-
-- Library size
-- Download queue depth
-- Search performance
-- Error rates
-
-## Future Architecture Considerations
-
-### Potential enhancements
-
-- **Read Replicas** - For very large libraries
-- **Distributed Workers** - Separate worker processes
-- **Plugin System** - Third-party extensions
-- **GraphQL API** - Alternative to REST
-
-### Current limitations
-
-- Single-node design
-- SQLite for database
-- In-process workers
-- File-system based storage
-
-## Technology Stack Summary
-
-| Layer          | Technology                      |
-| -------------- | ------------------------------- |
-| Frontend       | SvelteKit, Svelte 5, TypeScript |
-| Backend        | Node.js, SvelteKit              |
-| Database       | SQLite 3                        |
-| Authentication | Better Auth                     |
-| Validation     | Zod                             |
-| Testing        | Vitest                          |
-| Container      | Docker                          |
-
-## See Also
-
-- [Workers and Tasks](workers-and-tasks)
-- [Quality Scoring](quality-scoring)
-- [Design Decisions](design-decisions)
-- [Database Schema](/reference/database/schema-overview) - Complete database structure
-- [Getting Started](/getting-started/) - Installation and setup
+- No separate worker process, so a long import and an API request share one event loop. `better-sqlite3` is synchronous, which is why individual queries are kept short and why heavy jobs yield between items.
+- No message broker. Durable work is rows in SQLite (`library_jobs`, `download_queue`, `pending_releases`), claimed by in-process workers.
+- No multi-instance support. Two containers against one database file would both run schedulers and both poll the same clients.

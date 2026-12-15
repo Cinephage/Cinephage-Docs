@@ -34,14 +34,14 @@ export function NetworkPhase(props: {
 			sel: props.s.proxyMode === 'caddy',
 			onClick: () => props.setField('proxyMode', 'caddy'),
 			title: 'Caddy',
-			desc: 'Generates a Caddyfile.',
+			desc: 'Routes from Docker labels; no Caddyfile.',
 			iconSlug: 'caddy'
 		},
 		{
 			sel: props.s.proxyMode === 'nginx',
 			onClick: () => props.setField('proxyMode', 'nginx'),
 			title: 'Nginx',
-			desc: 'Generates nginx/default.conf.',
+			desc: 'Generates an nginx site config.',
 			iconSlug: 'nginx'
 		},
 		{

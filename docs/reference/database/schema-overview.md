@@ -1,342 +1,142 @@
 ---
-title: Database Schema Overview
-description: Overview of Cinephage's SQLite database structure and tables
-sidebar_position: 1
-tags: [database, schema, sqlite, reference]
-keywords: [database, schema, sqlite, tables]
+title: Schema overview
+description: How Cinephage builds and upgrades its SQLite schema at runtime, without external migration files.
 ---
 
-# Database schema overview
+# Schema overview
 
-This reference provides an overview of Cinephage's database structure, including major tables and their relationships.
+Cinephage stores everything in one SQLite database. There is no separate database server and no external migration tool: the schema is defined in TypeScript, created lazily on the first HTTP request, and upgraded in place by numbered migrations that run in order.
 
-## Database Information
+## The database file
 
-- **Engine:** SQLite 3
-- **Location:** `/config/data/cinephage.db` (Docker) or `data/cinephage.db` (local)
-- **Format:** Single-file database
-- **Backup:** Simple file copy when Cinephage is stopped
+| Setting | Value |
+|---|---|
+| Engine | SQLite through `better-sqlite3` (synchronous) |
+| Path precedence | `AUTH_DATABASE_URL` → `DATABASE_URL` → `DATA_DIR/cinephage.db` |
+| Default path | `data/cinephage.db` (Docker: under the mounted config directory) |
+| File mode | `0600`, with `-wal` and `-shm` companions also restricted |
 
-## Schema Version
+One connection is shared by the data layer and the auth layer. They used to open separate handles with different pragmas, which risked lock contention and, when the path variables diverged, two different databases. There is now a single owner of the handle, and every consumer uses it.
 
-Cinephage uses schema versioning for migrations:
-
-- Current schema version is stored in database metadata
-- Automatic migrations run on startup when needed
-- Backward compatibility maintained within major versions
-
-## Major Table Categories
-
-### Authentication (better auth)
-
-User authentication and session management:
-
-| Table             | Purpose                        |
-| ----------------- | ------------------------------ |
-| `user`            | User accounts and profile data |
-| `session`         | Active authentication sessions |
-| `account`         | OAuth/SSO account links        |
-| `verification`    | Email verification tokens      |
-| `apikey`          | API key storage                |
-| `rateLimit`       | Rate limiting data             |
-
-### Library
-
-Core media library data:
-
-| Table                  | Purpose                              |
-| ---------------------- | ------------------------------------ |
-| `movies`               | Movie metadata and monitoring status |
-| `movie_files`          | Physical movie files                 |
-| `series`               | TV shows metadata                   |
-| `seasons`              | Season information                   |
-| `episodes`             | Episode metadata                     |
-| `episode_files`        | Physical episode files               |
-| `root_folders`         | Configured Root Folders              |
-| `libraries`            | First-class library entities (system + custom) |
-| `library_root_folders` | Root folders assigned to each library |
-| `unmatched_files`      | Files awaiting manual matching       |
-| `library_scan_history` | Scan operation history               |
-
-### Downloads
-
-Download client integration:
-
-| Table               | Purpose                        |
-| ------------------- | ------------------------------ |
-| `download_queue`    | Active downloads               |
-| `download_history`  | Completed downloads            |
-| `download_clients`  | Download client configurations |
-| `blocklist`         | Failed/problematic releases    |
-| `pending_releases`  | Releases awaiting download     |
-
-### Indexers
-
-Content source management:
-
-| Table                 | Purpose                        |
-| --------------------- | ------------------------------ |
-| `indexers`            | Configured indexer instances   |
-| `indexer_status`      | Health status tracking         |
-
-Indexer YAML definitions themselves are not stored in a database table - they are loaded from `.yaml` files on disk (see [Environment Variables](../configuration/environment-variables) for `INDEXER_DEFINITIONS_PATH`/`INDEXER_CUSTOM_DEFINITIONS_PATH`).
-
-### Quality
-
-Scoring and quality management:
-
-| Table                | Purpose                      |
-| -------------------- | ---------------------------- |
-| `scoring_profiles`   | Quality profile definitions  |
-| `profile_size_limits`| Size constraints per profile |
-| `custom_formats`     | Custom format rules          |
-| `delay_profiles`     | Download delay settings      |
-
-### Monitoring
-
-Automated task management:
-
-| Table                 | Purpose                  |
-| --------------------- | ------------------------ |
-| `monitoring_settings` | Task configuration       |
-| `monitoring_history`  | Task execution history   |
-| `task_settings`       | Background task settings |
-| `task_history`        | Task run history         |
-
-### Subtitles
-
-Subtitle management:
-
-| Table                | Purpose                      |
-| -------------------- | ---------------------------- |
-| `language_profiles`  | Language preference profiles |
-| `subtitle_providers` | Provider configurations      |
-| `subtitles`          | Downloaded subtitle records  |
-| `subtitle_history`   | Download history             |
-| `subtitle_blacklist` | Rejected subtitle entries    |
-| `subtitle_settings`  | Global subtitle settings     |
-
-### Smart Lists
-
-Dynamic content lists:
-
-| Table                      | Purpose             |
-| -------------------------- | ------------------- |
-| `smart_lists`              | List definitions    |
-| `smart_list_items`         | Items in each list  |
-| `smart_list_refresh_history`| List update history |
-
-### Streaming
-
-Streaming and NZB streaming:
-
-| Table                    | Purpose                       |
-| ------------------------ | ----------------------------- |
-| `stream_extraction_cache`| Stream processing cache       |
-| `nntp_servers`           | Usenet server configurations  |
-| `nzb_stream_mounts`      | NZB streaming mounts          |
-| `nzb_segment_cache`      | Segment caching for streaming |
-
-### Live TV
-
-Live TV:
-
-| Table                    | Purpose                           |
-| ------------------------ | --------------------------------- |
-| `stalker_portals`        | Stalker portal configurations     |
-| `portal_scan_results`    | MAC address scan results          |
-| `portal_scan_history`    | Scan operation history            |
-| `livetv_accounts`        | Live TV account configs (unified) |
-| `livetv_channels`        | Channel information               |
-| `livetv_categories`      | Channel categories                |
-| `channel_categories`     | User category assignments         |
-| `channel_lineup_items`   | User channel lineups              |
-| `channel_lineup_backups` | Backup source configurations      |
-| `epg_programs`           | Electronic program guide data     |
-
-### System
-
-Application settings and metadata:
-
-| Table                    | Purpose                   |
-| ------------------------ | ------------------------- |
-| `settings`               | Application settings      |
-| `library_settings`       | Library-specific settings |
-| `naming_settings`        | File naming configuration |
-| `naming_presets`         | Built-in naming presets   |
-| `captcha_solver_settings`| Captcha solver config     |
-| `media_browser_servers`  | Jellyfin/Emby connections |
-| `external_id_cache`      | TMDB external ID cache    |
-| `alternate_titles`       | Title aliases             |
-| `userApiKeySecrets`      | API key secrets           |
-
-## Key Relationships
-
-### Movie relationships
-
-```
-movies
-├── movie_files (one-to-many)
-├── subtitles (one-to-many)
-└── root_folders (many-to-one)
-```
-
-### TV shows relationships
-
-```
-series
-├── seasons (one-to-many)
-│   └── episodes (one-to-many)
-│       ├── episode_files (one-to-many)
-│       └── subtitles (one-to-many)
-└── root_folders (many-to-one)
-```
-
-### Download flow
-
-```
-movies/episodes
-└── download_queue (one-to-one while downloading)
-    ├── download_clients (many-to-one)
-    └── download_history (becomes history entry)
-```
-
-## Common Queries
-
-Cinephage's schema is defined with Drizzle ORM, which maps camelCase JS property names to snake_case SQLite column names (e.g. the `tmdbId` field is stored in a `tmdb_id` column). The examples below use the actual on-disk snake_case column names, as required for raw `sqlite3` queries.
-
-### List all movies
+Pragmas applied at open:
 
 ```sql
-SELECT id, title, year, monitored, tmdb_id
-FROM movies
-ORDER BY title;
+PRAGMA journal_mode      = WAL;
+PRAGMA synchronous       = NORMAL;
+PRAGMA busy_timeout      = 5000;
+PRAGMA wal_autocheckpoint = 4000;
+PRAGMA temp_store        = MEMORY;
+PRAGMA foreign_keys      = ON;
+PRAGMA cache_size        = -32000;  -- 32 MB
 ```
 
-### Count monitored items
+A pragma failure is logged and initialization continues with SQLite defaults: a read-only or odd filesystem should not make the app unstartable.
 
-```sql
-SELECT
-  (SELECT COUNT(*) FROM movies WHERE monitored = 1) as monitored_movies,
-  (SELECT COUNT(*) FROM series WHERE monitored = 1) as monitored_series;
+## Two definitions of the schema
+
+There are two sources, and they serve different purposes.
+
+| File | Role |
+|---|---|
+| `src/lib/server/db/schema.ts` | Drizzle table objects and TypeScript types. This is what application code imports. |
+| `src/lib/server/db/schema-sync.ts` | The DDL that actually creates tables and indexes at runtime. |
+
+They are kept in parity by tests, but neither file alone is the whole runtime schema: migrations also create tables and add columns. `schema-sync.ts` defines the base tables, while `src/lib/server/db/migrations/` adds the rest (for example `arr_id_mappings`, `built_in_profile_score_overrides`, and `userApiKeySecrets`). At runtime the DDL plus the applied migrations are authoritative: a column missing from both will not exist in the database, and a query selecting it fails.
+
+`schema-sync.ts` contains:
+
+- `TABLE_DEFINITIONS` — the base `CREATE TABLE IF NOT EXISTS` strings (a handful of tables are created only by migrations)
+- `INDEX_DEFINITIONS` — 181 `CREATE INDEX` / `CREATE UNIQUE INDEX` statements
+- `CURRENT_SCHEMA_VERSION` — `210`
+
+## What happens on the first request
+
+Database initialization is lazy. The first HTTP request goes through the server hook, which calls `ensureServicesInitialized()`; that opens the database and runs the sync once, behind a promise so concurrent requests wait instead of racing. During a build the initializer returns before it opens the database.
+
+The sync itself runs in a fixed order:
+
+1. **Create `schema_migrations`** if it does not exist.
+2. **Backfill migration records** for databases that predate the current migration table.
+3. **Detect and repair schema drift** — columns that the recorded version says should exist but do not.
+4. **Clean up legacy Live TV tables** left by an older feature rewrite.
+5. **Create every table** with `CREATE TABLE IF NOT EXISTS`.
+6. **Create every index**, logging a warning rather than failing if one cannot be created.
+7. **Apply pending migrations** in version order, skipping versions already recorded as successful.
+8. **Ensure the Better Auth indexes** exist after any auth schema repair.
+9. **Verify schema integrity** and record the schema version.
+
+Before step 7, if the database already has a `schema_migrations` table and pending migrations, a pre-update backup is written. If an upgrade goes wrong, that file is what you restore.
+
+After the sync, database maintenance runs: the first sync after an upgrade switches SQLite to `auto_vacuum = INCREMENTAL` with a one-time `VACUUM`, and every later sync reclaims freed pages. A failure here is logged and ignored — a VACUUM that runs out of memory must not leave the instance unstartable.
+
+### `schema_migrations`
+
+| Column | Meaning |
+|---|---|
+| `version` | Integer migration number, primary key |
+| `name` | Human-readable migration name |
+| `checksum` | Hash of the migration's source, stored with the record |
+| `applied_at` | Timestamp |
+| `execution_time_ms` | Duration |
+| `success` | `0` marks a failed migration, which is retried on the next sync |
+
+207 migrations are registered, numbered `v002` through `v210` (versions 99 and 172 were never used). Version 1 is the initial schema and is handled entirely by `TABLE_DEFINITIONS`. A fresh install creates every table from the DDL and then applies all 207 registered migrations, because none are recorded in `schema_migrations` yet; the migrations are written to be idempotent and mostly no-op on a database that already has the current shape.
+
+A fresh install and an upgraded install therefore converge on the same schema by different paths: the new one gets every table from the DDL and replays every migration against it, while the old one gets its tables from history plus any DDL added since.
+
+## Migrations
+
+Migrations live in `src/lib/server/db/migrations/`, one file per version, and are registered in `migrations/index.ts`. They are plain TypeScript functions that receive the SQLite handle:
+
+```ts
+export const migration_v210: MigrationDefinition = {
+  version: 210,
+  name: 'media_browser_jellyfin_emby_sign_in',
+  apply: (sqlite) => {
+    // ALTER TABLE, CREATE INDEX, data backfill
+  }
+};
 ```
 
-### Recent downloads
+Conventions that matter when reading them:
 
-```sql
-SELECT
-  dh.id,
-  dh.title,
-  dh.quality,
-  dh.created_at
-FROM download_history dh
-ORDER BY dh.created_at DESC
-LIMIT 10;
-```
+- Additive changes use `ALTER TABLE … ADD COLUMN` and check `tableExists` / column presence first, because a fresh install may already have the column from `TABLE_DEFINITIONS`.
+- Destructive rebuilds (changing a constraint, renaming a column) create a new table, copy rows, drop the old one, and rename — SQLite cannot alter constraints in place.
+- Data migrations are versioned the same way as structure. A migration that rewrites `subtitles.relative_path` is not separable from one that adds a column.
+- A migration that throws is recorded with `success = 0` and retried on the next sync, so migrations must be written to be re-runnable.
 
-### Files missing quality info
+## Domains
 
-```sql
-SELECT
-  m.title,
-  m.year
-FROM movies m
-LEFT JOIN movie_files mf ON m.id = mf.movie_id
-WHERE m.monitored = 1
-  AND (mf.id IS NULL OR mf.quality IS NULL);
-```
+The schema is easier to navigate by domain than alphabetically. The [table reference](/reference/database/table-reference) lists every table; this is the shape.
 
-## Database Size Estimates
+| Domain | What it covers |
+|---|---|
+| Auth and access | Users, sessions, accounts, API keys, per-user secrets, rate limits, media-server links |
+| Configuration | Key/value settings, language profiles and settings, naming, monitoring, task settings, captcha solver, Cinephage Network |
+| Library | Movies, series, seasons, episodes, files, alternate titles, unmatched files, libraries and root folders |
+| Scanning and jobs | Scan history, library jobs and job items, naming pattern config, duplicate suppression |
+| Acquisition | Indexers and their status, download clients, queue, history, blocklist, pending releases, acquisition intents and reservations |
+| Quality | Scoring profiles, size limits, custom formats, resolution categories, delay profiles |
+| Subtitles | Providers, subtitle rows, search state, history, blacklist |
+| Requests and discovery | Requests, per-user request settings, request notifications, smart lists and their items |
+| Notifications | Connections, deliveries, release events |
+| Media servers | Server configs, per-user links, synced items and runs, plugin state |
+| Storage | Storage items, server links, insights, reconciliation state |
+| Live TV | Stalker portals and accounts, channel caches and lineups, EPG programs, backups |
+| Music | Artists, albums, tracks, track files, import jobs, lookup cache, scan issues, stream cache |
+| History and diagnostics | Rename history, rejected releases, import and renaming failures, metadata conflicts, task history |
 
-Typical database sizes:
+## Growth and maintenance
 
-| Library Size   | Database Size | Notes          |
-| -------------- | ------------- | -------------- |
-| 100 movies     | 1-2 MB        | Minimal        |
-| 1,000 movies   | 5-10 MB       | Small library  |
-| 10,000 movies  | 20-50 MB      | Medium library |
-| 50,000+ movies | 100-200 MB    | Large library  |
+SQLite handles a large library comfortably, but the file does grow.
 
-Size factors:
+- WAL mode means the `-wal` file can be large during heavy scanning; it is checkpointed automatically at 4000 pages and truncated when the last connection closes cleanly.
+- Deleted rows leave free pages. Incremental auto-vacuum reclaims them each sync; a one-time full `VACUUM` runs when the mode is first enabled.
+- Database backups are available from **Settings → System → Backup & Restore**, and a backup is taken automatically before applying pending migrations.
+- Restoring an older file is safe as long as the schema version is not ahead of the running build; an older schema has pending migrations, which run on the next request.
 
-- Number of movies/series/episodes
-- Download history retention
-- Subtitle records
-- Cache tables
+## Related
 
-## Backup and Maintenance
-
-### Creating backups
-
-```bash
-# While Cinephage is stopped
-cp /path/to/config/data/cinephage.db /path/to/backups/cinephage-$(date +%Y%m%d).db
-
-# Or use SQLite online backup (while running)
-sqlite3 /path/to/config/data/cinephage.db ".backup /path/to/backups/cinephage-$(date +%Y%m%d).db"
-```
-
-### Database optimization
-
-```bash
-# Vacuum (reclaim space, optimize)
-sqlite3 /path/to/config/data/cinephage.db "VACUUM;"
-
-# Analyze (update statistics)
-sqlite3 /path/to/config/data/cinephage.db "ANALYZE;"
-```
-
-Run optimization monthly or after large imports.
-
-### Integrity check
-
-```bash
-# Check for corruption
-sqlite3 /path/to/config/data/cinephage.db "PRAGMA integrity_check;"
-
-# Should return "ok"
-```
-
-## Accessing the Database
-
-### Docker access
-
-```bash
-# Enter container shell
-docker exec -it cinephage sh
-
-# Access database
-sqlite3 /config/data/cinephage.db
-
-# Or run query directly
-docker exec cinephage sqlite3 /config/data/cinephage.db "SELECT COUNT(*) FROM movies;"
-```
-
-### Local access (if not using Docker)
-
-```bash
-# Direct access
-sqlite3 /path/to/config/data/cinephage.db
-```
-
-## Schema Migrations
-
-Cinephage handles schema migrations automatically:
-
-1. Current version stored in database
-2. On startup, check if migrations needed
-3. Apply pending migrations in order
-4. Update version number
-
-:::warning
-- Back up before major version upgrades
-- Do not manually modify schema
-- Report migration errors as bugs
-:::
-
-## See Also
-
-- [Backup and Restore](/guides/deploy/backup-restore) - Data protection
-- [Troubleshooting](/guides/deploy/troubleshooting) - Common issues
-- [Performance Tuning](/guides/deploy/performance-tuning) - Optimization guide
-- [SQLite Documentation](https://www.sqlite.org/docs.html)
+- [Table reference](/reference/database/table-reference) for every table and its key columns
+- [Backup and restore](/system/backup-restore) for scheduled backups and restore steps
+- [Architecture](/explanation/architecture) for how services sit around the database

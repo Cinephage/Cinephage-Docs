@@ -1,182 +1,225 @@
 ---
-title: Naming Tokens
-description: Complete list of tokens for file naming patterns
-sidebar_position: 2
-tags: [naming, tokens, reference]
-keywords: [naming, tokens, variables, patterns]
+title: Naming tokens
+description: Every naming token the rename engine supports, with examples, format specifiers, and sample schemes.
 ---
 
 # Naming tokens
 
-This reference lists all available tokens for customizing file naming patterns in Cinephage.
+Cinephage builds file and folder names from a format string. The string is plain text plus tokens in braces; each token is replaced by a value read from the movie, series, episode, or file. Token names are case-insensitive, and a handful have aliases kept for compatibility with Sonarr and Radarr schemes.
 
-## Overview
-
-Naming tokens allow dynamic construction of filenames and paths based on media metadata. Tokens are enclosed in curly braces `{}` and are replaced with actual values during organization.
-
-Canonical token names have no spaces (e.g. `{CleanTitle}`), but many tokens also accept one or more older, space-containing alias names for convenience and backward compatibility (e.g. `{Movie CleanTitle}`, `{Series CleanTitle}`) - both forms work identically. This page lists the canonical name first, with aliases noted underneath.
-
-## Movie tokens
-
-| Token | Aliases | Description |
-|-------|---------|-------------|
-| `{Title}` | `{Movie Title}` | Title as-is. `{Title:ES}` for a localized title, `{Title:First}` for first-letter folder organization (A/, B/, ...) |
-| `{CleanTitle}` | `{MovieCleanTitle}`, `{Movie CleanTitle}` | Title with special characters removed. Supports the same `:ES`/`:First` format specs |
-| `{OriginalTitle}` | `{MovieOriginalTitle}`, `{Movie OriginalTitle}` | Original-language title as-is |
-| `{OriginalCleanTitle}` | `{MovieOriginalCleanTitle}` | Original-language title with special characters removed |
-| `{Year}` | `{Release Year}` | Release year |
-| `{TmdbId}` | `{TMDB Id}`, `{TMDb Id}` | TMDB ID number |
-| `{ImdbId}` | `{IMDb Id}` | IMDb ID (e.g. `tt1234567`) |
-| `{MediaId}` | `{MovieId}` | Media-server-formatted ID - `{tmdb-12345}` for Plex/Emby or `[tmdbid-12345]` for Jellyfin, based on the Media Server ID Format setting |
-| `{Edition}` | `{Edition Tags}` | Edition (Director's Cut, Extended, etc.) |
-
-## Collection tokens
-
-| Token | Aliases | Description |
-|-------|---------|-------------|
-| `{Collection}` | `{Movie Collection}` | TMDB collection name |
-| `{CleanCollectionTitle}` | - | Collection name with special characters removed |
-
-## Series tokens
-
-| Token | Description |
-|-------|-------------|
-| `{SeriesTitle}` | Series title as-is |
-| `{SeriesCleanTitle}` | Series title with special characters removed |
-| `{Year}` | First air year |
-| `{SeriesOriginalTitle}` | Original series title as-is |
-| `{SeriesOriginalCleanTitle}` | Original series title with special characters removed |
-| `{TvdbId}` (alias `{TVDb Id}`, `{TVMDb Id}`) | TVDB ID number |
-| `{TmdbId}` (alias `{TMDB Id}`, `{TMDb Id}`) | TMDB ID number |
-| `{SeriesId}` | Media-server-formatted ID, TVDB-preferred (falls back to TMDB) |
-
-## Episode tokens
-
-| Token | Aliases | Description |
-|-------|---------|-------------|
-| `{Season}` | - | Season number. `{Season:00}` for zero-padding |
-| `{Episode}` | - | Episode number(s). `{Episode:00}` for zero-padding. Multi-episode files are formatted per the Multi-Episode Style setting: `range` (`E01-E03`, default), `extend` (`E01E02E03`), `duplicate` (`E01-E02-E03`), `repeat`, or `scene` |
-| `{EpisodeTitle}` | `{Episode Title}` | Episode title as-is |
-| `{EpisodeCleanTitle}` | - | Episode title with special characters removed |
-| `{Absolute}` | `{Absolute Episode}` | Absolute episode number (anime). `{Absolute:000}` for padding |
-| `{AirDate}` | `{Air Date}` | Air date (YYYY-MM-DD, for daily shows) |
-
-## Quality tokens
-
-| Token | Aliases | Description |
-|-------|---------|-------------|
-| `{Quality}` | - | `Source-Resolution` string, e.g. `Bluray-1080p`. Not aliased to any docs-style name to avoid confusion with `{Resolution}` |
-| `{QualityFull}` | `{Quality Full}`, `{Quality Source}` | Quality with PROPER/REPACK markers, e.g. `Proper Bluray-1080p` |
-| `{Resolution}` | `{Quality Title}` | Resolution only, e.g. `1080p` |
-| `{Source}` | `{Quality Type}` | Source only, e.g. `Bluray`, `WEB-DL` |
-| `{Proper}` | - | Literal `PROPER` if applicable, else empty |
-| `{Repack}` | - | Literal `REPACK` if applicable, else empty |
-
-## Video tokens
-
-| Token | Aliases | Description |
-|-------|---------|-------------|
-| `{VideoCodec}` | `{Codec}`, `{MediaInfo VideoCodec}` | Video codec (x264, x265, AV1) |
-| `{HDR}` | `{MediaInfo VideoDynamicRangeType}` | HDR format (DV, HDR10, HDR10+) |
-| `{BitDepth}` | `{MediaInfo VideoBitDepth}` | Bit depth (8, 10, 12) |
-| `{3D}` | - | Literal `3D` if applicable, else empty |
-
-## Audio tokens
-
-| Token | Aliases | Description |
-|-------|---------|-------------|
-| `{AudioCodec}` | `{MediaInfo AudioCodec}` | Audio codec (TrueHD, DTS-HD MA, etc.) |
-| `{AudioChannels}` | `{MediaInfo AudioChannels}`, `{MediaInfo AudioChannelsFriendly}`, `{Audio}`, `{Audio Channels}` | Audio channels (5.1, 7.1, etc.) |
-| `{AudioLanguages}` | - | Audio languages present in the file |
-
-## Release tokens
-
-| Token | Aliases | Description |
-|-------|---------|-------------|
-| `{ReleaseGroup}` | `{Group}`, `{Release Group}` | Release group name |
-
-## Conditional tokens
-
-| Pattern | Description |
-|---------|-------------|
-| `{[{Token}]}` | Include the bracketed content only if `Token` has a value - e.g. `{[{HDR}]}` renders `[HDR10]` when HDR data exists, or nothing at all when it doesn't |
-| `{prefix{Token}suffix}` | Include a prefix/suffix around `Token` only if it has a value |
-| `{edition-{Edition}}` | Example of the above: renders `edition-Directors Cut` only when an edition exists |
-
-## Token modifiers
-
-Format specs are appended after a colon inside the token, e.g. `{Season:00}`.
-
-| Modifier | Applies to | Description |
-|----------|------------|-------------|
-| `:00` | `{Season}`, `{Episode}`, `{Absolute}` | Zero-pad to the given number of digits (`:0` = no padding, `:00` = 2 digits, `:000` = 3 digits) |
-| `:ES` (any 2-3 letter language code) | `{Title}`, `{CleanTitle}` | Render the localized title for that language if available, falling back to the main title |
-| `:First` | `{Title}`, `{CleanTitle}`, `{OriginalTitle}` | Render just the first alphanumeric character, uppercased - for A/B/C-style folder organization |
-
-## Reserved characters
-
-Colons in rendered values are replaced according to the **Colon Replacement** naming setting (`delete`, `dash`, `spaceDash`, `spaceDashSpace`, or `smart` - `smart` is the default and picks a style based on context, e.g. treating `Show: Subtitle` differently from a time-of-day colon). Other filesystem-invalid characters (`/ \ ? * " < > |`) are stripped from generated titles.
-
-## Usage examples
-
-### Movie naming examples
-
-**Standard movie file:**
-```
-{Title} ({Year}) - {QualityFull}
-# Result: Inception (2010) - Bluray-1080p
+```text
+{CleanTitle} ({Year}) [{QualityFull}]{[{HDR}]}{-{ReleaseGroup}}
 ```
 
-**With release group:**
-```
-{Title} ({Year}) - {QualityFull} - {ReleaseGroup}
-# Result: Inception (2010) - Bluray-1080p - SPARKS
+produces:
+
+```text
+Heat (1995) [Bluray-1080p][HDR10]-GRP
 ```
 
-**Path with collection:**
-```
-{Collection}/{Title} ({Year})/{Title} ({Year}) - {QualityFull}
-# Result: The Dark Knight Collection/The Dark Knight (2008)/The Dark Knight (2008) - Bluray-1080p
+## Grammar
+
+| Form | Meaning |
+|---|---|
+| `{Token}` | Replaced by the token's value; empty if the value is missing |
+| `{Token:00}` | Format specifier; everything after the first colon belongs to the token |
+| `{[Token]}` | Conditional: the brackets and everything inside vanish when the token is empty |
+| `{prefix{Token}suffix}` | Conditional with literal text around the token |
+| `{[{AudioCodec} {AudioChannels}]}` | Several tokens inside one conditional block; the block renders only if at least one has a value |
+
+Conditional blocks are what keep names clean. `{edition-{Edition}}` renders `edition-Directors Cut` when an edition exists and nothing at all when it does not, so there is no double space or dangling dash.
+
+Empty brackets, empty parentheses, doubled spaces, and repeated dashes are cleaned up after substitution, so a scheme full of optional blocks still produces a tidy name.
+
+## Tokens
+
+The example values come from *Heat* (1995), Bluray 1080p, x265, DTS-HD MA 5.1, release group `GRP`; and from *Andor* S01E01 "Kassa", aired 2022-09-21.
+
+### Core
+
+| Token | Aliases | Movie example | Episode example |
+|---|---|---|---|
+| `{Title}` | `SeriesTitle`, `Movie Title`, `Series Title` | `Heat` | `Andor` |
+| `{CleanTitle}` | `MovieCleanTitle`, `SeriesCleanTitle`, `Movie CleanTitle`, `Series CleanTitle` | `Heat` | `Andor` |
+| `{OriginalTitle}` | `SeriesOriginalTitle`, `MovieOriginalTitle`, `Movie OriginalTitle`, `Series OriginalTitle` | `Heat` | `Andor` |
+| `{OriginalCleanTitle}` | `SeriesOriginalCleanTitle`, `MovieOriginalCleanTitle` | `Heat` | `Andor` |
+| `{Year}` | `Release Year`, `Series Year` | `1995` | `2022` |
+
+`Title` keeps punctuation as-is; `CleanTitle` removes `<> " / \ | ? *` and collapses whitespace. Neither touches colons the way the final clean-up pass does — that is `colonReplacement`, applied afterwards to the whole name.
+
+### Quality
+
+| Token | Aliases | Movie example | Notes |
+|---|---|---|---|
+| `{Quality}` | — | `Bluray-1080p` | Source and resolution |
+| `{QualityFull}` | `Quality Full`, `Quality Source` | `Proper Bluray-1080p` | Adds `Proper` / `Repack` |
+| `{Resolution}` | `Quality Title` | `1080p` | Resolution only |
+| `{Source}` | `Quality Type` | `Bluray` | Source only |
+| `{Proper}` | — | `PROPER` | Empty when not a proper |
+| `{Repack}` | — | `REPACK` | Empty when not a repack |
+
+Sources are normalised: `blu-ray`, `bdrip`, and `brrip` all render `Bluray`; `web-dl` renders `WEB-DL`; `webrip` renders `WEBRip`. An unknown source renders nothing rather than the literal word "unknown".
+
+All quality tokens render empty when **Include Quality** is off.
+
+### Video
+
+| Token | Aliases | Movie example |
+|---|---|---|
+| `{VideoCodec}` | `Codec`, `MediaInfo VideoCodec` | `x264` |
+| `{HDR}` | `MediaInfo VideoDynamicRangeType` | `HDR10` |
+| `{BitDepth}` | `MediaInfo VideoBitDepth` | `10` |
+| `{3D}` | — | `3D` (empty when not 3D) |
+
+Codecs normalise to `x264`, `x265`, `AV1`, `VP9`, `XviD`, `DivX`, `MPEG2`. HDR normalises to `DV`, `HDR10`, `HDR10+`, or `HLG`; Dolby Vision profiles with an HDR10 base layer still render `DV`. Video, audio, and bit-depth tokens render empty when **Include Media Info** is off.
+
+### Audio
+
+| Token | Aliases | Movie example |
+|---|---|---|
+| `{AudioCodec}` | `MediaInfo AudioCodec` | `DTS-HD MA` |
+| `{AudioChannels}` | `Audio`, `Audio Channels`, `MediaInfo AudioChannels`, `MediaInfo AudioChannelsFriendly` | `5.1` |
+| `{AudioLanguages}` | — | `en` |
+
+`AudioLanguages` lists canonical language tags once each, space-separated, skipping duplicates and unknown tracks. A file with only unknown tracks renders `und`.
+
+### Release and ids
+
+| Token | Aliases | Movie example | Episode example |
+|---|---|---|---|
+| `{ReleaseGroup}` | `Group`, `Release Group` | `GRP` | `GRP` |
+| `{Edition}` | `Edition Tags` | `Directors Cut` | — |
+| `{TmdbId}` | `TMDB Id` | `949` | `83867` |
+| `{TvdbId}` | `TVDb Id` | — | `393189` |
+| `{ImdbId}` | `IMDb Id` | `tt0113277` | — |
+| `{MediaId}` | `MovieId` | `{tmdb-949}` | — |
+| `{SeriesId}` | — | — | `{tvdb-393189}` |
+
+`MediaId` and `SeriesId` include their own braces, because Plex and Emby read them as an id hint. With **Media Server ID Format** set to Jellyfin they render `[tmdbid-949]` and `[tvdbid-393189]` instead. Use `{TmdbId}` when you want the bare number.
+
+`SeriesId` prefers the TVDB id and falls back to TMDB.
+
+### Episode
+
+| Token | Aliases | Example |
+|---|---|---|
+| `{Season}` | — | `1` — `S{Season:00}` gives `S01` |
+| `{Episode}` | — | `1` — `E{Episode:00}` gives `E01` |
+| `{EpisodeTitle}` | `Episode Title` | `Kassa` |
+| `{EpisodeCleanTitle}` | — | `Kassa` |
+| `{Absolute}` | `Absolute Episode` | `1` — `{Absolute:000}` gives `001` |
+| `{SeasonYear}` | — | `2022`, the year the season first aired |
+| `{AirDate}` | `Air Date` | `2022-09-21` |
+
+`Season` and `Episode` are bare numbers: the `S` and `E` are literal text in the scheme, not part of the token. Multi-episode files render according to **Multi-Episode Style**:
+
+| Style | `{Episode:00}` for episodes 1–3 |
+|---|---|
+| `range` (default) | `01-E03` |
+| `extend` | `01E02E03` |
+| `duplicate` | `01-E02-E03` |
+| `repeat` | `01 - 02 - 03` |
+| `scene` | `01E2E3`, extra episodes unpadded |
+
+With `S{Season:00}E{Episode:00}` and `range`, a three-episode file becomes `S01E01-E03`.
+
+### Collection
+
+| Token | Aliases | Movie example |
+|---|---|---|
+| `{Collection}` | `Movie Collection` | `Spider-Man Collection` |
+| `{CleanCollectionTitle}` | — | `Spider-Man Collection` |
+
+Collection tokens need a TMDB collection id on the movie. Without one they render empty, which is what makes `{edition-{Edition}}`-style conditionals useful for folder schemes too.
+
+## Format specifiers
+
+| Specifier | Applies to | Effect |
+|---|---|---|
+| `:00` | `Season`, `Episode`, `Absolute` | Zero-pad to two digits |
+| `:000` | `Absolute` | Zero-pad to three digits |
+| `:ES`, `:pt-BR`, `:zh-Hans` | `Title`, `CleanTitle` | Use the localized title for that language |
+| `:First` | `Title`, `CleanTitle` | First alphanumeric character, uppercased, for `A/`, `B/` folder trees |
+
+Localized titles come from the metadata lookups already stored for the item; a language with no stored title falls back to the default title rather than rendering empty.
+
+## Naming options that change the output
+
+| Option | Values | Effect |
+|---|---|---|
+| **Colon Replacement** | `smart`, `delete`, `dash`, `spaceDash`, `spaceDashSpace` | `smart` turns `: ` into ` - ` and drops a bare `:`; `delete` removes it; `dash` gives `A-B` |
+| **Replace Spaces With** | any string | Applied to every space, after token substitution |
+| **Include Quality** | on/off | Gates `Quality`, `QualityFull`, `Resolution`, `Source`, `Proper`, `Repack` |
+| **Include Media Info** | on/off | Gates `VideoCodec`, `HDR`, `BitDepth`, `3D`, `AudioCodec`, `AudioChannels`, `AudioLanguages` |
+| **Include Release Group** | on/off | Gates `ReleaseGroup` |
+| **Media Server ID Format** | `plex`, `jellyfin` | Chooses `{tmdb-…}` or `[tmdbid-…]` for `MediaId` / `SeriesId` |
+| **Multi-Episode Style** | five styles above | Formats `{Episode}` for multi-episode files |
+
+Illegal filesystem characters (`< > " \ | ? * /` and control characters) are always removed, as are leading dots and trailing dashes and spaces. A name that would start with `.` is stripped because it becomes a hidden file on Linux and the media server never sees it.
+
+## Sample schemes
+
+The default for a new install:
+
+```text
+Movie folder:  {CleanTitle} ({Year}) {MediaId}
+Movie file:    {CleanTitle} ({Year}) {edition-{Edition}} [{QualityFull}]{[{HDR}]}{[{AudioCodec} {AudioChannels}]}{[{VideoCodec}]}{-{ReleaseGroup}}
+Series folder: {CleanTitle} ({Year}) {SeriesId}
+Season folder: Season {Season:00}
+Episode file:  {SeriesCleanTitle} ({Year}) - S{Season:00}E{Episode:00} - {EpisodeCleanTitle} [{QualityFull}]{[{HDR}]}{[{AudioCodec} {AudioChannels}]}{[{VideoCodec}]}{-{ReleaseGroup}}
 ```
 
-Folder levels are separated with `/` only - the pattern is split on forward slash before each segment is rendered. A literal `\` is not a path separator; it's stripped as a filesystem-invalid character (see Reserved characters below).
+Example output:
 
-**Conditional edition tag:**
-```
-{Title} ({Year}) {[- {Edition}]}
-# Result (with edition): Blade Runner (1982) - Director's Cut
-# Result (without edition): Blade Runner (1982)
+```text
+Heat (1995) {tmdb-949}/Heat (1995) [Bluray-1080p][HDR10][DTS-HD MA 5.1][x265]-GRP.mkv
+Andor (2022) {tvdb-393189}/Season 01/Andor (2022) - S01E01 - Kassa [WEB-DL-1080p][DD+ 5.1][x264]-GRP.mkv
 ```
 
-### TV naming examples
+Scene-style, dot-separated, no server id:
 
-**Standard episode:**
-```
-{SeriesTitle} - S{Season:00}E{Episode:00} - {EpisodeTitle}
-# Result: Breaking Bad - S01E01 - Pilot
-```
-
-**Season folder:**
-```
-{SeriesTitle}/Season {Season:00}/{SeriesTitle} - S{Season:00}E{Episode:00}
-# Result: Breaking Bad/Season 01/Breaking Bad - S01E01
+```text
+Movie file:  {CleanTitle}.{Year}.{QualityFull}{.{HDR}}{.{AudioCodec}}{.{AudioChannels}}{.{VideoCodec}}{-{ReleaseGroup}}
+Episode file:{SeriesCleanTitle}.{Year}.S{Season:00}E{Episode:00}.{EpisodeCleanTitle}{.{QualityFull}}{-{ReleaseGroup}}
 ```
 
-**Anime with absolute numbering:**
-```
-{SeriesTitle} - {Absolute:000} - {EpisodeTitle}
-# Result: One Piece - 100 - The Legend Begins
+```text
+Heat.1995.Bluray-1080p.HDR10.DTS-HD.MA.5.1.x265-GRP.mkv
 ```
 
-**Multi-episode file (default range style):**
-```
-{SeriesTitle} - S{Season:00}E{Episode:00}
-# Result for a 3-episode file: Breaking Bad - S01E01-E03
+Compact, for people who dislike long names:
+
+```text
+Movie file:   {CleanTitle} ({Year}) [{QualityFull}]{-{ReleaseGroup}}
+Episode file: {SeriesCleanTitle} ({Year}) - S{Season:00}E{Episode:00} - {EpisodeCleanTitle} [{QualityFull}]{-{ReleaseGroup}}
 ```
 
-## See Also
+Anime, which keeps absolute numbering in the name so a long-running show is still sortable:
 
-- [Indexer Definitions](indexer-definitions) - YAML format for defining custom indexers
-- [How to Configure Indexers](/guides/configure/indexers) - Step-by-step guide for configuring indexers
-- [How to Organize Files](/guides/use/organize-files) - Guide to file organization and naming patterns
-- [Root Folders](/guides/configure/library/root-folders) - Configure Root Folders and naming settings
+```text
+{SeriesCleanTitle} ({Year}) - S{Season:00}E{Episode:00} - {Absolute:000} - {EpisodeCleanTitle} [{QualityFull}]{[{HDR}]}{[{BitDepth}bit]}{[{VideoCodec}]}{[{AudioCodec} {AudioChannels}]}{-{ReleaseGroup}}
+```
+
+```text
+One Piece (1999) - S01E01 - 001 - I'm Luffy! The Man Who's Gonna Be King of the Pirates! [WEBRip-1080p][x264][AAC 2.0]-GRP.mkv
+```
+
+The naming settings page offers a three-part picker — server (Plex, Jellyfin, Emby, Kodi, generic), style (recommended, compact, scene, original release title, anime-focused), and detail (minimal, balanced) — and combines them into one scheme. Every component remains editable afterwards under **Settings → Library & Storage → Naming**.
+
+## Validation
+
+The naming editor resolves the format as you type and reports unknown tokens, malformed braces, and blocks that can never render. A token that exists but has no value for a given item is not an error; it renders empty, as do its conditional blocks.
+
+| Symptom | Cause |
+|---|---|
+| A token renders empty in every file | Its gate is off: `Include Quality`, `Include Media Info`, or `Include Release Group` |
+| `{HDR}` empty on 1080p files | Correct; there is no HDR format to report |
+| `{MediaId}` empty | The item has no TMDB id, which should not happen for a matched movie |
+| Braces appear literally in output | The name was produced by a nested conditional the parser could not resolve; simplify to one token per block |
+| Folder names collide | Two movies share title and year and the scheme has no id; add `{MediaId}` or `{TmdbId}` |
+
+## Related
+
+- [Naming and file management](/quality/naming) for the settings page and rename preview
+- [File management](/quality/file-management) for hardlinks, permissions, and imports
+- [Table reference](/reference/database/table-reference) for where naming settings are stored

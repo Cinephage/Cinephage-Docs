@@ -4,6 +4,8 @@ node_modules/
 # Build output
 build/
 .docusaurus/
+docs/reference/api/reference.mdx
+docs/reference/api/groups/
 
 # Environment
 .env
