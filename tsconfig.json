@@ -4,5 +4,5 @@
   "compilerOptions": {
     "baseUrl": "."
   },
-  "exclude": [".docusaurus", "build", "src/**/*.test.ts", "vitest.config.ts"]
+  "exclude": [".docusaurus", "build", "repos", "src/**/*.test.ts", "vitest.config.ts"]
 }
