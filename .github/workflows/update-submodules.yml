@@ -14,7 +14,7 @@ jobs:
     name: Sync source and regenerate the API reference
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
           token: ${{ secrets.GITHUB_TOKEN }}
