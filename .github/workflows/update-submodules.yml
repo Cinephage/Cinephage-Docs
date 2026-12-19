@@ -21,9 +21,9 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          # Track the app's own .nvmrc: the OpenAPI generator runs with the app
-          # toolchain, and a pinned Node older than it fails `npm ci` here.
-          node-version-file: repos/cinephage-dev/.nvmrc
+          # The OpenAPI generator runs with the app toolchain (its .nvmrc is 26);
+          # a pinned older Node fails `npm ci` inside the app submodule.
+          node-version: 26
           cache: npm
           cache-dependency-path: repos/cinephage-dev/package-lock.json
 
