@@ -21,24 +21,19 @@ every release's notes.
 ## Pull requests in flight
 
 {/* sync:open-prs:start */}
-_As of 15 December 2026 there are 5 open pull requests (automated dependency updates excluded)._
+_As of 19 December 2026 there is 1 open pull request (automated dependency updates excluded)._
 
-- [#784](https://github.com/Cinephage/Cinephage/pull/784) — fix(imports): say when a release only holds archives, and keep the reason after the last retry — @Watashi199
-- [#783](https://github.com/Cinephage/Cinephage/pull/783) — fix(captcha): stop startup browser fetch from OOM-killing small containers — @Watashi199
-- [#782](https://github.com/Cinephage/Cinephage/pull/782) — feat(ui): activity counter, sticky view mode, pausable toasts and missing tab titles — @Watashi199
-- [#781](https://github.com/Cinephage/Cinephage/pull/781) — fix(auth): let viewers link Emby and load music cover art — @Watashi199
-- [#780](https://github.com/Cinephage/Cinephage/pull/780) — ci: split lint and tests across runners, build the Docker image once, run Node 26 — @Watashi199
+- [#792](https://github.com/Cinephage/Cinephage/pull/792) — fix(search-on-add): claim only the episodes a series-search release holds — @Watashi199
 {/* sync:open-prs:end */}
 
 ## Open issues
 
 {/* sync:open-issues:start */}
-_As of 15 December 2026 the tracker had 6 open issues (pull requests and automated dependency updates excluded)._
+_As of 19 December 2026 the tracker had 5 open issues (pull requests and automated dependency updates excluded)._
 
 | Issue | Area | Type | Priority | Status | Subject |
 |---|---|---|---|---|---|
-| [#777](https://github.com/Cinephage/Cinephage/issues/777) | UI | Feature | Medium | — | Improve Storage Status layout and media drill-downs |
-| [#776](https://github.com/Cinephage/Cinephage/issues/776) | UI | Bug | Medium | — | Storage status reports incorrect resolution, capacity, and media statistics |
+| [#793](https://github.com/Cinephage/Cinephage/issues/793) | API | Feature | Medium | — | Opt-in setting to allow local-network (RFC1918) live TV streams |
 | [#764](https://github.com/Cinephage/Cinephage/issues/764) | UI | Bug | Medium | Needs Info | Found one but shows none |
 | [#681](https://github.com/Cinephage/Cinephage/issues/681) | Indexers | Bug | High | Needs Info | Movies keep re-downloading |
 | [#674](https://github.com/Cinephage/Cinephage/issues/674) | UI | Feature | Medium | — | Add lidarr, readarr and romarr replacement |

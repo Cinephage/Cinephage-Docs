@@ -108,6 +108,9 @@
       "name": "library/status"
     },
     {
+      "name": "library/stream"
+    },
+    {
       "name": "library/unmatched"
     },
     {
@@ -135,6 +138,9 @@
       "name": "livetv/lineup"
     },
     {
+      "name": "livetv/player"
+    },
+    {
       "name": "livetv/playlist.m3u"
     },
     {
@@ -160,6 +166,9 @@
     },
     {
       "name": "notifications"
+    },
+    {
+      "name": "playback"
     },
     {
       "name": "quality-presets"
@@ -232,6 +241,12 @@
     },
     {
       "name": "settings/metadata-providers"
+    },
+    {
+      "name": "settings/omdb"
+    },
+    {
+      "name": "settings/playback"
     },
     {
       "name": "settings/request-settings"
@@ -4338,6 +4353,15 @@
                     "default": true,
                     "type": "boolean"
                   },
+                  "defaultEpisodeOrdering": {
+                    "type": "string",
+                    "enum": [
+                      "tmdb",
+                      "tvmaze",
+                      "tvdb",
+                      "imdb"
+                    ]
+                  },
                   "qualityProfileId": {
                     "type": [
                       "string",
@@ -4559,6 +4583,15 @@
                   "defaultWantsSubtitles": {
                     "default": true,
                     "type": "boolean"
+                  },
+                  "defaultEpisodeOrdering": {
+                    "type": "string",
+                    "enum": [
+                      "tmdb",
+                      "tvmaze",
+                      "tvdb",
+                      "imdb"
+                    ]
                   },
                   "qualityProfileId": {
                     "type": [
@@ -5967,6 +6000,9 @@
                     "default": true,
                     "type": "boolean"
                   },
+                  "streamNow": {
+                    "type": "boolean"
+                  },
                   "languageProfileId": {
                     "anyOf": [
                       {
@@ -6350,7 +6386,7 @@
         "tags": [
           "library/movies"
         ],
-        "summary": "Update movie settings (monitored, quality profile, etc.)",
+        "summary": "Update a movie's library item settings",
         "operationId": "put__api_library_movies_id_",
         "parameters": [
           {
@@ -7585,6 +7621,9 @@
                     "default": true,
                     "type": "boolean"
                   },
+                  "streamNow": {
+                    "type": "boolean"
+                  },
                   "languageProfileId": {
                     "anyOf": [
                       {
@@ -7908,6 +7947,16 @@
                     "type": "string",
                     "minLength": 1
                   },
+                  "episodeOrdering": {
+                    "type": "string",
+                    "enum": [
+                      "tmdb",
+                      "tmdb_group",
+                      "tvmaze",
+                      "tvdb",
+                      "imdb"
+                    ]
+                  },
                   "episodeGroupId": {
                     "type": [
                       "string",
@@ -8088,6 +8137,16 @@
                   "folderPath": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "episodeOrdering": {
+                    "type": "string",
+                    "enum": [
+                      "tmdb",
+                      "tmdb_group",
+                      "tvmaze",
+                      "tvdb",
+                      "imdb"
+                    ]
                   },
                   "episodeGroupId": {
                     "type": [
@@ -8292,6 +8351,9 @@
           }
         ],
         "responses": {
+          "400": {
+            "description": "Bad request — validation failed"
+          },
           "404": {
             "description": "Not found"
           },
@@ -8750,6 +8812,64 @@
         ],
         "x-cinephage-admin": false,
         "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/library/stream": {
+      "post": {
+        "tags": [
+          "library/stream"
+        ],
+        "summary": "Add (or reuse) a movie/series as a stream-only library entry: streamer",
+        "description": "profile plus permanent .strm files, so the title plays immediately with no request and no download. \"Watch\" calls this then opens Play; \"Stream\" calls it and leaves the new Play button on the detail page.",
+        "operationId": "post__api_library_stream",
+        "parameters": [],
+        "responses": {
+          "409": {
+            "description": "Conflict"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "mediaType": {
+                    "type": "string",
+                    "enum": [
+                      "movie",
+                      "series"
+                    ]
+                  },
+                  "tmdbId": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "mediaType",
+                  "tmdbId"
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "/api/library/unmatched": {
@@ -10084,7 +10204,7 @@
         "tags": [
           "livetv/epg"
         ],
-        "summary": "GET /api/livetv/epg/guide",
+        "summary": "Grid EPG guide data for the Live TV guide page",
         "operationId": "get__api_livetv_epg_guide",
         "parameters": [
           {
@@ -10118,7 +10238,7 @@
         "tags": [
           "livetv/epg"
         ],
-        "summary": "GET /api/livetv/epg/now",
+        "summary": "Now-playing programmes across Live TV channels",
         "operationId": "get__api_livetv_epg_now",
         "parameters": [],
         "responses": {
@@ -10787,6 +10907,252 @@
         "operationId": "post__api_livetv_lineup_reorder",
         "parameters": [],
         "responses": {
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/livetv/player/channels": {
+      "get": {
+        "tags": [
+          "livetv/player"
+        ],
+        "summary": "Channel list for the native Live TV player",
+        "operationId": "get__api_livetv_player_channels",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/livetv/player/channels/{id}": {
+      "get": {
+        "tags": [
+          "livetv/player"
+        ],
+        "summary": "One channel and its current programme for the native player",
+        "operationId": "get__api_livetv_player_channels_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not found"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/livetv/player/guide": {
+      "get": {
+        "tags": [
+          "livetv/player"
+        ],
+        "summary": "Programme guide for the native Live TV player",
+        "operationId": "get__api_livetv_player_guide",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channelIds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad request — validation failed"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/livetv/player/info": {
+      "get": {
+        "tags": [
+          "livetv/player"
+        ],
+        "summary": "Native player info for a channel: title, stream URL and programme",
+        "operationId": "get__api_livetv_player_info",
+        "parameters": [],
+        "responses": {
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/livetv/player/play": {
+      "post": {
+        "tags": [
+          "livetv/player"
+        ],
+        "summary": "Start a native Live TV playback session for a channel",
+        "operationId": "post__api_livetv_player_play",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Bad request — validation failed"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/livetv/player/stop": {
+      "post": {
+        "tags": [
+          "livetv/player"
+        ],
+        "summary": "Stop the native Live TV playback session",
+        "operationId": "post__api_livetv_player_stop",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Bad request — validation failed"
+          },
+          "403": {
+            "description": "Authenticated but not allowed"
+          },
           "500": {
             "description": "Server error"
           }
@@ -11578,7 +11944,7 @@
         "tags": [
           "livetv/stream"
         ],
-        "summary": "GET /api/livetv/stream/{lineupId}/{path}",
+        "summary": "Proxy a Live TV HLS manifest or segment",
         "operationId": "get__api_livetv_stream_lineupId_path_",
         "parameters": [
           {
@@ -11652,7 +12018,7 @@
         "tags": [
           "livetv/stream"
         ],
-        "summary": "HEAD /api/livetv/stream/{lineupId}/{path}",
+        "summary": "Probe a Live TV stream resource (HEAD)",
         "operationId": "head__api_livetv_stream_lineupId_path_",
         "parameters": [
           {
@@ -12374,6 +12740,31 @@
         ],
         "summary": "Manually trigger cutoff unmet search",
         "operationId": "post__api_monitoring_search_cutoff_unmet",
+        "parameters": [],
+        "responses": {
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/monitoring/search/generate-trickplay": {
+      "post": {
+        "tags": [
+          "monitoring"
+        ],
+        "summary": "POST /api/monitoring/search/generate-trickplay",
+        "operationId": "post__api_monitoring_search_generate_trickplay",
         "parameters": [],
         "responses": {
           "500": {
@@ -15751,6 +16142,421 @@
         }
       }
     },
+    "/api/playback/capabilities": {
+      "get": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Playback capabilities available to the signed-in client",
+        "operationId": "get__api_playback_capabilities",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playback/continue-watching": {
+      "get": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Continue-watching entries for the signed-in user",
+        "operationId": "get__api_playback_continue_watching",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playback/progress": {
+      "get": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Read playback progress for the signed-in user",
+        "operationId": "get__api_playback_progress",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fileId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad request — validation failed"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      },
+      "post": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Report playback progress for the signed-in user",
+        "operationId": "post__api_playback_progress",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Bad request — validation failed"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playback/session/{sessionId}/{file}": {
+      "get": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Serve a playback session's stream, subtitle or trickplay resource",
+        "operationId": "get__api_playback_session_sessionId_file_",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "file",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "403": {
+            "description": "Authenticated but not allowed"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playback/session/{sessionId}/stop": {
+      "post": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Stop a playback session",
+        "operationId": "post__api_playback_session_sessionId_stop",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "403": {
+            "description": "Authenticated but not allowed"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playback/sessions": {
+      "get": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "List the signed-in user's active playback sessions",
+        "operationId": "get__api_playback_sessions",
+        "parameters": [],
+        "responses": {
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playback/start": {
+      "post": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Negotiate and start playback for a library file, returning the plan, tracks, chapters, segments and subtitle owners",
+        "operationId": "post__api_playback_start",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Bad request — validation failed"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playback/subtitles/{subtitleId}": {
+      "get": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Serve a stored sidecar subtitle as WebVTT for the player",
+        "operationId": "get__api_playback_subtitles_subtitleId_",
+        "parameters": [
+          {
+            "name": "subtitleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad request — validation failed"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "413": {
+            "description": "Payload too large"
+          },
+          "415": {
+            "description": "Response"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playback/trickplay": {
+      "get": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Trickplay capability and metadata status",
+        "operationId": "get__api_playback_trickplay",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fileId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad request — validation failed"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "500": {
+            "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playback/trickplay/{kind}/{fileId}/{sheet}": {
+      "get": {
+        "tags": [
+          "playback"
+        ],
+        "summary": "Fetch a trickplay scrub-preview sprite sheet",
+        "operationId": "get__api_playback_trickplay_kind_fileId_sheet_",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sheet",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
     "/api/quality-presets": {
       "delete": {
         "tags": [
@@ -16464,6 +17270,32 @@
         "responses": {
           "500": {
             "description": "Server error"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/queue/stats": {
+      "get": {
+        "tags": [
+          "queue"
+        ],
+        "summary": "Queue counters only, without the item list: cheap enough for the app shell",
+        "description": "to poll for its Activity badge and tab-title counter.",
+        "operationId": "get__api_queue_stats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         },
         "security": [
@@ -19343,7 +20175,7 @@
         "tags": [
           "requests"
         ],
-        "summary": "GET /api/requests/count",
+        "summary": "Count the signed-in user's open media requests",
         "operationId": "get__api_requests_count",
         "parameters": [],
         "responses": {
@@ -23010,6 +23842,194 @@
         ],
         "x-cinephage-admin": true,
         "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/settings/omdb": {
+      "get": {
+        "tags": [
+          "settings/omdb"
+        ],
+        "summary": "OMDb key.",
+        "description": "OMDb is how Cinephage reads IMDb's season/episode numbering, for series set to the 'imdb' ordering. IMDb has no free API; an OMDb key is personal (free tier of 1,000 requests a day, larger tiers through its Patreon).",
+        "operationId": "get__api_settings_omdb",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
+      },
+      "put": {
+        "tags": [
+          "settings/omdb"
+        ],
+        "summary": "Store (or replace) the OMDb API key, encrypted at rest.",
+        "operationId": "put__api_settings_omdb",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Bad request — validation failed"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/settings/playback": {
+      "get": {
+        "tags": [
+          "settings/playback"
+        ],
+        "summary": "Read global playback settings",
+        "operationId": "get__api_settings_playback",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
+      },
+      "put": {
+        "tags": [
+          "settings/playback"
+        ],
+        "summary": "Update global playback settings",
+        "operationId": "put__api_settings_playback",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "maxConcurrentJobs": {
+                    "default": 1,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "threadsPerJob": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 64
+                  },
+                  "idleTimeoutSec": {
+                    "default": 60,
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 3600
+                  },
+                  "maxEncodeAheadSec": {
+                    "default": 60,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3600
+                  },
+                  "transcodeAcceleration": {
+                    "default": "auto",
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "off"
+                    ]
+                  },
+                  "transcodeGpuIndex": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 7
+                  },
+                  "adaptiveBitrate": {
+                    "default": "auto",
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "on",
+                      "off"
+                    ]
+                  },
+                  "trickplayEnabled": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "trickplayIntervalSec": {
+                    "default": 10,
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 60
+                  },
+                  "trickplayWidth": {
+                    "default": 320,
+                    "type": "integer",
+                    "minimum": 160,
+                    "maximum": 640
+                  },
+                  "maxBitrateMbps": {
+                    "default": 0,
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "tempDir": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/settings/request-settings": {
@@ -27175,7 +28195,7 @@
         "tags": [
           "streaming"
         ],
-        "summary": "GET /api/streaming/library/episode/{fileId}",
+        "summary": "Stream an episode file, or serve .strm shortcut text for the player",
         "operationId": "get__api_streaming_library_episode_fileId_",
         "parameters": [
           {
@@ -27210,7 +28230,7 @@
         "tags": [
           "streaming"
         ],
-        "summary": "HEAD /api/streaming/library/episode/{fileId}",
+        "summary": "Probe an episode library file (HEAD)",
         "operationId": "head__api_streaming_library_episode_fileId_",
         "parameters": [
           {
@@ -27250,7 +28270,7 @@
         "tags": [
           "streaming"
         ],
-        "summary": "GET /api/streaming/library/movie/{fileId}",
+        "summary": "Stream a movie file, or serve .strm shortcut text for the player",
         "operationId": "get__api_streaming_library_movie_fileId_",
         "parameters": [
           {
@@ -27285,7 +28305,7 @@
         "tags": [
           "streaming"
         ],
-        "summary": "HEAD /api/streaming/library/movie/{fileId}",
+        "summary": "Probe a movie library file (HEAD)",
         "operationId": "head__api_streaming_library_movie_fileId_",
         "parameters": [
           {
@@ -30785,7 +31805,7 @@
           "tasks"
         ],
         "summary": "Returns all unified tasks with their current status including:",
-        "description": "- Task definitions (name, description, category) - Runtime status (lastRunTime, nextRunTime, intervalHours, isRunning, enabled)",
+        "description": "- Task definitions (name, description, category, scheduled) - Runtime status (lastRunTime, nextRunTime, intervalHours, isRunning, enabled)",
         "operationId": "get__api_tasks",
         "parameters": [],
         "responses": {
