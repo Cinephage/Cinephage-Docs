@@ -262,7 +262,7 @@ _…and 73 more changes - see the [GitHub release](https://github.com/Cinephage/
 - align metadata refresh task ID to kebab-case
 - auto-blocklist releases when downloads stall due to no seeders
 - avoid doubling category info in compact status labels
-- build errors from API migration - ApiError export, cancelEpgSync rename, data reactivity, [@const](https://github.com/const) placement
+- build errors from API migration — ApiError export, cancelEpgSync rename, data reactivity, [@const](https://github.com/const) placement
 - calendar page error handling, validation, race conditions, and locale
 - **ci:** formatting fix
 - clear in-flight settings promise on TMDB cache invalidation
@@ -446,8 +446,8 @@ _…and 351 more changes - see the [GitHub release](https://github.com/Cinephage
 **Bug Fixes**
 
 - add seeding limit checks for Transmission and Deluge
-- address date parser edge cases - bare Z handling, test fixes, coverage
-- address date parser edge cases - bare Z handling, test fixes, coverage
+- address date parser edge cases — bare Z handling, test fixes, coverage
+- address date parser edge cases — bare Z handling, test fixes, coverage
 - **ci:** add gate job matching branch protection required check
 - Replace GO style date parser with a working one
 - Replace GO style date parser with a working one
@@ -523,13 +523,13 @@ _…and 364 more changes - see the [GitHub release](https://github.com/Cinephage
 
 **Features**
 
-- Add Discord announcement to auto-release workflow
+- Add Discord announcement to auto-release workflow — by MoldyTaint
 
 **Bug Fixes**
 
-- Skip ci/docs/test/style scoped commits from release triggers
-- Resolve release workflow issues and backfill changelog
-- Fix commit detection in auto-release workflow
+- Skip ci/docs/test/style scoped commits from release triggers — by MoldyTaint
+- Resolve release workflow issues and backfill changelog — by MoldyTaint
+- Fix commit detection in auto-release workflow — by MoldyTaint
 
 ## v0.3.0 - 21 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.3.0)
 
@@ -537,12 +537,12 @@ _…and 364 more changes - see the [GitHub release](https://github.com/Cinephage
 
 **Features**
 
-- Use git-cliff for release changelog generation
+- Use git-cliff for release changelog generation — by MoldyTaint
 
 **Bug Fixes**
 
-- Fix Transmission seed ration and time settings not set correctly (#290) - by Tamás Nagy
-- Correct git-cliff template variable (timestamp not date)
+- Fix Transmission seed ration and time settings not set correctly (#290) — by Tamás Nagy
+- Correct git-cliff template variable (timestamp not date) — by MoldyTaint
 
 ## v0.2.1 - 19 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.2.1)
 

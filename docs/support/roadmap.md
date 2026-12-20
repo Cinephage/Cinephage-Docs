@@ -21,18 +21,19 @@ every release's notes.
 ## Pull requests in flight
 
 {/* sync:open-prs:start */}
-_As of 20 December 2026 there are 0 open pull requests (automated dependency updates excluded). Nothing is open._
+_As of 20 December 2026 there is 1 open pull request (automated dependency updates excluded)._
+
+- [#796](https://github.com/Cinephage/Cinephage/pull/796) - feat(arr-compat): add bulk endpoints for queue, blocklist, movie, and series - @keonramses
 {/* sync:open-prs:end */}
 
 ## Open issues
 
 {/* sync:open-issues:start */}
-_As of 20 December 2026 the tracker had 5 open issues (pull requests and automated dependency updates excluded)._
+_As of 20 December 2026 the tracker had 4 open issues (pull requests and automated dependency updates excluded)._
 
 | Issue | Area | Type | Priority | Status | Subject |
 |---|---|---|---|---|---|
-| [#793](https://github.com/Cinephage/Cinephage/issues/793) | API | Feature | Medium | - | Opt-in setting to allow local-network (RFC1918) live TV streams |
-| [#764](https://github.com/Cinephage/Cinephage/issues/764) | UI | Bug | Medium | Needs Info | Found one but shows none |
+| [#793](https://github.com/Cinephage/Cinephage/issues/793) | API | Feature | Medium | Ready | Opt-in setting to allow local-network (RFC1918) live TV streams |
 | [#681](https://github.com/Cinephage/Cinephage/issues/681) | Indexers | Bug | High | Needs Info | Movies keep re-downloading |
 | [#674](https://github.com/Cinephage/Cinephage/issues/674) | UI | Feature | Medium | - | Add lidarr, readarr and romarr replacement |
 | [#636](https://github.com/Cinephage/Cinephage/issues/636) | Library | Feature | Medium | Pending | Ability to use IMDB instead of TMDB for TV Shows |
