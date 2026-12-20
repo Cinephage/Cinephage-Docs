@@ -5,7 +5,7 @@ description: What the Cinephage calendar shows, why it can be empty, and how air
 
 # Calendar
 
-The calendar answers one question per day: what is coming out, or airing, that you are following. It mixes three sources — TMDB release dates, recorded movie release events, and your own monitored episodes and albums.
+The calendar answers one question per day: what is coming out, or airing, that you are following. It mixes three sources - TMDB release dates, recorded movie release events, and your own monitored episodes and albums.
 
 ## What appears on it
 
@@ -30,7 +30,7 @@ AND episodes.air_date <= <window end>
 
 Both flags have to be true. There is no path where a monitored series contributes episodes on its own, and no path where episodes stay on the calendar after the series is unmonitored.
 
-That is why a series added with **Series only** — the button that answers "Also enable monitoring for all seasons and episodes?" — produces an empty calendar even though the show is monitored. The fix is on the series detail page: turn the season and episode toggles on, or unmonitor and re-monitor the series and answer **Yes, enable all**.
+That is why a series added with **Series only** - the button that answers "Also enable monitoring for all seasons and episodes?" - produces an empty calendar even though the show is monitored. The fix is on the series detail page: turn the season and episode toggles on, or unmonitor and re-monitor the series and answer **Yes, enable all**.
 
 Albums follow the same rule one level down: an unmonitored album is not on the calendar, and neither is an album whose MusicBrainz date is only a month (`YYYY-MM`), because a partial date cannot be placed on a day.
 
@@ -42,8 +42,8 @@ Nothing about the calendar is per-library. It reads every monitored series, epis
 
 Episodes can carry a broadcast time. The value is stored as two fields:
 
-- `air_time` — wall clock at the network, e.g. `21:00`
-- `air_tz` — the zone that wall clock belongs to, resolved from the network's country
+- `air_time` - wall clock at the network, e.g. `21:00`
+- `air_tz` - the zone that wall clock belongs to, resolved from the network's country
 
 The calendar converts that pair into an instant and renders it in **your browser's** timezone. There is no viewer-timezone setting to configure; the conversion uses the browser zone at render time, which is why the page renders times after mount instead of server-rendering a guess.
 
@@ -72,13 +72,13 @@ Calendar options are per account and live behind the options panel on the page:
 | Show new releases in Coming Up | On | Includes catalogue releases in the side list |
 | View | Grid | Grid or list |
 
-The rating, genre and content-rating filters apply to **non-library** releases only. That is deliberate — your own library is not filtered by taste — and the panel says as much: uncheck **Library movies only** to use them.
+The rating, genre and content-rating filters apply to **non-library** releases only. That is deliberate - your own library is not filtered by taste - and the panel says as much: uncheck **Library movies only** to use them.
 
 ## Navigating
 
 The page is month-scoped. Previous month, next month and Today move the window; the current month is in the URL, so a link can point at a specific month. The month query is padded three days either side, which keeps a release on the first or last day of the month from falling out of the data because of a timezone boundary.
 
-**Coming Up** is a separate list of the next few items — episodes first, then catalogue releases, seven by default. It honours the **Show new releases in Coming Up** switch, but not the rating or genre filters: those narrow the month grid, not the side list.
+**Coming Up** is a separate list of the next few items - episodes first, then catalogue releases, seven by default. It honours the **Show new releases in Coming Up** switch, but not the rating or genre filters: those narrow the month grid, not the side list.
 
 A movie cell can open the add dialog directly: **Add to Library** from the calendar adds the catalogue title with the usual options.
 
@@ -123,21 +123,21 @@ Every account can subscribe to its own calendar feed from **Calendar feed**. The
 
 The feed is stricter than the page: it publishes only **monitored** movies, episodes and albums. All-day events are emitted as dates; timed events are emitted in UTC with a duration, which is what lets a calendar client show them in the viewer's own zone.
 
-The feed is built from the database alone — no TMDB calls — so polling it does not cost API quota. It answers `304 Not Modified` on a matching ETag and advertises a one-hour refresh hint. **Last fetched** at the top of the dialog is proof that a client actually polled it; "Not fetched yet" after you have subscribed means the client never reached the URL.
+The feed is built from the database alone - no TMDB calls - so polling it does not cost API quota. It answers `304 Not Modified` on a matching ETag and advertises a one-hour refresh hint. **Last fetched** at the top of the dialog is proof that a client actually polled it; "Not fetched yet" after you have subscribed means the client never reached the URL.
 
 :::danger
-If no public address is configured, the feed URL is a **local address**. Google Calendar and Outlook fetch from the cloud and cannot reach a LAN address at all. Apple Calendar and phones on the same network can, and they keep the events they downloaded after they leave — but they only refresh when they can reach the server again. Set the External URL under **Settings → System → General** before subscribing from a cloud calendar.
+If no public address is configured, the feed URL is a **local address**. Google Calendar and Outlook fetch from the cloud and cannot reach a LAN address at all. Apple Calendar and phones on the same network can, and they keep the events they downloaded after they leave - but they only refresh when they can reach the server again. Set the External URL under **Settings → System → General** before subscribing from a cloud calendar.
 :::
 
 ## When the calendar is wrong
 
 | Symptom | Check |
 |---|---|
-| No episodes at all | Episode monitoring, then series monitoring — in that order |
+| No episodes at all | Episode monitoring, then series monitoring - in that order |
 | One show missing | Its `air_date` is outside the padded month window, or the series has no episodes recorded |
 | Episode on the wrong day | The air date is the network's date; a conversion across midnight is labelled `(+1d)` |
 | Times missing | No TheTVDB key, or the backfill task has not reached that series yet |
 | Albums missing | Album unmonitored, or its release date is month-only |
 | Movie on an unexpected date | Library movies use the release event, not the theatrical date |
-| Everything gone after changing region | Region drives release dates and providers — see [Settings](/system/settings) |
+| Everything gone after changing region | Region drives release dates and providers - see [Settings](/system/settings) |
 | Feed empty but page populated | The feed only publishes monitored items, and only inside its own day window |

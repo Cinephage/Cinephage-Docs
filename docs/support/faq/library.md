@@ -19,7 +19,7 @@ The split matters because the library carries the defaults: **Monitor by default
 Three steps, in this order:
 
 1. Add a root folder under **Settings → Library & Storage → Root Folders** and attach it to the library for that media type.
-2. Run a scan — **Scan now** on the Root Folders tab, or the **Library Scan** task under **Settings → Monitoring → Tasks**.
+2. Run a scan - **Scan now** on the Root Folders tab, or the **Library Scan** task under **Settings → Monitoring → Tasks**.
 3. Review what the scan could not place: **Library → Unmatched Files** lists files it found but could not match to a title.
 
 The scanner walks the root folder, parses each file name, and matches it against TMDB or MusicBrainz. What it cannot match stays on disk, untouched, and appears in Unmatched Files with a manual-match action.
@@ -45,7 +45,7 @@ The most common version of this is a Docker path mistake: the host directory is 
 Because the name did not resolve to a title with enough confidence. Matching is name-driven:
 
 - **Movies:** a folder or file carrying the title and a year (`The Thing (1982)/The Thing (1982).mkv`) resolves most reliably.
-- **TV:** the file name needs an episode marker — `S01E02`, `1x02`, a separated air date (`2026.11.17`), or absolute numbering (`Show - 05`). A season pack name does not stop a file inside it from being read as a single episode.
+- **TV:** the file name needs an episode marker - `S01E02`, `1x02`, a separated air date (`2026.11.17`), or absolute numbering (`Show - 05`). A season pack name does not stop a file inside it from being read as a single episode.
 
 Anything ambiguous goes to Unmatched rather than to a guess, which is deliberate: filing a file under the wrong movie is worse than leaving it visible for review. From Unmatched you can search, match it manually, and the file moves into place.
 
@@ -59,7 +59,7 @@ Everything automatic. An unmonitored item is never searched, never upgraded, and
 | TV | The series **and** the episode rows are monitored; both flags are required |
 | Music | The album is monitored; the artist drives discography searches |
 
-The defaults come from the library (**Monitor by default**), and the add dialogs let you override per item — including season selection for a series, and whether specials are included.
+The defaults come from the library (**Monitor by default**), and the add dialogs let you override per item - including season selection for a series, and whether specials are included.
 
 :::note
 Monitoring is not the same as having a file. A monitored movie with no file is the normal state right after you add it, and it is what the missing-content search exists to fix.
@@ -73,7 +73,7 @@ The calendar is not a release feed for everything you own; it draws on different
 - **Movies** come from two places: TMDB's now-playing and upcoming lists, and release events for titles in your library. Library titles are dated by their digital, physical or TV release, not the theatrical date. **Library movies only** hides everything that is not already in your library.
 - **Music** needs a monitored album with a full release date. Partial dates (`YYYY-MM`) from MusicBrainz cannot be placed on a day and are skipped.
 
-The filters on the page narrow this further: content type, minimum rating, genres, certification and adult exclusion. Rating, content rating and genre filters apply to releases that are *not* in your library — the page says so next to **Library movies only** — so turning them up will not hide your own titles.
+The filters on the page narrow this further: content type, minimum rating, genres, certification and adult exclusion. Rating, content rating and genre filters apply to releases that are *not* in your library - the page says so next to **Library movies only** - so turning them up will not hide your own titles.
 
 There is also a subscribable feed. Each account has its own calendar key and iCalendar URL, minted on first request from the calendar settings, with its own options for which media types to publish and how far back and forward to look. Revoking the key revokes the feed.
 
@@ -90,7 +90,7 @@ The options that matter:
 | Download poster & fanart artwork | Fetch images from TMDB; off means `.nfo` only, with no image requests |
 | Write files for TV shows | Per-level switches for show, season and episode sidecars |
 
-Movies always get an `.nfo`. If the files already exist from another tool, leave overwrite off — otherwise an import replaces them with Cinephage's version. To backfill a library that predates the setting, run the **Regenerate Sidecar Files** task.
+Movies always get an `.nfo`. If the files already exist from another tool, leave overwrite off - otherwise an import replaces them with Cinephage's version. To backfill a library that predates the setting, run the **Regenerate Sidecar Files** task.
 
 ## Should I move, copy, hardlink or symlink?
 
@@ -102,7 +102,7 @@ Under **Settings → Library & Storage → File Management**, the import method 
 | Copy | Copied, originals kept in place. Hardlinked when possible | Needs space for both copies unless hardlinked |
 | Symlink | A link points at the source. Nothing is copied or moved | The library entry breaks if the source is removed |
 
-**Use Hardlinks When Possible** is on by default and applies to Move and Copy. A hardlink shares the inode, so the torrent keeps seeding while the library sees the file, and no space is used twice. The catch is that hardlinks require both paths to be on the same filesystem — a download directory on one mount and a library on another silently fall back to a copy.
+**Use Hardlinks When Possible** is on by default and applies to Move and Copy. A hardlink shares the inode, so the torrent keeps seeding while the library sees the file, and no space is used twice. The catch is that hardlinks require both paths to be on the same filesystem - a download directory on one mount and a library on another silently fall back to a copy.
 
 :::warning
 Symlink mode is for setups that need it, not a space-saving default. If your download client removes completed torrents, or you clean the download directory, every symlinked library entry becomes a dangling link. Root folders used by symlink mode also need **Preserve symlinks** enabled.
@@ -110,13 +110,13 @@ Symlink mode is for setups that need it, not a space-saving default. If your dow
 
 ## How do I fix file names in bulk?
 
-Renaming lives with naming: **Settings → Library & Storage → Naming** holds the presets and the token list. Library-level rename actions preview the result before touching anything, and the preview distinguishes three states — correct, will change, and collision — because two files resolving to the same name is the failure mode that matters.
+Renaming lives with naming: **Settings → Library & Storage → Naming** holds the presets and the token list. Library-level rename actions preview the result before touching anything, and the preview distinguishes three states - correct, will change, and collision - because two files resolving to the same name is the failure mode that matters.
 
 A mass rename changes paths on disk. Plex, Jellyfin and Emby will re-match the affected items, so read the preview rather than confirming through it.
 
 ## Why did a file import but show no media info?
 
-Because ffprobe is not available to the process. Media info — codecs, resolution, audio tracks, embedded subtitles — is read with ffprobe; without it, the import still succeeds but the file's technical details are missing or guessed from the name.
+Because ffprobe is not available to the process. Media info - codecs, resolution, audio tracks, embedded subtitles - is read with ffprobe; without it, the import still succeeds but the file's technical details are missing or guessed from the name.
 
 The Docker image includes ffmpeg, so this is almost always a bare-metal install. Install ffmpeg (`ffmpeg`/`ffprobe` on `PATH`, or set `FFPROBE_PATH`), then rescan. The startup log states whether ffprobe was found, and says so explicitly when it is missing.
 

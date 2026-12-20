@@ -28,14 +28,14 @@ Everything else in `.env.example` has a working default. The full list, includin
 
 They answer different questions and the app resolves them in a fixed order.
 
-- **`ORIGIN`** feeds Cinephage's own CSRF and trusted-origin logic. It does not tell the server how to build URLs — that comes from the request itself.
+- **`ORIGIN`** feeds Cinephage's own CSRF and trusted-origin logic. It does not tell the server how to build URLs - that comes from the request itself.
 - **`BETTER_AUTH_URL`** is the base URL handed to the auth layer for callbacks, redirects and cookie decisions. It is also trusted as an origin.
 - **External URL** (**Settings → System → General**) is the public address stored in the database. It is the auth base URL fallback when neither `BETTER_AUTH_URL` nor `ORIGIN` is set, and it takes priority for links sent by email such as password reset.
 
 Resolution order for the auth base URL: `BETTER_AUTH_URL`, then `ORIGIN`, then the saved External URL, then a localhost fallback. If all four are wrong, sign-in links and redirects point at a host that does not exist.
 
 :::tip
-The External URL is also the fallback for every link the app generates — M3U playlists, XMLTV guides, `.strm` files and the calendar feed — when **Cinephage server address** under **Settings → System → Cinephage** is empty. That is why a stale value there breaks playback long after login works.
+The External URL is also the fallback for every link the app generates - M3U playlists, XMLTV guides, `.strm` files and the calendar feed - when **Cinephage server address** under **Settings → System → Cinephage** is empty. That is why a stale value there breaks playback long after login works.
 
 It matters for calendar feeds in particular: Google Calendar fetches the feed from the public internet, so a `192.168.x.x` or `.lan` address works for a phone calendar and fails for Google. The subscription payload reports whether the URL is LAN-only for exactly that reason.
 :::
@@ -49,7 +49,7 @@ The usual cause is a reverse proxy that terminates TLS: the browser sends `https
 1. Let the proxy state the scheme and make sure the app trusts the proxy. Set `BETTER_AUTH_URL=https://cinephage.example.com` so it is an accepted origin.
 2. Add every hostname you use: `BETTER_AUTH_TRUSTED_ORIGINS=http://cinephage.lan:3000,https://cinephage.example.com`.
 
-If the proxy is not on loopback — a separate container, another host — the forwarded headers are stripped unless you name it:
+If the proxy is not on loopback - a separate container, another host - the forwarded headers are stripped unless you name it:
 
 ```bash
 TRUSTED_PROXY_ADDRESSES=127.0.0.1/32,192.168.1.10/32
@@ -65,7 +65,7 @@ The practical rule: name your proxy in `TRUSTED_PROXY_ADDRESSES`, and expect eve
 
 ## What happens if I change BETTER_AUTH_SECRET?
 
-Every session is invalidated and every stored credential that was encrypted with the derived key becomes undecryptable — download client passwords, indexer credentials, API keys, NNTP accounts, metadata keys. There is no recovery path for those; they have to be re-entered.
+Every session is invalidated and every stored credential that was encrypted with the derived key becomes undecryptable - download client passwords, indexer credentials, API keys, NNTP accounts, metadata keys. There is no recovery path for those; they have to be re-entered.
 
 If you want to be able to rotate the auth secret without that cost, set a dedicated key:
 
@@ -89,11 +89,11 @@ environment:
   - PGID=1000
 ```
 
-Every file the app writes — imports, `.strm` files, subtitles, the database — is owned by that pair. Set it to the owner of your media and download directories (`id -u`, `id -g`), and the app never needs elevated permissions afterwards. Setting it to a user that cannot read the media produces imports that fail with permission errors in the log rather than a visible UI error.
+Every file the app writes - imports, `.strm` files, subtitles, the database - is owned by that pair. Set it to the owner of your media and download directories (`id -u`, `id -g`), and the app never needs elevated permissions afterwards. Setting it to a user that cannot read the media produces imports that fail with permission errors in the log rather than a visible UI error.
 
 ## Why do imported files have permissions Plex cannot read?
 
-Because the container runs with `umask 077`. That is deliberate — the database, logs and browser cache hold credentials — but a file copied under that umask would land `0600` and be unreadable by a media server running as a different UID.
+Because the container runs with `umask 077`. That is deliberate - the database, logs and browser cache hold credentials - but a file copied under that umask would land `0600` and be unreadable by a media server running as a different UID.
 
 The import path handles it: every transferred file is normalised after the copy or move, to `0644` by default. Three settings under **Settings → Library & Storage → File Management → File Permissions** change what that mode is:
 
@@ -107,7 +107,7 @@ Hardlinked files share the source inode and therefore its mode. If existing file
 
 ## Can I serve Cinephage under a subpath?
 
-Only at build time. `BASE_PATH` is a build argument — SvelteKit fixes the base path during the build, so setting it on a running container does nothing.
+Only at build time. `BASE_PATH` is a build argument - SvelteKit fixes the base path during the build, so setting it on a running container does nothing.
 
 ```dockerfile
 # build arg, e.g. BASE_PATH=/cinephage

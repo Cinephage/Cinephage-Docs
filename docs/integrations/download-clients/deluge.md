@@ -19,7 +19,7 @@ Add it at **Settings → Integrations → Download Clients → Add Download Clie
 | **Host** | Hostname or IP of the Web UI |
 | **Port** | `8112` by default |
 | **Username** | Usually blank; only for HTTP basic auth in front of the Web UI |
-| **Password** | The Web UI password — this is the one that matters |
+| **Password** | The Web UI password - this is the one that matters |
 | **Use SSL** | On if the Web UI is served over HTTPS |
 | **Enabled** | Keep on |
 | **Use URL Base** / **URL Base** | Only if the Web UI is behind a path prefix |
@@ -64,7 +64,7 @@ there:
   treated as success.
 
 If the plugin is not enabled, label calls fail and the category list comes back empty. Cinephage does
-not treat that as a fatal error — the grab still happens, without a label — which is why a Deluge
+not treat that as a fatal error - the grab still happens, without a label - which is why a Deluge
 install with no Label plugin works but shows no categories and cannot filter its queue by them.
 
 Enable it in Deluge under **Preferences → Plugins → Label**, then re-run the connection test: the

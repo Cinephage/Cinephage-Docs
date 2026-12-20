@@ -5,7 +5,7 @@ description: Files the library scan could not identify, and how to match them by
 
 # Unmatched files
 
-The library scan walks a root folder, reads every media file, and tries to attach each one to a movie or an episode. When it cannot, the file is not dropped and not guessed at — it is recorded as an unmatched file, with what the parser managed to read from its name.
+The library scan walks a root folder, reads every media file, and tries to attach each one to a movie or an episode. When it cannot, the file is not dropped and not guessed at - it is recorded as an unmatched file, with what the parser managed to read from its name.
 
 Most libraries accumulate a handful. A folder of episodes with no season numbers, a movie filed under a foreign title, a file named `video.mkv`: all of them end up here rather than in the wrong place.
 
@@ -24,7 +24,7 @@ Most libraries accumulate a handful. A folder of episodes with no season numbers
 
 The confidence threshold is the **Auto-match confidence threshold** under **Settings → Library & Storage → Libraries**, a 0–1 value. Raising it moves more borderline matches into this list; lowering it files more files automatically, some of them wrongly. The scan interval and **Scan on startup** are on the same page.
 
-Only files inside a configured root folder are scanned. A download sitting in a completed-downloads folder is not an unmatched file — that is the [Activity → Unmatched](/libraries/activity) list, which handles downloads a client still holds.
+Only files inside a configured root folder are scanned. A download sitting in a completed-downloads folder is not an unmatched file - that is the [Activity → Unmatched](/libraries/activity) list, which handles downloads a client still holds.
 
 ## Reading the list
 
@@ -47,7 +47,7 @@ The page also lists **library issues**: movies and series whose root folder is m
 **Match** opens a two-step dialog:
 
 1. Search TMDB for the title. Results show the poster, title and year, and the result count.
-2. Choose the target. For a movie, that is the film. For a TV show, pick the series, then set **Season** and **Episode** — pre-filled from what the parser read, and editable, because the parser is frequently half right.
+2. Choose the target. For a movie, that is the film. For a TV show, pick the series, then set **Season** and **Episode** - pre-filled from what the parser read, and editable, because the parser is frequently half right.
 
 Confirming attaches the file to that row immediately. If another file already covers that episode under the coverage rule, the manual match displaces it rather than leaving a duplicate, and the unmatched row disappears.
 
@@ -73,7 +73,7 @@ A forced match wins over the matcher, not over reality. If a file is attached to
 
 ## Deleting instead of matching
 
-If the file does not belong in the library at all — a sample, an extras featurette, a duplicate — **Delete** opens a confirmation that removes the row from the list; the **Also delete file from disk** checkbox decides whether the file itself goes. Ticked, the file is permanently deleted and cannot be recovered; unticked, only the unmatched row is removed, so the next scan will find the file again. If a file should stay on disk but out of the library, move it outside the root folder.
+If the file does not belong in the library at all - a sample, an extras featurette, a duplicate - **Delete** opens a confirmation that removes the row from the list; the **Also delete file from disk** checkbox decides whether the file itself goes. Ticked, the file is permanently deleted and cannot be recovered; unticked, only the unmatched row is removed, so the next scan will find the file again. If a file should stay on disk but out of the library, move it outside the root folder.
 
 **Re-process Files** in the toolbar re-runs detection over the whole unmatched list, which is the way to retry a batch of files after changing the threshold or a series type.
 
@@ -84,7 +84,7 @@ Two failure modes produce bad libraries rather than unmatched files:
 - **Threshold too low.** A file matches a plausible but wrong title, so it never appears here and never gets noticed. The symptom is a movie with a file you did not expect, or a series whose episode count is right but whose episode titles are wrong.
 - **Wrong series type.** Daily shows and anime with absolute numbering parse differently. A daily episode named with a date will not match a standard season/episode pattern, and lands here as `no_match`.
 
-For the second case, setting **Series Type** correctly on the series — **Daily** or **Anime** — makes the scan parse those files the way they are actually named.
+For the second case, setting **Series Type** correctly on the series - **Daily** or **Anime** - makes the scan parse those files the way they are actually named.
 
 ## After a match
 
@@ -118,7 +118,7 @@ Album folders the music scanner cannot identify do not appear on this page. Musi
 ## A practical cleanup order
 
 1. **Sort by folder.** One folder usually explains all its files.
-2. **Fix the obvious ones by folder** — a season folder with a known show is one folder match, not twelve file matches.
+2. **Fix the obvious ones by folder** - a season folder with a known show is one folder match, not twelve file matches.
 3. **Look at the parsed titles** for the rest. If the parser got the title wrong because of a release-group prefix or a foreign title, search TMDB for the parsed title, not the filename.
 4. **Force match** only what you have inspected. **Force match all** is for a bulk import you already trust.
 5. **Delete** what should not be in the library, then re-run the scan to confirm the list is empty.

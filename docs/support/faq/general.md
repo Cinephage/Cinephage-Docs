@@ -45,7 +45,7 @@ No. There are two paths that do not involve one:
 - **Streaming indexers.** Cinephage can play a release directly and write a `.strm` file that points at its own stream endpoint, so Jellyfin, Emby or Kodi play it without a download. See [Streaming](/support/faq/streaming).
 - **Usenet streaming.** With NNTP servers configured, an NZB can be played as a seekable stream with segment caching, starting before the whole file has arrived.
 
-For a conventional setup you still want a client — qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd, NZBGet, a debrid service, or slskd for Soulseek. The setup wizard does not require one; the Streaming profile exists precisely so a library can run without any.
+For a conventional setup you still want a client - qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd, NZBGet, a debrid service, or slskd for Soulseek. The setup wizard does not require one; the Streaming profile exists precisely so a library can run without any.
 
 ## Can I keep using tools that expect a Radarr or Sonarr API?
 
@@ -64,7 +64,7 @@ As many as you create accounts for. Every account holds one of two roles:
 | `admin` | Everything: settings, integrations, users, library edits, approvals |
 | `user` | Browse the shared library read-only, search Discover, file requests, manage their own profile and calendar feed |
 
-There is no public sign-up. The first account created by the setup wizard is the admin, and after that only an admin can create accounts under **Settings → Users**. Accounts can also be imported from a media server's user list — imported accounts get a one-time password to hand out, unless Plex sign-in is enabled for that server, in which case imported Plex accounts sign in with Plex and no password is generated. Sign-in through OpenID Connect, Plex, Jellyfin (Quick Connect) or Emby links an existing account; Plex and OIDC can create an account on first sign-in when their new-user option is enabled under **Settings → Users**.
+There is no public sign-up. The first account created by the setup wizard is the admin, and after that only an admin can create accounts under **Settings → Users**. Accounts can also be imported from a media server's user list - imported accounts get a one-time password to hand out, unless Plex sign-in is enabled for that server, in which case imported Plex accounts sign in with Plex and no password is generated. Sign-in through OpenID Connect, Plex, Jellyfin (Quick Connect) or Emby links an existing account; Plex and OIDC can create an account on first sign-in when their new-user option is enabled under **Settings → Users**.
 
 :::note
 `user` accounts are read-only against the library, but requesting is separate: an admin can disable requesting or give a per-account quota under **Settings → System → Requests** and on the account page.
@@ -76,7 +76,7 @@ The Cinephage Network is the hosted gateway the app uses for streaming playback 
 
 You can turn it off under **Settings → System → Cinephage** and run entirely on your own indexers and clients. What you lose is streaming without a source of your own.
 
-The gateway is moving to per-install keys. An install registers once and receives a key that is rate-limited and revocable per install; an install with no registered key loses streaming and Live TV once the gateway enforces it. Registration is a button on the same page, and the key is shown once — store it.
+The gateway is moving to per-install keys. An install registers once and receives a key that is rate-limited and revocable per install; an install with no registered key loses streaming and Live TV once the gateway enforces it. Registration is a button on the same page, and the key is shown once - store it.
 
 ## Which media types are there, and where does the metadata come from?
 
@@ -108,7 +108,7 @@ Quotas and auto-approval are per account: under **Settings → System → Reques
 
 Yes, for two things: library update notifications and sign-in. Playback of `.strm` files also goes through a media server, but it needs no integration.
 
-Under **Settings → Integrations → Media Servers** you add a server with its URL and API key. Cinephage then tells that server which paths changed when something is imported, renamed or deleted, so the media server picks the change up without a full rescan. If the server sees different paths than Cinephage does — a different container mount, another machine — add a path mapping there: the local path Cinephage writes, and the path the server sees.
+Under **Settings → Integrations → Media Servers** you add a server with its URL and API key. Cinephage then tells that server which paths changed when something is imported, renamed or deleted, so the media server picks the change up without a full rescan. If the server sees different paths than Cinephage does - a different container mount, another machine - add a path mapping there: the local path Cinephage writes, and the path the server sees.
 
 The same page can enable **Sign in with Plex**, **Sign in with Jellyfin** (Quick Connect) or **Sign in with Emby** on the login page for that server. Whether an unknown Plex user gets a Cinephage account on first sign-in is set separately under **Settings → Users**; Jellyfin and Emby sign-in require an account that is already linked or imported.
 

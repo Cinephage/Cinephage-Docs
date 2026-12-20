@@ -39,7 +39,7 @@ Three things are worth knowing before you start numbering.
 Channels that are already in the lineup are skipped, not duplicated: one provider channel can only
 appear once.
 
-If a channel list looks empty, the account has not synced yet — see [Accounts](/live-tv/accounts).
+If a channel list looks empty, the account has not synced yet - see [Accounts](/live-tv/accounts).
 
 ## Number, rename, relogo
 
@@ -74,7 +74,7 @@ channels to **Uncategorized**; the manager offers a separate delete for an empty
 
 ## Clean names
 
-Providers pad channel names with region prefixes, quality markers and bracketed metadata — `US:
+Providers pad channel names with region prefixes, quality markers and bracketed metadata - `US:
 ESPN HD`, `Sky Sports F1 (UK) [4K]`. **Clean Names** strips them:
 
 - leading region prefixes such as `US`, `UK`, `CA`, `DE`, `UAE`
@@ -84,7 +84,7 @@ ESPN HD`, `Sky Sports F1 (UK) [4K]`. **Clean Names** strips them:
 - smart title-casing of all-caps names (keeping channel names such as `ESPN` or `HBO` uppercase)
 
 The preview lists every selected channel with its provider name and the name it would get, plus a
-count of channels that will be skipped. A channel that already has a custom name is skipped — this
+count of channels that will be skipped. A channel that already has a custom name is skipped - this
 action never overwrites a name you typed.
 
 ## Logos
@@ -117,12 +117,12 @@ Order of attempts when you tune a channel:
 
 :::warning
 Step 2 is a same-account probe, not a channel match. If the primary fails and one of those two
-channels resolves, the player receives that channel's stream — a different channel. Configure a
+channels resolves, the player receives that channel's stream - a different channel. Configure a
 backup source for any channel you care about, and prefer backups over relying on that fallback.
 :::
 
 A backup does not have to be the same channel: pointing a channel at a second provider's feed of the
-same broadcast is the normal use. There is no automatic duplicate detection — two accounts carrying
+same broadcast is the normal use. There is no automatic duplicate detection - two accounts carrying
 the same channel stay two channels, and the lineup entry is where you join them.
 
 ## Bulk actions
@@ -136,7 +136,7 @@ Selecting channels reveals a bulk bar with three actions, in toolbar order:
 | Remove | Remove the selection from the lineup after a confirmation that names the count. |
 
 **Clear Selection** empties the selection. Removing a channel from the lineup does not delete it from
-the account's cache — it can be added again from the browser.
+the account's cache - it can be added again from the browser.
 
 ## Row actions
 
@@ -146,7 +146,7 @@ the account's cache — it can be added again from the browser.
 - **Remove from Lineup** removes this one channel.
 
 The **Now Playing** column shows the current programme and the minutes left, or **No EPG** when the
-channel has no guide data matched — see [EPG](/live-tv/epg).
+channel has no guide data matched - see [EPG](/live-tv/epg).
 
 ## After the lineup
 

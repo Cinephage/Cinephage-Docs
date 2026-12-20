@@ -26,14 +26,14 @@ These come up in support more than anything else.
 
 | Question | Answer |
 |---|---|
-| Why is the calendar empty? | [Library](/support/faq/library) — episodes need the series and the episode monitored |
-| Why did nothing download after I added a movie? | [Downloading](/support/faq/downloading) — no indexer, no enabled client, or the profile allows no matching protocol |
-| Why is my media not showing up after a scan? | [Library](/support/faq/library) — root folder not attached to a library, or files landed in Unmatched |
-| Why can I not log in after a restart? | [Troubleshooting](/support/faq/troubleshooting) — `BETTER_AUTH_SECRET` changed |
-| Why does the container start but do nothing? | [Troubleshooting](/support/faq/troubleshooting) — the database is created on the first request, not at boot |
-| Why do the `.strm` files not play in Jellyfin? | [Streaming](/support/faq/streaming) — missing Media Streaming API key, or the server address is wrong |
-| Why do files import to the wrong place? | [Downloading](/support/faq/downloading) — download client path mapping and category |
-| Why does the login page reload instead of signing me in? | [Configuration](/support/faq/configuration) — `ORIGIN` and trusted proxy addresses |
+| Why is the calendar empty? | [Library](/support/faq/library) - episodes need the series and the episode monitored |
+| Why did nothing download after I added a movie? | [Downloading](/support/faq/downloading) - no indexer, no enabled client, or the profile allows no matching protocol |
+| Why is my media not showing up after a scan? | [Library](/support/faq/library) - root folder not attached to a library, or files landed in Unmatched |
+| Why can I not log in after a restart? | [Troubleshooting](/support/faq/troubleshooting) - `BETTER_AUTH_SECRET` changed |
+| Why does the container start but do nothing? | [Troubleshooting](/support/faq/troubleshooting) - the database is created on the first request, not at boot |
+| Why do the `.strm` files not play in Jellyfin? | [Streaming](/support/faq/streaming) - missing Media Streaming API key, or the server address is wrong |
+| Why do files import to the wrong place? | [Downloading](/support/faq/downloading) - download client path mapping and category |
+| Why does the login page reload instead of signing me in? | [Configuration](/support/faq/configuration) - `ORIGIN` and trusted proxy addresses |
 
 ## General
 
@@ -139,4 +139,4 @@ Read [Troubleshooting](/support/faq/troubleshooting).
 
 ## If the answer is not here
 
-The FAQ covers behaviour that is stable enough to document. For a bug, a crash, or a provider that changed its API, use [Help and support](/support) — the bug report page under **Settings → Monitoring** collects the version and log window a maintainer needs.
+The FAQ covers behaviour that is stable enough to document. For a bug, a crash, or a provider that changed its API, use [Help and support](/support) - the bug report page under **Settings → Monitoring** collects the version and log window a maintainer needs.

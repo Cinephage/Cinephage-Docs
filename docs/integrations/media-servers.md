@@ -28,7 +28,7 @@ A connection does not make Cinephage a player. Playback stays in the media serve
 4. Select **Test** before saving. The test connects with the values in the form, reads the server name and version, and reports the result; for a saved server it also records the last test time and outcome.
 5. Choose which events should notify this server, add path mappings if the paths differ, and save.
 
-**Host** must include the scheme and port. The defaults are `http://localhost:8096` for Jellyfin and Emby, and `http://localhost:32400` for Plex. If the media server runs in another container, `localhost` is wrong — use the container name or its LAN address.
+**Host** must include the scheme and port. The defaults are `http://localhost:8096` for Jellyfin and Emby, and `http://localhost:32400` for Plex. If the media server runs in another container, `localhost` is wrong - use the container name or its LAN address.
 
 The display name is limited to 20 characters. It is only a label; it does not have to match the server's own name.
 

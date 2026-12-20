@@ -110,7 +110,7 @@ describe('roadmap issues', () => {
 		expect(out).toContain(
 			'| [#777](https://github.com/Cinephage/Cinephage/issues/777) | UI | Feature | Medium | Needs Info | Improve Storage Status \\| layout |'
 		);
-		expect(out).toContain('| [#784](https://github.com/Cinephage/Cinephage/issues/784) | — | — | — | — |');
+		expect(out).toContain('| [#784](https://github.com/Cinephage/Cinephage/issues/784) | - | - | - | - |');
 		expect(out).not.toContain('#779');
 	});
 
@@ -119,7 +119,7 @@ describe('roadmap issues', () => {
 			[{ number: 1, title: '[Bug]: It breaks', user: { login: 'x' }, labels: [] }],
 			'2026-12-14T12:00:00Z'
 		);
-		expect(out).toContain('| — | Bug | — | — | It breaks |');
+		expect(out).toContain('| - | Bug | - | - | It breaks |');
 		expect(out).not.toContain('[Bug]:');
 	});
 });
@@ -143,7 +143,7 @@ describe('changelog, pull requests and dev comparison', () => {
 		const out = formatReleaseBody(body, { maxBullets: 25, url: 'https://x/r' });
 		expect(out).toContain('- fix: item 24');
 		expect(out).not.toContain('- fix: item 25');
-		expect(out).toContain('_…and 15 more changes — see the [GitHub release](https://x/r)._');
+		expect(out).toContain('_…and 15 more changes - see the [GitHub release](https://x/r)._');
 	});
 
 	it('renders a changelog with one section per release, newest first', () => {
@@ -152,7 +152,7 @@ describe('changelog, pull requests and dev comparison', () => {
 			release('v0.18.4', '2026-12-05T00:00:00Z', '### Bug Fixes\n\n* two')
 		]);
 		expect(out.indexOf('## v0.19.0')).toBeLessThan(out.indexOf('## v0.18.4'));
-		expect(out).toContain('## v0.19.0 — 1 January 2027 — [GitHub release](https://x/r1)');
+		expect(out).toContain('## v0.19.0 - 1 January 2027 - [GitHub release](https://x/r1)');
 	});
 
 	it('excludes bots and dependency bumps from open pull requests', () => {
@@ -164,7 +164,7 @@ describe('changelog, pull requests and dev comparison', () => {
 		expect(filterOpenPrs(prs).map((p) => p.number)).toEqual([784]);
 		const out = renderOpenPrs(prs, '2026-12-14T12:00:00Z');
 		expect(out).toContain('there is 1 open pull request');
-		expect(out).toContain('- [#784](u1) — fix(imports): say when — @Watashi199');
+		expect(out).toContain('- [#784](u1) - fix(imports): say when - @Watashi199');
 	});
 });
 

@@ -17,7 +17,7 @@ All three end at the same place: a media server plays a URL that Cinephage serve
 
 ## Cinephage Streaming
 
-Cinephage Streaming is a hosted service. Cinephage asks the gateway what sources exist for a TMDB id and gets back a list — HLS, DASH, or a direct container — with headers and subtitle tracks. Nothing is stored locally and no download client is involved.
+Cinephage Streaming is a hosted service. Cinephage asks the gateway what sources exist for a TMDB id and gets back a list - HLS, DASH, or a direct container - with headers and subtitle tracks. Nothing is stored locally and no download client is involved.
 
 ### Enable and register
 
@@ -36,7 +36,7 @@ The gateway only accepts the newest release pair, so Cinephage reports its versi
 
 1. A `.strm` file or a player requests `/api/streaming/session/movie/{tmdbId}` (or `/tv/{tmdbId}/{season}/{episode}`).
 2. Cinephage looks up sources for that id, sorts them by your audio-language preference, and creates a playback session with an opaque token.
-3. The response is the source itself: an HLS playlist, a DASH manifest, or a direct stream. There is no `.m3u8` suffix in the URL, deliberately — Jellyfin refuses to direct-play any HTTP path containing `.m3u`, so an extension-less URL lets the real format through with its own `Content-Type`.
+3. The response is the source itself: an HLS playlist, a DASH manifest, or a direct stream. There is no `.m3u8` suffix in the URL, deliberately - Jellyfin refuses to direct-play any HTTP path containing `.m3u`, so an extension-less URL lets the real format through with its own `Content-Type`.
 4. Segments, keys, and subtitles are fetched through `/api/streaming/session/{token}/…`, so the player only ever talks to Cinephage.
 
 Sessions rewrite playlists and DASH manifests to point back at Cinephage. That is what makes an upstream that requires a `Referer` or a cookie work in a player that cannot send one: the headers live on the session, not in the URL.
@@ -102,8 +102,8 @@ There is no extraction pipeline in this build. Archives are not unpacked and pas
 releases are not opened; choose a release whose payload is the media file, or use a download client
 for compressed posts.
 
-**Settings → Integrations → Streaming** still shows the extraction-cache page — cached file count,
-size, expired entries, and **Clean Expired Files** — but with extraction disabled the counts stay
+**Settings → Integrations → Streaming** still shows the extraction-cache page - cached file count,
+size, expired entries, and **Clean Expired Files** - but with extraction disabled the counts stay
 empty. The page copy still describes extraction in its "How Extraction Works" steps; the behaviour
 above is what the app actually does. The retention selector is fixed at the 48-hour default in this
 release; custom retention is not configurable.
@@ -141,7 +141,7 @@ Treat the key as a secret. Anyone who can read a `.strm` file can play anything 
 ### What the media server needs
 
 - The `.strm` files must live inside a library the server scans. Cinephage writes them at the normal movie or episode path, so an existing library picks them up on its next scan.
-- The server must be able to reach the Cinephage address in the URL. If Cinephage is on another host or container, set **Cinephage server address** (`host:port`) and **Use HTTPS** under **Settings → System → Cinephage** — that value builds every generated URL.
+- The server must be able to reach the Cinephage address in the URL. If Cinephage is on another host or container, set **Cinephage server address** (`host:port`) and **Use HTTPS** under **Settings → System → Cinephage** - that value builds every generated URL.
 - Probing a `.strm` URL that resolves to a private address is blocked unless the host is allowed. The configured streaming origin is trusted automatically; list anything else in `STRM_PROBE_ALLOWED_HOSTS`.
 - Jellyfin direct-plays the extension-less URL. Do not rewrite it to end in `.m3u8`.
 
@@ -160,7 +160,7 @@ Run **Update .strm URLs** after changing the external address. Without it, every
 
 - Use **hosted streaming** when you want playback with no download client and no usenet account. It depends on the gateway being reachable and the install being registered.
 - Use **NZB streaming** when you already pay for usenet and want control over the source. It needs NNTP servers and cannot play RAR-compressed releases.
-- Use **`.strm`** for any of the above — it is the delivery mechanism to the media server, not a separate source.
+- Use **`.strm`** for any of the above - it is the delivery mechanism to the media server, not a separate source.
 
 All three need a media server to be useful in practice. Cinephage is not a player: the `.strm` path is what makes a stream appear in Jellyfin, Emby, or Kodi, and that is the delivery step for every mode above.
 

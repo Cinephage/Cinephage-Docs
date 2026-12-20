@@ -1,6 +1,6 @@
 ---
 title: Other clients
-description: Debrid providers, aria2, slskd and Soulseek — the clients that do not download to a local disk folder.
+description: Debrid providers, aria2, slskd and Soulseek - the clients that do not download to a local disk folder.
 ---
 
 # Other clients
@@ -33,7 +33,7 @@ provider's account or API settings page. Everything else is Cinephage's problem.
 5. If **Remove from provider after import** is on, the provider's copy is deleted.
 
 Nothing is left seeding, and no local download directory is involved: the finished file appears
-directly where the library expects it. That also means path mapping does not apply — there is no
+directly where the library expects it. That also means path mapping does not apply - there is no
 client-side path to map.
 
 ### Fields
@@ -96,7 +96,7 @@ What it does and does not support:
 | Report swarm health | No, only transfer speeds |
 
 The default save path is aria2's global `dir` option, read back during the connection test. Point
-**Client Path** at that directory. Because there are no categories, everything lands in one place —
+**Client Path** at that directory. Because there are no categories, everything lands in one place -
 fine for a single-purpose client, unhelpful if you wanted movies and TV separated.
 
 The connection test reports the aria2 version, `JSON-RPC 2.0` as the API version, the global `dir`,
@@ -105,7 +105,7 @@ and an empty category list. An empty list is correct, not a failure.
 ## slskd and Soulseek
 
 slskd is a Soulseek client with an HTTP API. Soulseek is peer-to-peer and built for music: there is
-no torrent, no NZB, and no swarm — a download is a list of files taken from one named user.
+no torrent, no NZB, and no swarm - a download is a list of files taken from one named user.
 
 | Field | Value |
 |---|---|
@@ -134,12 +134,12 @@ How a Soulseek download differs:
   waiting forever.
 
 The connection test reads slskd's application info and fails when slskd is running but not logged in
-to Soulseek — a state where it accepts requests and never fills them, which is exactly the failure
+to Soulseek - a state where it accepts requests and never fills them, which is exactly the failure
 worth naming at configuration time.
 
 Music grabs that go through Soulseek use this client and its destination folder rather than a
 category. Torrent and Usenet music grabs need a music category, configured per media kind on the
-client row — see [Download clients](/integrations/download-clients).
+client row - see [Download clients](/integrations/download-clients).
 
 ## Direct NNTP servers
 

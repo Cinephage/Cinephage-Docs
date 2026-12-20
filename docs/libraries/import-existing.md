@@ -49,9 +49,9 @@ These sit with the library's scan settings under **Settings → Library & Storag
 Select Path  →  Review Matches  →  Import  →  Complete
 ```
 
-### Step 1 — Select Path
+### Step 1 - Select Path
 
-Browse the server's filesystem: **Go to /** for the root, **Show root folders** to jump to a configured root, or walk down from the current directory. Choose a media type — it is locked when the wizard was opened from a library item, because the item already knows what it is.
+Browse the server's filesystem: **Go to /** for the root, **Show root folders** to jump to a configured root, or walk down from the current directory. Choose a media type - it is locked when the wizard was opened from a library item, because the item already knows what it is.
 
 Then detect:
 
@@ -70,7 +70,7 @@ Three consequences follow, and they explain almost every "why did it pick that" 
 - A folder that carries the title (`The Wire/Season 2/04 - Duck and Cover.mkv`) is helped by its parent folder name, which is why grouping by folder beats matching file by file.
 - Tags are not consulted for video. An MP4 with a perfect title tag and a filename of `movie.mp4` is still an unmatched file.
 
-### Step 2 — Review Matches
+### Step 2 - Review Matches
 
 Each detected item gets a row with a status: **Ready**, **Needs Input**, **Imported** or **Skipped**. You can filter by status and by media type, and search the detected list.
 
@@ -78,14 +78,14 @@ For an item that needs input:
 
 1. Search TMDB (**Search TMDB titles…**) and pick the right title.
 2. Choose the target: **Match Existing Library Item** (the title must already be in the library) or **Create / Import as New** (creates the library entry and imports into a chosen root folder).
-3. Set the **Destination Root Folder** — only writable root folders of the right media type are offered.
+3. Set the **Destination Root Folder** - only writable root folders of the right media type are offered.
 4. For TV, confirm the season. If a season in the folder does not map to a season on the series, the wizard says so and asks for a **Season Override**; episodes without a detected season number use the override too.
 
 Bulk helpers exist because an unorganised collection is mostly the same problem repeated: **Apply Match to Season**, **Apply Match to All Seasons**, **Apply to All Movies**, **Apply to All TV Shows**, and bulk destination assignment per media type. Items you do not want are skipped with **Skip Item**, **Skip Season** or **Skip Series**, and a skipped item is excluded from the import rather than failing it.
 
 **Needs Input** items block the next step: the wizard reports how many are unresolved and refuses to import past them.
 
-### Step 3 — Import
+### Step 3 - Import
 
 This is where the transfer settings live:
 
@@ -99,9 +99,9 @@ This is where the transfer settings live:
 
 Files are renamed on the way in, using the naming settings and the tokens in [Naming](/quality/naming). Episode imports respect the series' season-folder setting.
 
-Small imports run in the foreground with a progress bar. Tick **Run in background** and the import is handed to the job runner instead: the page says it is running in the background and you can leave — watch it in [Activity](/libraries/activity), where a manual import appears as its own job.
+Small imports run in the foreground with a progress bar. Tick **Run in background** and the import is handed to the job runner instead: the page says it is running in the background and you can leave - watch it in [Activity](/libraries/activity), where a manual import appears as its own job.
 
-### Step 4 — Complete
+### Step 4 - Complete
 
 The last step lists what was imported, per item, with the imported path and the transfer method. **Import Another** restarts the wizard at step 1 with the same session.
 
@@ -121,8 +121,8 @@ The same rule applies to adding from Discover: the add dialog filters the root f
 | A show folder with seasons named properly | Scan, or one folder match in the wizard |
 | A folder of episodes with no season numbers | Wizard, with a season override |
 | One downloaded season you want to review before filing | Wizard, opened from the series page |
-| Media that should be renamed into your convention | Wizard — the scan attaches files in place and renames nothing |
-| A collection in a foreign language with localized titles | Wizard — the per-item review is worth it |
+| Media that should be renamed into your convention | Wizard - the scan attaches files in place and renames nothing |
+| A collection in a foreign language with localized titles | Wizard - the per-item review is worth it |
 
 ## Adopting without re-downloading
 
@@ -142,4 +142,4 @@ Nothing is inferred from another tool's database: what a previous installation k
 | Import failed on a large batch | Disk space, permissions, or a file that disappeared mid-run. The per-item result says which |
 | Everything copied when you wanted hardlinks | Download folder and library folder are different mounts |
 
-The scan and the wizard share their rename logic, so a file imported today and a file scanned tomorrow end up with the same naming. If they do not, the naming settings changed in between — see [File management](/quality/file-management).
+The scan and the wizard share their rename logic, so a file imported today and a file scanned tomorrow end up with the same naming. If they do not, the naming settings changed in between - see [File management](/quality/file-management).

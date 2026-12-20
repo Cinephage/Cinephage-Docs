@@ -18,7 +18,7 @@ Neither path needs a torrent client, which is why a streaming-only install is po
 
 ## What is inside a `.strm` file, and can I share it?
 
-A `.strm` file is a text file containing one URL — Cinephage's own stream endpoint for that title:
+A `.strm` file is a text file containing one URL - Cinephage's own stream endpoint for that title:
 
 ```text
 http://cinephage.lan:3000/api/streaming/session/movie/603?api_key=<Media Streaming API key>
@@ -50,7 +50,7 @@ The server address is the most specific of the three URLs involved. When Cinepha
 If you change the address, port or domain later, run the **Update .strm URLs** task under **Settings → Monitoring → Tasks**. It rewrites every file with the new base URL; until it runs, existing files still point at the old address.
 
 :::note
-`.strm` targets are probed for media info during scans, and probing is restricted to hosts Cinephage trusts — the streaming origin it stamps into files (and `PUBLIC_BASE_URL` that older files may carry), plus anything in `STRM_PROBE_ALLOWED_HOSTS`. A file pointing at an unrelated LAN host still plays, but its media info falls back to a synthetic value and the reprobe task reports a failure.
+`.strm` targets are probed for media info during scans, and probing is restricted to hosts Cinephage trusts - the streaming origin it stamps into files (and `PUBLIC_BASE_URL` that older files may carry), plus anything in `STRM_PROBE_ALLOWED_HOSTS`. A file pointing at an unrelated LAN host still plays, but its media info falls back to a synthetic value and the reprobe task reports a failure.
 :::
 
 ## How does usenet streaming differ from torrent streaming?
@@ -68,7 +68,7 @@ RAR-compressed releases cannot be played directly and are refused at grab time, 
 
 ## Why are streaming releases skipped instead of grabbed?
 
-Because no **Media Streaming API key** exists. Creating the `.strm` file requires the key, since the URL it writes has to authenticate on its own, so the streaming handler refuses every grab until one is generated — and logs it once per run rather than per release:
+Because no **Media Streaming API key** exists. Creating the `.strm` file requires the key, since the URL it writes has to authenticate on its own, so the streaming handler refuses every grab until one is generated - and logs it once per run rather than per release:
 
 ```text
 Streaming API key not configured - skipping streaming releases. Generate API keys in Settings > System.
@@ -80,7 +80,7 @@ A second, quieter reason: the streaming indexer may be disabled, or the item may
 
 ## Why do streaming results rank below torrents?
 
-They are not ranked against torrents by default — the built-in profiles keep the two apart. **Quality**, **Balanced**, **Compact** and **Anime** do not allow the streaming protocol at all, so a streaming release is rejected by them rather than scored lower, while **Streamer** allows streaming only. A custom profile that allows both scores a streaming release by the same format scores as any other release, with no built-in protocol preference; if a later torrent grab outscores the streamed file under that profile, it can replace it like any other upgrade.
+They are not ranked against torrents by default - the built-in profiles keep the two apart. **Quality**, **Balanced**, **Compact** and **Anime** do not allow the streaming protocol at all, so a streaming release is rejected by them rather than scored lower, while **Streamer** allows streaming only. A custom profile that allows both scores a streaming release by the same format scores as any other release, with no built-in protocol preference; if a later torrent grab outscores the streamed file under that profile, it can replace it like any other upgrade.
 
 ## How do I get my channels into Jellyfin, Emby or Plex?
 
@@ -110,7 +110,7 @@ Deleting a category offers to move its channels to uncategorised rather than del
 
 No. There is no recorder and no DVR queue in the app: channels are relayed, not captured.
 
-Plex's own DVR can record, because it sees the emulated tuner and its guide — the recording is Plex's, stored wherever Plex puts it, and Cinephage is not involved after the tuner hands over the stream. Jellyfin and Emby users get the M3U and guide, with the same arrangement.
+Plex's own DVR can record, because it sees the emulated tuner and its guide - the recording is Plex's, stored wherever Plex puts it, and Cinephage is not involved after the tuner hands over the stream. Jellyfin and Emby users get the M3U and guide, with the same arrangement.
 
 If you need recordings inside Cinephage's library, the practical route is to record elsewhere and import the result as a normal file.
 

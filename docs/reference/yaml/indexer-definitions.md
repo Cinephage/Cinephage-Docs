@@ -17,7 +17,7 @@ Every indexer in Cinephage is a YAML file. The format is Cardigann's, the one Pr
 
 Both directories are read when the indexer manager first initialises, not at process start. A file that fails validation is logged with its path and the schema issue, and skipped; the rest still load. The loader caches what it read; adding or editing a file requires a restart (there is no reload control in the UI).
 
-Definitions flagged `internal: true` are hidden from the picker and seeded by a subsystem — `cinephage-stream.yaml` is one. Do not add those by hand.
+Definitions flagged `internal: true` are hidden from the picker and seeded by a subsystem - `cinephage-stream.yaml` is one. Do not add those by hand.
 
 ## Required keys
 
@@ -89,7 +89,7 @@ search:
           args: unix
 ```
 
-`rows.selector` is a CSS selector for HTML or a dotted path for JSON. `multiple` iterates a nested array per row — above, one result per torrent inside each movie. `after` skips the first N rows, `dateheaders` reads a date header block, `count` reads a result count, `missingAttributeEqualsNoResults` treats a missing attribute as "no results".
+`rows.selector` is a CSS selector for HTML or a dotted path for JSON. `multiple` iterates a nested array per row - above, one result per torrent inside each movie. `after` skips the first N rows, `dateheaders` reads a date header block, `count` reads a result count, `missingAttributeEqualsNoResults` treats a missing attribute as "no results".
 
 Field names the runtime consumes: `title` (a row without one is dropped), `download`, `details`, `magnet`, `infohash`, `size`, `date`, `seeders`, `leechers`, `grabs`, `category`, `imdbid`, `tmdbid`, `tvdbid`, `rageid`, `downloadvolumefactor`, `uploadvolumefactor`, `minimumratio`, `minimumseedtime`, `description`, `files`. Any other name is still extracted and published as `.Result.<name>`, so a definition can compute intermediate values.
 
@@ -177,7 +177,7 @@ login:
 | `passkey` | URL template containing the passkey |
 | `none` | No login step |
 
-`inputs` are literal templates, `selectorinputs` read values out of the login page, and `getselectorinputs` read them from a GET before submitting. `error` blocks detect a failed login by selector or message; `test` confirms success by finding a selector only a logged-in user sees. Login runs once per indexer, not once per request — concurrent searches share the session instead of racing.
+`inputs` are literal templates, `selectorinputs` read values out of the login page, and `getselectorinputs` read them from a GET before submitting. `error` blocks detect a failed login by selector or message; `test` confirms success by finding a selector only a logged-in user sees. Login runs once per indexer, not once per request - concurrent searches share the session instead of racing.
 
 ## A real definition
 

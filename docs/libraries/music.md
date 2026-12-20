@@ -1,6 +1,6 @@
 ---
 title: Music
-description: Artist and album libraries in Cinephage — monitoring, album completeness and how music grabs differ.
+description: Artist and album libraries in Cinephage - monitoring, album completeness and how music grabs differ.
 ---
 
 # Music
@@ -27,7 +27,7 @@ An album is "missing" when it has no file **and** no stream source. That is the 
 
 ## Adding music
 
-**Add music** opens a MusicBrainz search with three modes — **Artist**, **Album**, **Song**:
+**Add music** opens a MusicBrainz search with three modes - **Artist**, **Album**, **Song**:
 
 - **Add album** adds one release group, picking a primary release for the edition facts (label, catalog number, barcode, country, media count, track count).
 - **Add discography** adds the artist and then works through its release groups, reporting progress as `Adding <artist>: N album(s) so far, M left in this pass.` A large discography takes several passes; the artist appears immediately and the albums arrive behind it.
@@ -68,7 +68,7 @@ A music profile is an ordered list of tiers, best first, plus a switch: **Accept
 
 Two things follow from that shape:
 
-- The ladder is ordered, so a profile can prefer hi-res and still take a 320 kbps MP3 when nothing better exists — but only if fallback is enabled.
+- The ladder is ordered, so a profile can prefer hi-res and still take a 320 kbps MP3 when nothing better exists - but only if fallback is enabled.
 - The streaming tier is matched by protocol, not by a codec in the name. A profile without a streaming tier refuses streaming releases outright, which is the intended way to keep the library file-only.
 
 ## How a music grab differs from a movie grab
@@ -78,7 +78,7 @@ The two pipelines share the download client layer and the queue. They do not sha
 | Step | Movie grab | Music grab |
 |---|---|---|
 | What is searched | One movie, all eligible indexers | One album, indexers plus Soulseek when slskd is configured |
-| First filter | Title/year relevance, category | Title relevance to **this album** — a well-seeded release of a different album by the same artist is rejected |
+| First filter | Title/year relevance, category | Title relevance to **this album** - a well-seeded release of a different album by the same artist is rejected |
 | Grading | Custom formats and a 0–1000 score | The profile's tier ladder, one rung per candidate |
 | Tie-breaks | Score, then seeders | Relevance, then audio category, then seeders, then size |
 | Accept condition | Score ≥ minimum, size in bounds, protocol allowed | A tier matched, size in bounds, protocol allowed |
@@ -99,13 +99,13 @@ Two searches, two different jobs:
 |---|---|---|
 | **Search missing** | Library header, on the Albums view | Every monitored album with no file, searched as a batch, with progress |
 | **Search missing albums** | Artist page | The same, scoped to one artist's discography |
-| **Add missing albums** | Artist page | Adds release groups from MusicBrainz that the artist does not have yet — the library grows, then searches |
+| **Add missing albums** | Artist page | Adds release groups from MusicBrainz that the artist does not have yet - the library grows, then searches |
 
 The **File status** filter and an artist's badge use the same definition, so after a batch search an album leaves **Missing** only when it actually got a file.
 
 ## Import from disk
 
-**Import from disk** — an action on the album page — points at an album folder already on the server. Cinephage reads the tags, matches the folder to a release group, and files the tracks under the album. It is the right tool for a collection that predates Cinephage or for a manual download you placed yourself.
+**Import from disk** - an action on the album page - points at an album folder already on the server. Cinephage reads the tags, matches the folder to a release group, and files the tracks under the album. It is the right tool for a collection that predates Cinephage or for a manual download you placed yourself.
 
 If the folder cannot be matched, it appears under **Folders needing attention** (`/library/music/scan-issues`) with the reason: a folder the scan could not identify on MusicBrainz. From there you can search for the release group to add it, or ignore the folder. Ignoring is per folder and does not delete anything; the music library header links to the list with a **Scanned folders to review: N** banner when there are folders waiting.
 

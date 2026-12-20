@@ -5,12 +5,12 @@ description: "The built-in Cloudflare and anti-bot solver: how it works, what it
 
 # Captcha solver
 
-Many indexers sit behind Cloudflare or a similar browser check. Cinephage ships a solver for them: when a request is challenged, it opens the page in a real browser, waits for the challenge to clear, keeps the resulting cookies, and replays them on the original request. No separate FlareSolverr container is involved, and none is supported — the browser runs in the Cinephage process.
+Many indexers sit behind Cloudflare or a similar browser check. Cinephage ships a solver for them: when a request is challenged, it opens the page in a real browser, waits for the challenge to clear, keeps the resulting cookies, and replays them on the original request. No separate FlareSolverr container is involved, and none is supported - the browser runs in the Cinephage process.
 
 ## How a solve happens
 
 1. **Request.** An indexer request goes out normally.
-2. **Detection.** A challenge page is recognised — a Cloudflare interstitial, a Turnstile widget, a managed challenge, or a DDoS-Guard page.
+2. **Detection.** A challenge page is recognised - a Cloudflare interstitial, a Turnstile widget, a managed challenge, or a DDoS-Guard page.
 3. **Browser launch.** A browser is taken from a small pool and navigated to the URL that was challenged.
 4. **Solve.** The page is allowed to run its own check. For an interactive Turnstile checkbox, a trusted click is issued inside the widget.
 5. **Cookie capture.** The clearance cookie (`cf_clearance` and friends) and the user agent used during the solve are stored against the domain.
@@ -53,16 +53,16 @@ If the addon cannot be found, the solver still runs; it logs that interactive Tu
 | **Enable Captcha Solver** | On | Master switch. Off means challenged requests fail instead of launching a browser. |
 | **Solve Timeout** | 60 seconds | How long one solve may take before it is abandoned. Options from 30 seconds to 3 minutes. |
 | **Cache Duration** | 1 hour | How long a solved cookie pair is reused for its domain. Options from 30 minutes to 24 hours. |
-| **Headless Mode** | On | Off shows a real browser window — only useful for debugging on a desktop. |
+| **Headless Mode** | On | Off shows a real browser window - only useful for debugging on a desktop. |
 | **Proxy URL** | empty | Routes the browser through a proxy, `http://host:port` or `socks5://host:port`. |
 | **Proxy Username**, **Proxy Password** | empty | Proxy authentication; both are encrypted at rest. |
 
 Settings live in `captcha_solver_settings` as key/value rows, and proxy credentials are encrypted with the instance master key.
 
-The page also reports counters: solves attempted, solve success rate, average solve time, fetches attempted, fetch success rate, cache hits, and the number of cached domains. **Clear Cache** drops every stored cookie pair — the first request to each domain after that triggers a new solve. **Test Solver** takes a URL, reports whether a challenge is detected, and attempts a solve.
+The page also reports counters: solves attempted, solve success rate, average solve time, fetches attempted, fetch success rate, cache hits, and the number of cached domains. **Clear Cache** drops every stored cookie pair - the first request to each domain after that triggers a new solve. **Test Solver** takes a URL, reports whether a challenge is detected, and attempts a solve.
 
 :::note
-Some status strings in the app UI still say "Chromium" — a leftover from an earlier implementation. The browser that actually runs is the Camoufox Firefox build described above.
+Some status strings in the app UI still say "Chromium" - a leftover from an earlier implementation. The browser that actually runs is the Camoufox Firefox build described above.
 :::
 
 ### Environment variables
@@ -81,7 +81,7 @@ Concurrency is capped because a wide search across many protected indexers would
 
 Enable it when an indexer you need returns a Cloudflare page instead of results, and the indexer's own page in **Settings → Integrations → Indexers** shows a challenge on test.
 
-Leave it enabled if you run any private trackers behind Cloudflare — that is the common case, and a solve costs a few seconds once per cache window, not per search.
+Leave it enabled if you run any private trackers behind Cloudflare - that is the common case, and a solve costs a few seconds once per cache window, not per search.
 
 Disable it when:
 

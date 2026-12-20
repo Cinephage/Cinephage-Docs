@@ -27,7 +27,7 @@ TMDB is the identity source. A movie or series without a TMDB id cannot be added
 
 1. Sign in at themoviedb.org and open **Settings → API**.
 2. Request an API key for personal use.
-3. Copy the **API Key (v3 auth)** value — the 32-character key, not the read access token.
+3. Copy the **API Key (v3 auth)** value - the 32-character key, not the read access token.
 
 ### Enter it
 
@@ -79,7 +79,7 @@ A cached entry past its lifetime can still be served for up to 24 hours while a 
 
 Posters, backdrops, profile photos, and logos are fetched from `image.tmdb.org` and cached on disk under `DATA_DIR/cache/tmdb-images/<size>/`. The browser loads them from Cinephage at `/api/images/tmdb/{size}/{file}`, not from TMDB directly.
 
-- Only the sizes TMDB publishes are accepted (`w45` through `original`, plus `h632`), and only a bare file name — no paths, no traversal.
+- Only the sizes TMDB publishes are accepted (`w45` through `original`, plus `h632`), and only a bare file name - no paths, no traversal.
 - TMDB file names are content-addressed, so a cached file never goes stale and is served as immutable.
 - If TMDB cannot be reached, the request redirects the browser to TMDB, which is no worse than the direct load it replaced.
 
@@ -93,7 +93,7 @@ TVDB is optional and deliberately narrow. Its only job is the broadcast schedule
 2. Enter it under **Settings → System → Metadata Providers → TVDB**. The form has no PIN field: the
    login call sends a subscriber PIN only if `tvdb_api_pin` is already present in the settings store.
 
-The key is stored as `tvdb_api_key` (and a PIN, when set, as `tvdb_api_pin`), both encrypted. A v4 session token is cached for 12 hours and refreshed well inside its validity. Identity, overviews, and release windows stay TMDB's job — TVDB is never consulted for those.
+The key is stored as `tvdb_api_key` (and a PIN, when set, as `tvdb_api_pin`), both encrypted. A v4 session token is cached for 12 hours and refreshed well inside its validity. Identity, overviews, and release windows stay TMDB's job - TVDB is never consulted for those.
 
 Without a TVDB key, series have no air time. The calendar falls back to episode air dates from TMDB; reminders and "airs today" ordering lose precision but nothing breaks.
 
@@ -109,7 +109,7 @@ address. Cinephage sends a fixed `Cinephage/0.1.0` user agent with a contact URL
 - A `503` with a short retry hint is treated as load shedding and retried after a short wait; a `503` without one is treated as rate limiting and backs off for longer.
 
 :::warning
-If another client shares the same public address — Lidarr, Picard, a Jellyfin plugin — lower the interval rather than raising it. MusicBrainz counts by address and will decline every request from that address once the average is exceeded.
+If another client shares the same public address - Lidarr, Picard, a Jellyfin plugin - lower the interval rather than raising it. MusicBrainz counts by address and will decline every request from that address once the average is exceeded.
 :::
 
 ## Anime enrichment

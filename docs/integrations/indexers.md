@@ -76,7 +76,7 @@ they expire, so a working login is not repeated on every search.
 
 ### Category restriction
 
-For Newznab, Torznab, Prowlarr and Jackett definitions — the ones that accept a `cat` parameter —
+For Newznab, Torznab, Prowlarr and Jackett definitions - the ones that accept a `cat` parameter -
 the form has a **Category Restriction** panel. Each box you tick is sent as a category; with nothing
 ticked, searches go out with no `cat=` filter at all.
 
@@ -132,20 +132,20 @@ Set it when the site publishes a quota. A large season search sends several quer
 tracker that allows 100 requests an hour will not survive an unwatched library scan at the default
 rate.
 
-When an indexer answers with its own quota message — "daily limit reached", "too many requests",
-"rate limit exceeded" — Cinephage treats it as authoritative rather than flaky: the indexer is
+When an indexer answers with its own quota message - "daily limit reached", "too many requests",
+"rate limit exceeded" - Cinephage treats it as authoritative rather than flaky: the indexer is
 disabled immediately with the **Quota reached** badge and retried after the next UTC midnight,
 which is when most quotas reset.
 
 ## Test an indexer
 
 **Test connection** does not ping a homepage. It builds up to three real searches from the
-definition — a plain text query, a TV query with an IMDb ID, season and episode, and a movie query
-with an IMDb ID and year — and passes if any one of them returns without error. That is deliberate:
+definition - a plain text query, a TV query with an IMDb ID, season and episode, and a movie query
+with an IMDb ID and year - and passes if any one of them returns without error. That is deliberate:
 a tracker whose search endpoint is broken but whose front page loads is not usable.
 
-Testing still updates a saved indexer's health record — a success lowers the failure count, a
-failure raises it — but a failure from a manual test is never allowed to auto-disable an indexer,
+Testing still updates a saved indexer's health record - a success lowers the failure count, a
+failure raises it - but a failure from a manual test is never allowed to auto-disable an indexer,
 because you are testing it precisely because something already looks wrong.
 
 Failures are rewritten into plain sentences:
@@ -174,7 +174,7 @@ Each indexer carries a status that survives restarts:
 After three consecutive failures the indexer is skipped from searches and retried on an exponential
 backoff that is capped at one minute, so recovery is quick once the site comes back. Failures are
 counted at most once per 30 seconds, which stops one bad minute from looking like three separate
-outages. Both behaviours are tunable through environment variables — see
+outages. Both behaviours are tunable through environment variables - see
 [Environment variables](/reference/environment-variables).
 
 Disabled indexers are excluded from searches rather than failed silently, which is why an indexer
@@ -211,7 +211,7 @@ Imported indexers still get their own priority, rate limit and search toggles lo
 The `cinephage-stream` row is internal. It is not a tracker; it answers from the streaming
 integration so that `.strm` playback participates in search like any other source. Its results score
 lower than torrents and can be upgraded later by a real release. You cannot add, edit or delete it,
-and its URL field expects the externally reachable address of your Cinephage instance — required for
+and its URL field expects the externally reachable address of your Cinephage instance - required for
 streaming, and covered on [Streaming](/integrations/streaming).
 
 ## When a search finds nothing
@@ -228,5 +228,5 @@ Work down this list:
 5. **Check Min Seeders.** A value above zero silently drops every release from a tracker that does
    not report seeders.
 
-The search pipeline itself — deduplication, ranking and how a release becomes a grab — is described
+The search pipeline itself - deduplication, ranking and how a release becomes a grab - is described
 on [Search system](/explanation/search-system).

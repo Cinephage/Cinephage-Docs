@@ -17,17 +17,17 @@ The name comes from *cine* (motion pictures) and *phage* (to devour).
 
 ## What it does
 
-- **Movies and TV** — libraries with per-item monitoring, a calendar of upcoming releases and
+- **Movies and TV** - libraries with per-item monitoring, a calendar of upcoming releases and
   episodes, quality profiles and automatic search, grabbing and import from your download folders.
-- **Music** — artist and album libraries, monitored artists, album completeness and searches for
+- **Music** - artist and album libraries, monitored artists, album completeness and searches for
   missing albums.
-- **Live TV** — IPTV portal accounts, a curated numbered channel lineup, EPG matching, M3U/XMLTV
+- **Live TV** - IPTV portal accounts, a curated numbered channel lineup, EPG matching, M3U/XMLTV
   export and HDHomeRun emulation for Plex.
-- **Discover and requests** — searchable catalogues for movies, TV and music, with a request queue
+- **Discover and requests** - searchable catalogues for movies, TV and music, with a request queue
   that household members submit to and an administrator approves.
-- **Smart lists** — dynamic lists built from catalogue filters that refresh themselves, optionally
+- **Smart lists** - dynamic lists built from catalogue filters that refresh themselves, optionally
   adding new matches to the library.
-- **Subtitles** — automatic subtitle search and download across multiple providers, plus subtitle
+- **Subtitles** - automatic subtitle search and download across multiple providers, plus subtitle
   synchronisation.
 
 Underneath those, one search pipeline serves every media type: several indexers in parallel,
@@ -61,7 +61,7 @@ DATA_DIR/cinephage.db
 `DATA_DIR` is `/config/data` in the Docker image and `./data` for a bare-metal install. The database
 holds libraries, media rows, indexer and download-client settings, quality profiles, users, sessions
 and API keys. Schema changes are applied by the application itself when it starts (on the first
-HTTP request it handles) — there are no migration files to run by hand, and no external database
+HTTP request it handles) - there are no migration files to run by hand, and no external database
 server to install.
 
 ```text
@@ -114,14 +114,14 @@ The full list, including optional tools such as `ffprobe`, is on
 
 ## Documentation map
 
-- [Getting started](/getting-started) — install, first-run wizard, adding your first titles, and a
+- [Getting started](/getting-started) - install, first-run wizard, adding your first titles, and a
   tour of the interface.
-- [Libraries](/libraries) — movies, TV, music, Discover, calendar, smart lists, requests and
+- [Libraries](/libraries) - movies, TV, music, Discover, calendar, smart lists, requests and
   activity.
-- [Integrations](/integrations) — indexers, download clients, media servers, subtitles,
+- [Integrations](/integrations) - indexers, download clients, media servers, subtitles,
   notifications, metadata providers and streaming.
-- [Live TV](/live-tv) — portal accounts, channel lineups, EPG and exports.
-- [Reference](/reference) — environment variables, HTTP API, YAML schemas and the database schema.
+- [Live TV](/live-tv) - portal accounts, channel lineups, EPG and exports.
+- [Reference](/reference) - environment variables, HTTP API, YAML schemas and the database schema.
 
 Quality profiles, custom formats, scoring, delay profiles and naming live under
 [Quality](/quality); installation and operational topics such as backups, logs and troubleshooting
@@ -130,7 +130,7 @@ are under [System](/system).
 ## Getting help
 
 - [FAQ](/support/faq) answers the questions that come up most often after an install.
-- [Getting help](/support/getting-help) explains what to include in a bug report — a support ID from
+- [Getting help](/support/getting-help) explains what to include in a bug report - a support ID from
   the UI or logs makes the first reply useful.
 - [Releases](/support/releases) lists what changed between versions.
 

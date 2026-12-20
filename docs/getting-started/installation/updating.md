@@ -98,7 +98,7 @@ Two consequences are worth knowing:
   fix the cause and restart rather than editing the database by hand.
 
 Pre-update backups are named `cinephage-pre-update-<version>-schema<N>-<YYYYMMDD>.db` and the five
-most recent are kept. They are a safety net, not a backup strategy — keep your own copies.
+most recent are kept. They are a safety net, not a backup strategy - keep your own copies.
 
 ## Bare metal
 
@@ -118,7 +118,7 @@ pre-update backup. Back up `data/` before switching tags.
 ## Rolling back
 
 An older build does not downgrade a schema it finds newer than itself. A rollback is therefore two
-steps — old image, old data:
+steps - old image, old data:
 
 1. Stop the container and restore the config volume from the backup you took before the upgrade (or
    only the database file, from `DATA_DIR/backups/pre-update/`):
@@ -154,5 +154,5 @@ Check these in order:
    the client's queue on its next poll, so a completed download that missed its import is picked up
    again rather than stranded.
 
-If something is clearly broken, restore the backup and pin the old tag before investigating — a
+If something is clearly broken, restore the backup and pin the old tag before investigating - a
 working instance is a better place to debug from.

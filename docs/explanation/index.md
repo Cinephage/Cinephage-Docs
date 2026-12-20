@@ -88,7 +88,7 @@ Every log line carries a domain. Filtering the Logs page by domain is usually fa
 
 ## Checking a claim against the source
 
-These pages describe behaviour, and behaviour lives in specific files. If you want to confirm something — or you are reading this against a newer build — these are the places to look:
+These pages describe behaviour, and behaviour lives in specific files. If you want to confirm something - or you are reading this against a newer build - these are the places to look:
 
 | Question | File |
 |---|---|

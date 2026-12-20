@@ -111,7 +111,7 @@ Work down this list; each item is a real state the code produces.
    can make another task fail fast. Look for `SQLITE_BUSY` in `System` logs.
 6. **Was the process restarted mid-run?** Then the run is already `failed` with the restart message and
    the task will run again on schedule.
-7. **Is the task disabled?** A disabled task is skipped silently by the scheduler — it produces no error
+7. **Is the task disabled?** A disabled task is skipped silently by the scheduler - it produces no error
    because it never ran.
 
 If a task keeps failing with the same message, **Settings → Monitoring → Report a Bug** assembles
@@ -130,7 +130,7 @@ The Logs page is a live stream, seeded with recent history.
 | Time | Quick ranges 1 h, 6 h, 24 h, 7 d, or a custom range |
 | Download | Exports the filtered history as `cinephage-logs-history.jsonl` |
 
-Click any entry to expand its structured details — request path, status, correlation ID, support ID, and
+Click any entry to expand its structured details - request path, status, correlation ID, support ID, and
 the fields the logger attached. Every response carries `x-correlation-id`; error responses produced by
 the request pipeline also carry `x-support-id`, and the error page shows the same support ID. Either
 value makes a user-reported failure findable: paste it into the search box.
@@ -145,7 +145,7 @@ Two settings in the retention menu at the top of the page control what is kept o
 | Minimum Level Captured | info | debug, info, warn, error |
 
 Setting the minimum level to `debug` is the standard way to diagnose a stubborn problem; it multiplies
-log volume, so put it back afterwards. Nothing is truncated by the viewer — the download gives you the
+log volume, so put it back afterwards. Nothing is truncated by the viewer - the download gives you the
 same rows the filters matched.
 
 ### Reading a log line

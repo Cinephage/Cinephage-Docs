@@ -41,7 +41,7 @@ The editor exposes the TMDB discover parameters as controls:
 | Streaming Platforms | Region and Watch Providers |
 | TV Show Status (TV only) | Show Status: Returning Series, Planned, In Production, Ended, Canceled, Pilot |
 
-Quick presets fill the common cases in one click; **Clear Preset** removes the preset's settings again. A list can also be manual curation (`custom-manual`, a source type accepted by the API), which stores no query at all and is labelled **Custom** on its own page and **Manual Curation** in the Smart Lists table — that is a holding list, not a query, and refreshing it does not invent items.
+Quick presets fill the common cases in one click; **Clear Preset** removes the preset's settings again. A list can also be manual curation (`custom-manual`, a source type accepted by the API), which stores no query at all and is labelled **Custom** on its own page and **Manual Curation** in the Smart Lists table - that is a holding list, not a query, and refreshing it does not invent items.
 
 ## Sources other than TMDB
 
@@ -60,7 +60,7 @@ Quick presets fill the common cases in one click; **Clear Preset** removes the p
 A CSV import is a snapshot, not a live link: the import stores the resolved titles, and you upload a new export to update it. The importer reports how many rows matched, how many were skipped (wrong media type or no title), and how many duplicates it removed.
 
 :::note
-Import lists show all content types at once. The media type selector at the top of the editor only changes what a **TMDB Discover** list queries — it does not filter an imported list.
+Import lists show all content types at once. The media type selector at the top of the editor only changes what a **TMDB Discover** list queries - it does not filter an imported list.
 :::
 
 ## Preview
@@ -107,7 +107,7 @@ Exclusions are stored as excluded TMDB ids on the list, so an excluded title doe
 
 **Playlist** lists resolve a playlist URL to tracks, then to MusicBrainz release groups. Track resolution is one lookup at a time against a rate-limited API, so the first refresh of a long playlist takes a while; the track limit per refresh defaults to 50 and can be raised to 200.
 
-**New releases** lists only query monitored artists that have a MusicBrainz id, and check a random sample of up to the artist limit each refresh — 30 artists by default. That rotation is deliberate: a watched list of 300 artists would otherwise mean 300 lookups every refresh. Release types default to Album and EP, and the lookback window defaults to 30 days, which keeps the list to things that actually came out recently.
+**New releases** lists only query monitored artists that have a MusicBrainz id, and check a random sample of up to the artist limit each refresh - 30 artists by default. That rotation is deliberate: a watched list of 300 artists would otherwise mean 300 lookups every refresh. Release types default to Album and EP, and the lookback window defaults to 30 days, which keeps the list to things that actually came out recently.
 
 ## When a list is empty or stale
 
@@ -117,5 +117,5 @@ Exclusions are stored as excluded TMDB ids on the list, so an excluded title doe
 | Items counted but none shown | **Exclude items already in library** is on and everything matched is owned |
 | Auto-add added nothing | Auto-add is disabled, or every item was already in the library |
 | A refresh fails every time | The external source moved, changed shape, or started requiring auth |
-| Same titles keep coming back | They were filtered, not excluded — filters re-evaluate on every refresh |
+| Same titles keep coming back | They were filtered, not excluded - filters re-evaluate on every refresh |
 | The list stopped updating entirely | The **Smart List Refresh** task is disabled or the list itself is disabled |

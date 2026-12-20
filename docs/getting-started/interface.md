@@ -39,29 +39,29 @@ you can reach, titles already in your library and TMDB at once, and lists the pa
 
 The dashboard is the state of the instance at a glance:
 
-- **Library totals** — cards for movies, TV shows (episodes) and music (albums), plus downloads,
+- **Library totals** - cards for movies, TV shows (episodes) and music (albums), plus downloads,
   missing episodes, storage, and unmatched files or root-folder issues, with counts of missing items.
-- **Quick Actions** — with nothing configured, a **Get Started** row of warning buttons: **Add
+- **Quick Actions** - with nothing configured, a **Get Started** row of warning buttons: **Add
   Indexer**, **Add Client**, **Add Folder** and **Setup TMDB**. Once the instance is configured it
   becomes **Discover**, **Import** and **View Activity**, plus **Indexers** (or **Add Indexer** when
   none exist) and **Search Missing** (or **Tasks** when nothing is missing).
-- **Recent History** — the last grabs and imports with their status.
-- **Recently Added** — separate rows for movies, TV shows and music.
-- **Missing Episodes** and **Missing Albums** — what a search would go and look for.
+- **Recent History** - the last grabs and imports with their status.
+- **Recently Added** - separate rows for movies, TV shows and music.
+- **Missing Episodes** and **Missing Albums** - what a search would go and look for.
 
 ## Library
 
 **Library** groups the three media types; each sub-library you create appears under its type, so a
 second movie library on another disk is one click away rather than a filter you have to remember.
 
-- **Movies** — table or grid, with filters for library, monitored state, file status, quality profile,
+- **Movies** - table or grid, with filters for library, monitored state, file status, quality profile,
   resolution, codec, HDR format and more. Bulk actions cover monitoring, quality profile, language
   profile and deletion.
-- **TV Shows** — series list with episode counts and missing counts; drill into a series for seasons
+- **TV Shows** - series list with episode counts and missing counts; drill into a series for seasons
   and episodes.
-- **Music** — artist grid with album completeness badges; drill into an artist for albums and tracks.
-- **Import** — match files that are already on disk but not in the library.
-- **Unmatched Files** — files the scanner could not match, with a manual match dialog.
+- **Music** - artist grid with album completeness badges; drill into an artist for albums and tracks.
+- **Import** - match files that are already on disk but not in the library.
+- **Unmatched Files** - files the scanner could not match, with a manual match dialog.
 
 Detail pages carry the actions that matter for one title: monitor toggle, **Auto-grab**, **Manual**
 search, edit root folder and quality profile, file management (rename, delete, subtitle search and
@@ -90,8 +90,8 @@ non-library releases appear in **Coming Up**.
 and can **Approve** or **Decline** with a reason. Requests for titles already in the library are
 marked as such, and a request whose destination root folder is missing waits rather than failing.
 
-**Smart Lists** are saved catalogue filters — from year, rating and votes to genres, original
-language, runtime, streaming platform, TV show status, cast/crew and keywords — that refresh
+**Smart Lists** are saved catalogue filters - from year, rating and votes to genres, original
+language, runtime, streaming platform, TV show status, cast/crew and keywords - that refresh
 themselves, show a live preview, and can add new matches to the library automatically
 (**Auto-add**). A CSV import accepts Letterboxd and IMDb exports.
 
@@ -99,10 +99,10 @@ themselves, show a live preview, and can add new matches to the library automati
 
 Three pages, in the order you set them up:
 
-- **Accounts** — IPTV portals and playlist accounts, with channel counts, expiry and EPG status.
-- **Channels** — the curated, numbered lineup: categories, logos, enable/disable, ordering, and the
+- **Accounts** - IPTV portals and playlist accounts, with channel counts, expiry and EPG status.
+- **Channels** - the curated, numbered lineup: categories, logos, enable/disable, ordering, and the
   M3U/XMLTV endpoints for players.
-- **EPG** — guide data sources and matching to your lineup.
+- **EPG** - guide data sources and matching to your lineup.
 
 The full workflow, including the HDHomeRun endpoint for Plex, is in [Live TV](/live-tv).
 

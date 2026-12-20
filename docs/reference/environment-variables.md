@@ -42,7 +42,7 @@ download-client passwords and API keys undecryptable. Back it up with your datab
 `BASE_PATH` is baked in at build time; setting it on a running container does nothing. The
 Dockerfile exposes it as a build argument and copies the value into `CINEPHAGE_BASE_PATH` so the
 health check can hit the right URL. Note that a reverse proxy serving the app from a subpath
-conflicts with the External URL setting, which rejects paths — use a dedicated hostname instead.
+conflicts with the External URL setting, which rejects paths - use a dedicated hostname instead.
 
 `TRUSTED_PROXY_ADDRESSES` is read by `server.js`, not by the SvelteKit bundle. A proxy that
 connects from anything other than loopback must be listed there, or every client behind it shares
@@ -86,8 +86,8 @@ task from [Tasks and logs](/system/tasks-and-logs), then remove the variable.
 | `OIDC_CLIENT_SECRET` | No | stored setting | OIDC client secret | `s3cr3t` |
 | `OIDC_BUTTON_LABEL` | No | stored setting | Label on the login button | `Authentik` |
 
-Register `https://your-host/api/auth/oidc/callback` as the redirect URI. Policy options — role
-mapping, whether new users may sign in — stay in the UI.
+Register `https://your-host/api/auth/oidc/callback` as the redirect URI. Policy options - role
+mapping, whether new users may sign in - stay in the UI.
 
 ## Logging
 
@@ -217,7 +217,7 @@ re-executes the app under that uid/gid. Running the container as a non-root user
 
 ## Names that do not do what they look like
 
-`.env.example` documents `WORKER_MAX_SUBTITLE_SEARCH`, but no code path currently reads it —
+`.env.example` documents `WORKER_MAX_SUBTITLE_SEARCH`, but no code path currently reads it -
 subtitle searches run under `WORKER_MAX_SEARCH`. Setting it changes nothing. The same is true of
 `SHUTDOWN_TIMEOUT` and the `PROVIDER_*` circuit-breaker/cache variables in the sample file: no
 source file reads them (graceful shutdown uses a fixed 30-second timeout).
@@ -228,5 +228,5 @@ the variable has to be present when the server process starts, and it is consume
 entry point rather than by SvelteKit.
 
 `ALASS_PATH` is set by the container image and unused. Subtitle sync runs in-process now, and the
-only reference left in the tree is an error message telling you to install alass — advice that no
+only reference left in the tree is an error message telling you to install alass - advice that no
 longer applies.

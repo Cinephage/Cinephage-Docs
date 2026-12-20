@@ -10,7 +10,7 @@ description: Requirements, container layout, image tags, updates and backups for
 | Requirement | Detail |
 |---|---|
 | Node.js | 22.17.0 or newer (`engines` in `package.json`); the container ships Node 26 |
-| Metadata key | A TMDB API key. Required — no key, no catalogue |
+| Metadata key | A TMDB API key. Required - no key, no catalogue |
 | Database | SQLite, bundled with the app. Nothing to install |
 | ffmpeg / ffprobe | Optional. Without ffprobe, scans are slower and media info is less accurate |
 | Docker | Not required, but it is the path most installs use |
@@ -40,7 +40,7 @@ Everything mutable is under `/config`. The rest of the image is application code
 | `/config/data/indexers/definitions` | Indexer YAML, seeded from the image on start; `custom/` for your own |
 | `/config/cache/home` | Home directory for the captcha browser, kept on the volume |
 
-A single `./config:/config` mount is enough. Mounting `/app` would overlay the built server and the entrypoint with your host directory — the container then cannot start, and an image update silently fails to replace the code. There is no reason to mount it.
+A single `./config:/config` mount is enough. Mounting `/app` would overlay the built server and the entrypoint with your host directory - the container then cannot start, and an image update silently fails to replace the code. There is no reason to mount it.
 
 :::note
 If you are coming from an older layout that mounted `/app/data`, the entrypoint detects it and migrates the contents into `/config/data` on the first run where both are mounted. It prints what it did; check the logs after that upgrade and then drop the old mount.
@@ -50,7 +50,7 @@ If you are coming from an older layout that mounted `/app/data`, the entrypoint 
 
 Because it is created on the first HTTP request, not at process start. Service initialisation runs from the request pipeline: the first request to any route creates the schema, applies migrations and seeds default profiles.
 
-A container that has been up for thirty seconds with no request served has an empty `data` directory. Load the UI — or hit `GET /api/health` — and the file appears. This also means a health check that only inspects the filesystem tells you nothing; use `/api/health`, which the image's own health check does.
+A container that has been up for thirty seconds with no request served has an empty `data` directory. Load the UI - or hit `GET /api/health` - and the file appears. This also means a health check that only inspects the filesystem tells you nothing; use `/api/health`, which the image's own health check does.
 
 ## What happens on the first start?
 
@@ -98,7 +98,7 @@ Two different backups, and it is worth knowing which one you need:
 | Database | `Settings → System → Backup & Restore` → Database Backup | The SQLite file itself: libraries, queue, history, settings, credentials |
 | Configuration | Same page, Export | A JSON file of settings, integrations, indexers, clients and profiles. No queue, no history, no generated API keys |
 
-Before any update that changes the schema, the app writes a pre-update snapshot to `data/backups/pre-update`, tagged with the app and schema versions, keeping the last five. A failed upgrade is recovered by copying one of those files back as `cinephage.db` and restarting — the UI states the same instruction next to the list.
+Before any update that changes the schema, the app writes a pre-update snapshot to `data/backups/pre-update`, tagged with the app and schema versions, keeping the last five. A failed upgrade is recovered by copying one of those files back as `cinephage.db` and restarting - the UI states the same instruction next to the list.
 
 :::warning
 `BETTER_AUTH_SECRET` is not in either backup in usable form. Changing or losing it invalidates every session and makes stored API keys and credentials undecryptable unless you set a separate `ENCRYPTION_MASTER_KEY` (see [Configuration](/support/faq/configuration)). Keep it somewhere other than the container.

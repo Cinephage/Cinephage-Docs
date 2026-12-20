@@ -7,7 +7,7 @@ description: How Cinephage organises movies, TV and music into libraries, and ho
 
 A library is a set of root folders plus the media Cinephage has recorded against them. Movies, TV shows and music are separate libraries with separate root folders, quality profiles and list pages under **Library** in the sidebar. Live TV is its own section; this section covers on-disk media.
 
-Every title in a library is a database row that points at TMDB (movies, series) or MusicBrainz (artists, albums). The files on disk are separate rows — a movie can exist in the library with no file, which is the normal state right after you add it.
+Every title in a library is a database row that points at TMDB (movies, series) or MusicBrainz (artists, albums). The files on disk are separate rows - a movie can exist in the library with no file, which is the normal state right after you add it.
 
 ## The three shelves
 
@@ -36,7 +36,7 @@ All four end in the same place: a library row, a root folder, a quality profile,
 
 A library is a container; a root folder is a path. Libraries are created under **Settings → Library & Storage → Libraries**, where you also attach the root folders the library may write to. One root folder can belong to only one library at a time, and Cinephage refuses to add a title when no writable root folder exists for its media type.
 
-Each media kind has one default library. You can create additional libraries for the same kind when you want a separate shelf — an anime library beside a standard one, for example — and the movie and TV list pages then expose a **Library** filter. That filter only appears when a sub-library exists.
+Each media kind has one default library. You can create additional libraries for the same kind when you want a separate shelf - an anime library beside a standard one, for example - and the movie and TV list pages then expose a **Library** filter. That filter only appears when a sub-library exists.
 
 :::note
 A root folder's media type is fixed at creation. A TV root folder cannot hold movies, and an import that targets the wrong type is rejected rather than filed somewhere unexpected.
@@ -57,7 +57,7 @@ Files are separate rows with their own quality, media info, size and relative pa
 
 ## Reading the list header
 
-Each list page header reports two numbers: how many rows are shown and the unfiltered total for the library scope. A filter that hides everything reads "0 of 412", not "0" — the difference between an empty library and an over-narrow filter.
+Each list page header reports two numbers: how many rows are shown and the unfiltered total for the library scope. A filter that hides everything reads "0 of 412", not "0" - the difference between an empty library and an over-narrow filter.
 
 The counters are the same data the tasks use. A series with `12/24` episodes is a series the missing-content search will keep working on, and one with `24/24` is one only the upgrade search will touch.
 
@@ -86,15 +86,15 @@ Monitoring is what the background tasks read:
 | Cutoff Unmet Search | Upgrades for items with a file whose profile still allows upgrades |
 | New Episode Check | Recently aired episodes of monitored series |
 
-All four run from **Settings → Monitoring → Tasks**, and each can be disabled there. The calendar reads the same flags, which is why an unmonitored series produces no episodes on it — see [Calendar](/libraries/calendar).
+All four run from **Settings → Monitoring → Tasks**, and each can be disabled there. The calendar reads the same flags, which is why an unmonitored series produces no episodes on it - see [Calendar](/libraries/calendar).
 
-The profile's **Upgrade until score** is a target shown in a file's score panel; it no longer stops upgrades. **Allow Upgrades** on the profile is the switch that decides whether a file is ever replaced — see [Movies](/libraries/movies#cutoff-and-upgrading).
+The profile's **Upgrade until score** is a target shown in a file's score panel; it no longer stops upgrades. **Allow Upgrades** on the profile is the switch that decides whether a file is ever replaced - see [Movies](/libraries/movies#cutoff-and-upgrading).
 
 ## Two things that look like libraries but are not
 
 **Live TV** is not a shelf. Channels, EPG and exports come from portal accounts and playlists, have no files on disk, and never appear in the movie, TV or music lists. They are covered in [Live TV](/live-tv).
 
-**Streams** are files the library does not own. A `.strm` file or an album served by the streaming profile makes a title playable without a local copy, and the library counts it as present — which is why a streaming-only album can show as in-library with zero bytes on disk. See [Streaming](/integrations/streaming).
+**Streams** are files the library does not own. A `.strm` file or an album served by the streaming profile makes a title playable without a local copy, and the library counts it as present - which is why a streaming-only album can show as in-library with zero bytes on disk. See [Streaming](/integrations/streaming).
 
 ## Quality profiles per kind
 

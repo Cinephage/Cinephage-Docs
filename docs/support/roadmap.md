@@ -31,15 +31,15 @@ _As of 20 December 2026 the tracker had 5 open issues (pull requests and automat
 
 | Issue | Area | Type | Priority | Status | Subject |
 |---|---|---|---|---|---|
-| [#793](https://github.com/Cinephage/Cinephage/issues/793) | API | Feature | Medium | — | Opt-in setting to allow local-network (RFC1918) live TV streams |
+| [#793](https://github.com/Cinephage/Cinephage/issues/793) | API | Feature | Medium | - | Opt-in setting to allow local-network (RFC1918) live TV streams |
 | [#764](https://github.com/Cinephage/Cinephage/issues/764) | UI | Bug | Medium | Needs Info | Found one but shows none |
 | [#681](https://github.com/Cinephage/Cinephage/issues/681) | Indexers | Bug | High | Needs Info | Movies keep re-downloading |
-| [#674](https://github.com/Cinephage/Cinephage/issues/674) | UI | Feature | Medium | — | Add lidarr, readarr and romarr replacement |
+| [#674](https://github.com/Cinephage/Cinephage/issues/674) | UI | Feature | Medium | - | Add lidarr, readarr and romarr replacement |
 | [#636](https://github.com/Cinephage/Cinephage/issues/636) | Library | Feature | Medium | Pending | Ability to use IMDB instead of TMDB for TV Shows |
 {/* sync:open-issues:end */}
 
 ## Following progress
 
-- [Commits on `dev`](https://github.com/Cinephage/Cinephage/commits/dev) — work merged between releases.
-- [Issue tracker](https://github.com/Cinephage/Cinephage/issues) — reported bugs and feature requests.
-- [Getting help](/support/getting-help) — what to include in a report.
+- [Commits on `dev`](https://github.com/Cinephage/Cinephage/commits/dev) - work merged between releases.
+- [Issue tracker](https://github.com/Cinephage/Cinephage/issues) - reported bugs and feature requests.
+- [Getting help](/support/getting-help) - what to include in a report.

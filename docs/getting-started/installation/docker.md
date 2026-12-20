@@ -102,14 +102,14 @@ to rotate the auth secret, and keep both backed up.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `ORIGIN` | — | Trusted origin for the CSRF guard. Set it to the URL you actually use, e.g. `http://192.168.1.100:3000`. |
+| `ORIGIN` | - | Trusted origin for the CSRF guard. Set it to the URL you actually use, e.g. `http://192.168.1.100:3000`. |
 | `BETTER_AUTH_URL` | `ORIGIN`, else the saved External URL, else a localhost fallback | Base URL for auth callbacks, redirects and generated links. Set it when you reach the app through a proxy or domain. |
-| `BETTER_AUTH_TRUSTED_ORIGINS` | — | Comma-separated extra origins, for an instance reachable by several hostnames. |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | - | Comma-separated extra origins, for an instance reachable by several hostnames. |
 | `BETTER_AUTH_TRUST_FORWARDED_ORIGINS` | `true` | Trust `X-Forwarded-Host` when resolving trusted origins. Turn it off when the app is exposed directly. |
 | `BETTER_AUTH_DISABLE_SECURE_COOKIES` | `false` | Secure cookies are enabled automatically when the resolved auth base URL starts with `https://`. |
 | `PUBLIC_BASE_URL` | Streaming module setting, then request headers | Public base for generated external links such as `.strm` files and streaming URLs. |
 | `TRUSTED_PROXY_ADDRESSES` | `127.0.0.0/8,::1/128` | CIDRs whose `X-Forwarded-For` is believed. Setting it replaces the default list. |
-| `OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_BUTTON_LABEL` | — | Single sign-on. Values set here override the stored ones and appear locked in Settings → Users. |
+| `OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_BUTTON_LABEL` | - | Single sign-on. Values set here override the stored ones and appear locked in Settings → Users. |
 
 ### Runtime and paths
 
@@ -230,7 +230,7 @@ The 10-minute start period accounts for the captcha browser download on first bo
    directories are created.
 2. If an old install mounted data at `/app/data`, it is copied into `/config/data` once.
 3. Ownership is fixed, then the process drops to `PUID:PGID`.
-4. The bundled indexer definitions and external-list presets are copied into `DATA_DIR` — new
+4. The bundled indexer definitions and external-list presets are copied into `DATA_DIR` - new
    definitions arrive with each image, and custom ones in `custom/` are left alone.
 5. The captcha browser is fetched if the pinned build is not already in `/config/cache`.
 6. `node server.js` starts. The database is created lazily, on the first HTTP request that reaches

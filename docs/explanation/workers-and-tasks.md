@@ -64,7 +64,7 @@ The backfill tasks are resumable by design: they record progress and pick up whe
 1. On start it loads last-run times from `task_settings`, falling back to the legacy `last_run_<task>` keys in `monitoring_settings`.
 2. It starts one timer that fires every 30 seconds.
 3. On each tick, a task runs when it is enabled, not already running, and `now - lastRun >= interval`.
-4. The scheduler clamps any interval to a minimum of 15 minutes (0.25 h); the settings API additionally enforces each task's own declared floor from the registry — 1 h for `library-reconcile`, `request-sweep`, `music-stream-match`, `historyCleanup` and `dbBackup`, and 24 h for `metadata-refresh`.
+4. The scheduler clamps any interval to a minimum of 15 minutes (0.25 h); the settings API additionally enforces each task's own declared floor from the registry - 1 h for `library-reconcile`, `request-sweep`, `music-stream-match`, `historyCleanup` and `dbBackup`, and 24 h for `metadata-refresh`.
 5. After a run, both `task_settings` and the legacy key are updated, so a restart does not re-run everything.
 
 There is no cron expression to get wrong and no missed-run queue. A task that should have run while the app was down runs on the first tick after the startup grace period.
@@ -81,7 +81,7 @@ Every run gets a `TaskExecutionContext` with an `AbortSignal`. Tasks call `ctx.c
 
 ### History and notifications
 
-Each run writes a row to `task_history` with status, results JSON, errors and timestamps. Monitoring tasks additionally write one `monitoring_history` row per item, including skipped items with their skip reason — without those rows, a movie skipped by a cooldown or an availability gate would look like it was never searched.
+Each run writes a row to `task_history` with status, results JSON, errors and timestamps. Monitoring tasks additionally write one `monitoring_history` row per item, including skipped items with their skip reason - without those rows, a movie skipped by a cooldown or an availability gate would look like it was never searched.
 
 A task that throws publishes a `taskFailed` event, which surfaces in the notification feed the same way an arr app's health warning would.
 
@@ -103,8 +103,8 @@ Seven types are defined, with these defaults:
 
 Two further settings apply to all types:
 
-- `WORKER_CLEANUP_MS` (default `1800000`, 30 minutes) — how long a completed worker stays in the registry. `0` keeps them forever.
-- `WORKER_MAX_LOGS` (default `1000`) — log lines retained per worker in memory.
+- `WORKER_CLEANUP_MS` (default `1800000`, 30 minutes) - how long a completed worker stays in the registry. `0` keeps them forever.
+- `WORKER_MAX_LOGS` (default `1000`) - log lines retained per worker in memory.
 
 Exceeding a cap throws `ConcurrencyLimitError` instead of silently queueing. A caller that hits it is expected to surface "wait for existing workers to complete", and the UI does.
 
@@ -116,14 +116,14 @@ The worker classes are not all used equally, and it is worth knowing which have 
 |---|---|
 | `ImportWorker` | `ImportService`, to track one import from start to finish |
 | `SearchWorker` | `LibraryAddService`, when a newly added item searches immediately |
-| Library scan jobs | No `WorkerManager` worker — `LibraryJobService` queues `scan_root_folder` / `scan_all_root_folders` rows in `library_jobs`, and `LibraryJobWorker` claims them |
+| Library scan jobs | No `WorkerManager` worker - `LibraryJobService` queues `scan_root_folder` / `scan_all_root_folders` rows in `library_jobs`, and `LibraryJobWorker` claims them |
 | `PortalScanWorker` | `PortalScannerService`, for Stalker portal scanning |
 
 `StreamWorker` and `ChannelSyncWorker` exist as classes and as configuration entries but have no call sites in this version. They cost nothing when unused; the caps are still read at startup.
 
 ## Library jobs
 
-Library work has its own small pool, separate from `WorkerManager`. `LibraryJobWorker` claims rows from `library_jobs` — an atomic select-plus-guarded-update, so two loops cannot take the same job — runs them, and writes the result back. A worker with `jobTypes` set only claims those types.
+Library work has its own small pool, separate from `WorkerManager`. `LibraryJobWorker` claims rows from `library_jobs` - an atomic select-plus-guarded-update, so two loops cannot take the same job - runs them, and writes the result back. A worker with `jobTypes` set only claims those types.
 
 The default registration is one general worker plus three `manual_import` workers, because bulk imports queue up and do not touch the disk scanner, so they can run alongside scans without racing them.
 
@@ -148,9 +148,9 @@ Settings → Monitoring → Tasks lists every task with its last run, next run, 
 
 For a task that ran and did nothing, the useful data is one level down:
 
-- **Monitoring tasks** — open the item's history. `releasesFound` and the recorded `errorMessage` (which includes a rejection breakdown such as `2 rejected (1 x not_upgrade, 1 x below_minimum)`) tell you whether the search was empty or every candidate was refused.
-- **Library tasks** — the job row and its items carry the per-file outcome.
-- **Anything else** — Settings → Monitoring → Logs, filtered by the task's log domain (`monitoring`, `scans`, `imports`, `indexers`, `livetv`, `streams`).
+- **Monitoring tasks** - open the item's history. `releasesFound` and the recorded `errorMessage` (which includes a rejection breakdown such as `2 rejected (1 x not_upgrade, 1 x below_minimum)`) tell you whether the search was empty or every candidate was refused.
+- **Library tasks** - the job row and its items carry the per-file outcome.
+- **Anything else** - Settings → Monitoring → Logs, filtered by the task's log domain (`monitoring`, `scans`, `imports`, `indexers`, `livetv`, `streams`).
 
 ## Tuning
 

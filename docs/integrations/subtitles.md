@@ -45,8 +45,8 @@ Each row shows a health state: **Healthy**, **Throttled** (with the time it resu
 
 A language profile is a reusable pair of lists:
 
-- **Audio languages** — most wanted first, optionally with *Prefer original audio* and a require mode that rejects releases whose audio contradicts the list after download.
-- **Subtitle requirements** — ordered entries, each with a language, a variant (regular, forced, or both), and a hearing-impaired policy (any, prefer, require, or exclude).
+- **Audio languages** - most wanted first, optionally with *Prefer original audio* and a require mode that rejects releases whose audio contradicts the list after download.
+- **Subtitle requirements** - ordered entries, each with a language, a variant (regular, forced, or both), and a hearing-impaired policy (any, prefer, require, or exclude).
 
 A requirement may be marked as the **cutoff**. Subtitles are acquired for every listed language in order, but once the cutoff requirement is satisfied, later requirements are not pursued. Each requirement can carry its own **minimum score**; the profile-level default is 70.
 
@@ -84,7 +84,7 @@ Results are scored on a 0–100 scale shared by movies and episodes.
 
 A result below the requirement's minimum score is not downloaded. The default of 70 accepts a good title-and-year match; 100 means only a hash match passes.
 
-When a download fails — a season pack without the episode, an archive that will not open — the next candidate is tried. **Download Attempts per Subtitle** (default 3) caps how many provider downloads one requirement may consume, and the failure is remembered in `subtitle_search_state` so the same dead candidate is not retried on every scan.
+When a download fails - a season pack without the episode, an archive that will not open - the next candidate is tried. **Download Attempts per Subtitle** (default 3) caps how many provider downloads one requirement may consume, and the failure is remembered in `subtitle_search_state` so the same dead candidate is not retried on every scan.
 
 ## Where subtitles are written
 
@@ -99,7 +99,7 @@ TV/Andor (2022)/Season 01/Andor (2022) - S01E01 - Kassa [WEB-1080p].en.hi.srt
 
 The pattern is `{video base name}.{language tag}[.forced][.hi].{extension}`. The extension is the format that was actually detected in the downloaded content, not a hardcoded `.srt`: SRT, ASS, SSA, VTT, and SUB are all kept in their own format.
 
-Text subtitles are converted to UTF-8 on write, because providers frequently serve Windows-1252 and every later reader — the sync engine, the media server — expects UTF-8. Character-set problems are fixed at download time, not at playback time.
+Text subtitles are converted to UTF-8 on write, because providers frequently serve Windows-1252 and every later reader - the sync engine, the media server - expects UTF-8. Character-set problems are fixed at download time, not at playback time.
 
 Storage rules for the database row:
 
@@ -109,7 +109,7 @@ Storage rules for the database row:
 
 ## Embedded subtitles
 
-The library scan runs ffprobe over each file and records the subtitle streams it finds — codec and language — in the file's media info. Those languages are visible on the file card and are used when deciding whether extraction is worth trying.
+The library scan runs ffprobe over each file and records the subtitle streams it finds - codec and language - in the file's media info. Those languages are visible on the file card and are used when deciding whether extraction is worth trying.
 
 Two settings under **Settings → Library & Storage → Media Languages** change what happens next:
 

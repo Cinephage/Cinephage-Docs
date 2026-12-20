@@ -10,8 +10,8 @@ from the symptom.
 
 ## Imports fail
 
-**Settings → Monitoring → Reports** groups import failures into four tabs — Import Failures, Unmatched
-Imports, Rejected Releases, Renaming Failures — and each row shows the failure *stage* and *reason*. That
+**Settings → Monitoring → Reports** groups import failures into four tabs - Import Failures, Unmatched
+Imports, Rejected Releases, Renaming Failures - and each row shows the failure *stage* and *reason*. That
 is the fastest route: read the stage, find it below.
 
 | Stage | Reason | What it means |
@@ -42,7 +42,7 @@ Four distinct causes produce the same reason, so check them in this order.
    extensions.
 4. **`ffprobe` could not read the file.** "Media validation failed: ffprobe could not read the file" means
    the file is still being written, is corrupt, or is a fragment. Cinephage will not import a file it
-   cannot probe — that is deliberate. Delete the queue item and let the search run again.
+   cannot probe - that is deliberate. Delete the queue item and let the search run again.
 
 ### `root_folder_unavailable`
 
@@ -77,7 +77,7 @@ are different from failure stages:
 | Root folder conflict | The target folder belongs to a different root folder |
 | Collision | A file already occupies the destination name |
 
-Fix these in [Unmatched files](/libraries/unmatched) — accept, attach to an existing title, or rename the
+Fix these in [Unmatched files](/libraries/unmatched) - accept, attach to an existing title, or rename the
 source. A one-off retry of a failed import is available from the Reports row (**Retry import**).
 
 ## A download never appears in Activity
@@ -87,7 +87,7 @@ The queue is built from what the download clients report, filtered by category.
 - **Foreign category.** A torrent whose category is neither the client's configured movie nor TV category
   is skipped as `foreign_category`. Either move it into the right category in the client, or change the
   categories in the download client settings to match what your client actually uses.
-- **Client unreachable.** `client_unreachable` means the API call failed — wrong URL, wrong credentials,
+- **Client unreachable.** `client_unreachable` means the API call failed - wrong URL, wrong credentials,
   or the client is down. The download client's own test button tells you which.
 - **Not in client.** `not_in_client` means the hash Cinephage is tracking is no longer present; the
   download was removed outside Cinephage.
@@ -110,8 +110,8 @@ Both blocks live in a download client's settings dialog, badged *global*, and th
 swarm health the check last recorded.
 
 If a download has been stalled for longer than the timeout in the table and nothing happens, the monitor
-is not seeing it. Check that the torrent is in a managed category — an unmanaged download is invisible
-to the monitor — and that Activity is updating at all, which proves the download-monitor poll loop is
+is not seeing it. Check that the torrent is in a managed category - an unmanaged download is invisible
+to the monitor - and that Activity is updating at all, which proves the download-monitor poll loop is
 running.
 
 ## Captcha problems
@@ -149,15 +149,15 @@ This is a reverse-proxy problem, not a login problem:
 
 - Make the proxy forward the original `Host` header. The server derives its own origin from the request.
 - Set `ORIGIN` (and/or `BETTER_AUTH_TRUSTED_ORIGINS`) to the address in the browser's address bar. The
-  CSRF guard reads these environment variables only — the External URL setting is used for auth
+  CSRF guard reads these environment variables only - the External URL setting is used for auth
   callbacks, but it does not satisfy this check.
 - If the app is reached directly, not through a proxy, set `BETTER_AUTH_TRUST_FORWARDED_ORIGINS=false`
   so a page cannot nominate its own `X-Forwarded-Host` as trusted.
 
 ### Sign-in succeeds but the session does not stick
 
-Secure cookies are enabled automatically when the configured base URL — `BETTER_AUTH_URL`, else
-`ORIGIN`, else the saved External URL — starts with `https://` (direct plain-HTTP LAN requests are an
+Secure cookies are enabled automatically when the configured base URL - `BETTER_AUTH_URL`, else
+`ORIGIN`, else the saved External URL - starts with `https://` (direct plain-HTTP LAN requests are an
 exception). An HTTPS proxy in front of an HTTP app therefore needs either the forwarded protocol to be
 correct, or `BETTER_AUTH_DISABLE_SECURE_COOKIES=true` if the browser reaches it over plain HTTP. The
 symptom is a login that returns to the login page with no error.
@@ -165,7 +165,7 @@ symptom is a login that returns to the login page with no error.
 ### Password reset never arrives
 
 **Forgot password?** only renders when a mail server *and* a base URL (the External URL, or
-`BETTER_AUTH_URL` / `ORIGIN`) are configured — with either missing, the app hides the link rather than
+`BETTER_AUTH_URL` / `ORIGIN`) are configured - with either missing, the app hides the link rather than
 offering a flow that cannot finish. Once both exist, check the user has an email address on their
 profile, then use **Send test** on the mail server section to confirm the relay accepts mail.
 
@@ -205,7 +205,7 @@ rules for its type hold:
 | For discover movies: TMDB returns them for the visible range | They appear even if not in your library, unless **Library movies only** is on |
 | The date is inside the visible range | The default view is a month |
 
-If movies exist but never show, their release events may never have been populated — they come from
+If movies exist but never show, their release events may never have been populated - they come from
 TMDB and land via the **Release Events Backfill** maintenance task. Run it from
 **Settings → Monitoring → Tasks**. The task is resumable, so running it twice is harmless.
 
@@ -229,7 +229,7 @@ Full detail on states, intervals and cancellation is in [Tasks and logs](/system
 
 ## Startup and database
 
-Database initialization — schema migrations, the pre-update snapshot and the VACUUM maintenance — is
+Database initialization - schema migrations, the pre-update snapshot and the VACUUM maintenance - is
 lazy: it runs on the first HTTP request after the process starts, not at process boot. A container that
 receives no requests never initializes, and `/api/ready` reports `starting` until it has.
 

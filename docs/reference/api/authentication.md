@@ -6,12 +6,12 @@ description: How Cinephage authenticates requests - session cookies, main and st
 # API authentication
 
 Every request is authenticated by a session cookie from the login form, a user API key (main,
-streaming or calendar), or — outbound only — an install key. Session cookies and main API keys are
+streaming or calendar), or - outbound only - an install key. Session cookies and main API keys are
 interchangeable for most of the API; the scoped keys are not, and the install key is not a
 request credential at all: it only authenticates this install to the hosted Cinephage gateway.
 
 Authentication is Better Auth running in-process, mounted at `/api/auth`. Its tables live in the
-same SQLite file as the rest of the app, and every request revalidates against the database — the
+same SQLite file as the rest of the app, and every request revalidates against the database - the
 cookie cache is deliberately off so a sign-out, a password reset or a ban takes effect on the
 next request rather than after a timeout.
 
@@ -48,7 +48,7 @@ distinction matters more than it looks.
 
 Full access. The key carries the permission `default: ["*"]`, and the request hook bridges it into
 its owner's session, which is why a main key works on every route that a signed-in admin can
-reach — including the arr compatibility layer.
+reach - including the arr compatibility layer.
 
 Send it as a header:
 
@@ -57,7 +57,7 @@ curl -s -H "x-api-key: cinephage_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
   http://localhost:3000/api/library/series
 ```
 
-On the arr routes — and only there — the key may also travel as `apikey` or `api_key` in the query
+On the arr routes - and only there - the key may also travel as `apikey` or `api_key` in the query
 string, because Jellyseerr, Overseerr and Seerr send it that way:
 
 ```bash
@@ -102,31 +102,31 @@ Two related scopes exist for the same reason:
    replace one.
 4. Copy the value with the copy button. The field is masked until you reveal it.
 
-The same page shows **Media Streaming API Key** with its permission badges — M3U playlist, EPG
-data, Live TV streams and streaming content — and a **Library Access** badge marked as not
+The same page shows **Media Streaming API Key** with its permission badges - M3U playlist, EPG
+data, Live TV streams and streaming content - and a **Library Access** badge marked as not
 granted. Regenerating either key invalidates the old one immediately; anything holding the old
 value, including a media server's saved credentials, starts failing with `401`.
 
 Keys are 64 characters with the prefix `cinephage_`. The database keeps Better Auth's hash plus an
 encrypted recoverable copy, which is what lets the UI show the key again instead of only once.
 The recoverable copy is encrypted with the credential master key, so changing that key without
-carrying the old one forward makes existing keys unrecoverable — see
+carrying the old one forward makes existing keys unrecoverable - see
 [Environment variables](/reference/environment-variables).
 
 Keys belong to the account that created them. In the UI they are created only for the signed-in
 admin: **Generate API Keys** creates the main and streaming pair for that account, and each card's
 **Regenerate** button replaces one key in place. Both endpoints behind those buttons are
-admin-only, and neither takes a target user — so in the current UI there is no supported way to
+admin-only, and neither takes a target user - so in the current UI there is no supported way to
 issue a key for a second, non-admin account. Sharing an admin streaming key with a media server is
 the only path the UI offers.
 
 A ban or a demotion disables every key the account owns, because the admin plugin revokes sessions
-but a key would otherwise keep authenticating — a demoted admin's main key would still pass the
+but a key would otherwise keep authenticating - a demoted admin's main key would still pass the
 full-access check. Re-enabling the account restores its keys.
 
 ## The install key
 
-The install key — prefix `ck_`, shown only once — authenticates *this install* to the hosted
+The install key - prefix `ck_`, shown only once - authenticates *this install* to the hosted
 Cinephage gateway. It is an outbound credential: the app presents it when it calls the gateway for
 streaming sources and IPTV, and the gateway rate-limits and revokes per install. It cannot
 authenticate an inbound request to your server, and it is not accepted on any `/api/*` route.
@@ -134,7 +134,7 @@ authenticate an inbound request to your server, and it is not accepted on any `/
 You register for one under **Settings → System → Cinephage**: enter a registration email
 and select **Register this install**. The same panel offers **Rotate key** and **Revoke key**, and
 a manual paste field for the case where registration is rate-limited and you are moving an install
-between hosts. The stored key is encrypted at rest and never echoed back — the panel shows a
+between hosts. The stored key is encrypted at rest and never echoed back - the panel shows a
 prefix only.
 
 If the gateway rejects a request with `401` and no key is stored, the app tells you to register.
@@ -149,7 +149,7 @@ check the configured version override.
 | Main API key | `x-api-key` (or `apikey` on arr routes) | Every route the owner's role allows (and the calendar feed and playback token routes) | Admin-only routes, if the owner is a viewer |
 | Streaming key | `x-api-key` or `api_key` query (Basic auth on the tuner lineup) | The playback routes listed above and tuner Basic auth | Library, settings, tasks, arr, auth |
 | Calendar key | `api_key` query | `/api/calendar/feed.ics` for its owner | Everything else |
-| Install key | none — outbound only | The Cinephage gateway | Every local route |
+| Install key | none - outbound only | The Cinephage gateway | Every local route |
 | Tuner Basic auth | `Authorization: Basic` (username `tuner`) | HDHomeRun `lineup.json` | Everything else |
 
 ## Roles
@@ -173,7 +173,7 @@ The body differs by cause, and the difference tells you which fix applies.
 | Situation | Status | Body |
 |---|---|---|
 | No credential on a normal API route | 401 | `{"success":false,"error":"Unauthorized","code":"UNAUTHORIZED"}` |
-| Credential present but invalid | 401 | same body — an invalid key is treated as anonymous |
+| Credential present but invalid | 401 | same body - an invalid key is treated as anonymous |
 | No key on a playback route | 401 | `{"success":false,"error":"API key required","code":"API_KEY_REQUIRED"}` |
 | Key valid but wrong scope on a playback route | 401 | `{"success":false,"error":"Unauthorized","code":"UNAUTHORIZED"}` |
 | Key verification threw | 401 | `{"success":false,"error":"API key validation failed","code":"INVALID_API_KEY"}` |
@@ -182,7 +182,7 @@ The body differs by cause, and the difference tells you which fix applies.
 | Session valid, account banned | 403 | `{"success":false,"error":"Account is banned","code":"FORBIDDEN"}` |
 
 `API_KEY_REQUIRED` only ever comes from a route that authenticates by key alone. Seeing
-`UNAUTHORIZED` on one of those routes means a key was sent and rejected — usually a streaming key
+`UNAUTHORIZED` on one of those routes means a key was sent and rejected - usually a streaming key
 on a calendar feed, or the reverse.
 
 :::note

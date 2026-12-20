@@ -42,7 +42,7 @@ Field by field, on the General tab:
 
 - **Copy From** copies the format scores of an existing profile into the new one. **Start from
   scratch** leaves everything at 0, which is a valid starting point only if you intend to fill in
-  scores yourself — a profile where every format scores 0 ranks all releases equally.
+  scores yourself - a profile where every format scores 0 ranks all releases equally.
 - **Allow Upgrades** decides whether existing files are ever replaced. It is checked before any
   upgrade search runs; turning it off makes the profile acquire-and-keep.
 - **Prevent resolution downgrades** refuses an upgrade whose resolution is lower than the current
@@ -50,10 +50,10 @@ Field by field, on the General tab:
   1080p remux with a big audio bonus.
 - **Size Limits** are per media type: **Movie Min (GB)**, **Movie Max (GB)**, **Episode Min (MB)**,
   **Episode Max (MB)**. Blank means no limit. If a limit is set and a release has no size to check,
-  the release is rejected — an unverifiable size is treated as a failure, not a pass. For season
+  the release is rejected - an unverifiable size is treated as a failure, not a pass. For season
   packs the per-episode figure is the pack size divided by the episode count.
-- **Score Thresholds**: **Minimum Score** — "Releases scoring below this are rejected in grabs and
-  search" — and **Minimum Improvement** — "An upgrade must beat the current file by at least this
+- **Score Thresholds**: **Minimum Score** - "Releases scoring below this are rejected in grabs and
+  search" - and **Minimum Improvement** - "An upgrade must beat the current file by at least this
   many points". Set Minimum Improvement to 0 and any score improvement at all will trigger a
   replacement.
 
@@ -74,15 +74,15 @@ These ship with the app and are seeded into the database on first start.
 
 | Profile | What it is for | Distinguishing scores |
 |---|---|---|
-| **Quality** | Maximum quality — Remux, lossless audio, HDR, no compromise | 2160p 300, Remux 250, TrueHD and DTS:X 150, Dolby Vision 100, Minimum Improvement 50 |
-| **Balanced** (default) | High quality with efficient encoding — x265/AV1, quality groups | 2160p 250, 1080p 200, Remux 150 (below BluRay's 200), DD+ 100, Minimum Improvement 20 |
-| **Compact** | Small files with decent quality — micro encoders, efficient codecs | 1080p 200 above 2160p 100, Remux −50, AAC 80 and Opus 100, Minimum Score −5000 |
+| **Quality** | Maximum quality - Remux, lossless audio, HDR, no compromise | 2160p 300, Remux 250, TrueHD and DTS:X 150, Dolby Vision 100, Minimum Improvement 50 |
+| **Balanced** (default) | High quality with efficient encoding - x265/AV1, quality groups | 2160p 250, 1080p 200, Remux 150 (below BluRay's 200), DD+ 100, Minimum Improvement 20 |
+| **Compact** | Small files with decent quality - micro encoders, efficient codecs | 1080p 200 above 2160p 100, Remux −50, AAC 80 and Opus 100, Minimum Score −5000 |
 | **Anime** | Dual-audio bonus, fansub group awareness, x265 efficient encodes | Dual audio +180, 2160p 210, 1080p 200, Minimum Improvement 20 |
-| **Streamer** | Streaming-only via `.strm` files — instant playback, no downloads | Only the streaming protocol is allowed; the streaming format itself is worth 500 |
+| **Streamer** | Streaming-only via `.strm` files - instant playback, no downloads | Only the streaming protocol is allowed; the streaming format itself is worth 500 |
 
 Four of the five exclude CAM, Telesync, Telecine and Screener sources; **Streamer** has no source
 list because it accepts nothing but the streaming protocol. All five carry the universal banned
-formats at the banned score — deceptive groups, upscaled sources, AI-upscaled releases, full discs,
+formats at the banned score - deceptive groups, upscaled sources, AI-upscaled releases, full discs,
 XviD, extras, samples and soundtracks. **Compact** additionally enforces a 480p floor, and
 **Streamer** replaces any non-`.strm` file with a streaming release without comparing scores at all.
 
@@ -106,7 +106,7 @@ re-applied from the built-in definitions on the next start-up sync.
 
 A built-in profile cannot be deleted. Custom ones can, and deleting one is confirmed first. Media
 that was using it is not left pointing at nothing: an item with no profile falls back to the default
-profile — **Balanced** unless you have marked another as default.
+profile - **Balanced** unless you have marked another as default.
 
 ## Creating a profile
 
@@ -114,7 +114,7 @@ profile — **Balanced** unless you have marked another as default.
 2. Select **Add Profile**.
 3. Give it a name and, if you like, a description. Names must be unique; a duplicate is rejected
    with "Profile with name '…' already exists".
-4. Choose a **Copy From** source — a built-in or custom profile — or **Start from scratch**.
+4. Choose a **Copy From** source - a built-in or custom profile - or **Start from scratch**.
 5. Set **Minimum Score** and **Minimum Improvement** before you touch individual format scores.
    Thresholds decide how much the numbers matter; individual scores decide the ordering.
 6. On **Format Scores**, search for the formats you care about and set values. Negative values are
@@ -165,8 +165,8 @@ is a ladder rather than a score table: ordered tiers of kind **Lossless**, **Los
 minimum bit depth, and Streaming tiers take no format filters; the profile also has size bounds in
 MB for the whole album.
 
-The profile marked default applies to every album and artist that does not name one — the
+The profile marked default applies to every album and artist that does not name one - the
 instance-wide fallback after album, artist and library assignments. A streaming tier is what allows
-Streamer playback for that profile — without one, streaming is refused. The fallback switch decides
+Streamer playback for that profile - without one, streaming is refused. The fallback switch decides
 whether a lower rung is acceptable when nothing better exists. Music profiles are used by the music
 library only; see [Music](/libraries/music).

@@ -43,7 +43,7 @@ The evidence is in `src/lib/server/db/connection.ts`. One connection is created 
 **What it costs**
 
 - A long import competes with page loads for the same event loop.
-- A crash takes the scheduler with it. Recovery depends on state being in the database, not in memory — which is why queue rows, pending releases, acquisition intents and library jobs are all persisted.
+- A crash takes the scheduler with it. Recovery depends on state being in the database, not in memory - which is why queue rows, pending releases, acquisition intents and library jobs are all persisted.
 - You cannot scale the API separately from the workers, and you cannot run a second copy for redundancy.
 
 ## The database is the queue
@@ -131,7 +131,7 @@ Definitions live under `data/indexers/definitions` (overridable with `INDEXER_DE
 
 **The decision:** a release's quality is the sum of independent format scores, with no cap and no fixed ladder of quality names.
 
-`src/lib/server/scoring/profiles.ts` states the philosophy at the top: "Clean Additive Scoring (0-1000+ scale, no cap)" and "NO combo formats — resolution and source are scored SEPARATELY". A 1080p WEB-DL and a 1080p BluRay differ by the source points alone; a release is never forced into a single named bucket.
+`src/lib/server/scoring/profiles.ts` states the philosophy at the top: "Clean Additive Scoring (0-1000+ scale, no cap)" and "NO combo formats - resolution and source are scored SEPARATELY". A 1080p WEB-DL and a 1080p BluRay differ by the source points alone; a release is never forced into a single named bucket.
 
 **What it buys**
 
@@ -148,7 +148,7 @@ Definitions live under `data/indexers/definitions` (overridable with `INDEXER_DE
 
 **The decision:** Cinephage answers Radarr and Sonarr-shaped requests under `/api/radarr/api/v3/**` and `/api/sonarr/api/v3/**`, in addition to its own API.
 
-The routes mirror the arr resources — `movie`, `series`, `queue`, `history`, `release`, `command`, `qualityprofile`, `system/status`, `rootfolder`, `manualimport` — so an existing tool can be pointed at Cinephage. Compatibility extends to authentication details: `apikey` is accepted as a query parameter on those routes only, because Seerr-style clients send it that way, and `/api/radarr/ping` is unauthenticated like the real thing.
+The routes mirror the arr resources - `movie`, `series`, `queue`, `history`, `release`, `command`, `qualityprofile`, `system/status`, `rootfolder`, `manualimport` - so an existing tool can be pointed at Cinephage. Compatibility extends to authentication details: `apikey` is accepted as a query parameter on those routes only, because Seerr-style clients send it that way, and `/api/radarr/ping` is unauthenticated like the real thing.
 
 **What it buys**
 

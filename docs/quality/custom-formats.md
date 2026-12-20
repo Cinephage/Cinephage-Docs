@@ -6,7 +6,7 @@ description: "How Cinephage formats match releases: condition types, required an
 # Custom formats
 
 A format is a rule that matches releases. Nothing more: it does not carry a score, and it does not
-decide anything on its own. Its only job is to answer "does this release match?" — and the answer
+decide anything on its own. Its only job is to answer "does this release match?" - and the answer
 is then worth whatever points your profile assigns to it.
 
 You need a format whenever a preference is not already covered by the built-in set. Cinephage ships
@@ -20,7 +20,7 @@ particular indexer's encodes.
 **Settings → Library & Storage → Quality Settings → Custom Formats**.
 
 The list shows every format with its category and tags, a count summary (total, built-in, custom,
-enabled), a search box and a category filter. Built-in formats are read-only — opening one
+enabled), a search box and a category filter. Built-in formats are read-only - opening one
 shows its conditions and refuses edits with "Built-in formats cannot be modified. Create a custom
 format to customize." Custom formats can be edited and deleted, with a confirmation before
 deletion.
@@ -58,7 +58,7 @@ Every condition has a type, a value, a **Required** flag and a **Negate** flag.
 | Video Codec | detected video codec | AV1, VVC (H.266), HEVC (H.265/x265), AVC (H.264/x264), VP9, VC-1, XviD, DivX, MPEG-2, Unknown |
 | Audio Codec | detected audio codec | TrueHD, DTS:X, DTS-HD Master Audio, DTS-HD HRA, DTS-HD, DTS-ES, DTS, DD+, DD, FLAC, PCM, Opus, AAC, MP3, Unknown |
 | Audio Channels | detected channel layout | 7.1, 5.1, 2.0, 1.0, unknown |
-| Atmos | Dolby Atmos detection | no value — it either matched or it did not |
+| Atmos | Dolby Atmos detection | no value - it either matched or it did not |
 | HDR Format | every detected HDR format | Dolby Vision, HDR10+, HDR10, HDR (Generic), HLG, PQ, SDR (No HDR) |
 | Streaming Service | detected service tag | AMZN, NF, ATVP, DSNP, HMAX, MAX, PCOK, PMTP, HULU, iT, STAN, CRAV, NOW, SHO, ROKU |
 | Special Flag | release flags | Is Remux, Is Repack, Is Proper, Is 3D |
@@ -87,8 +87,8 @@ The logic is deliberately small:
   "match anything except this", which is how you write exclusions.
 
 A format with a single required condition is the common case. A format with two required conditions
-is an intersection — "2160p AND Remux". A format with required conditions plus optional ones is
-"these, and at least one of those" — useful for grouping a set of acceptable groups under one
+is an intersection - "2160p AND Remux". A format with required conditions plus optional ones is
+"these, and at least one of those" - useful for grouping a set of acceptable groups under one
 format.
 
 Here is a format as it is stored: name, category, and the condition array.
@@ -110,7 +110,7 @@ Here is a format as it is stored: name, category, and the condition array.
 Regex conditions run against every scraped release title, so a pattern that backtracks badly is a
 performance problem, not only a wrong match. Cinephage compiles patterns through a safe-regex check:
 a pathological or over-long pattern is rejected and compiles to a pattern that never matches. The
-format silently stops matching — it does not raise an error — so if a new regex format never matches
+format silently stops matching - it does not raise an error - so if a new regex format never matches
 anything, test the pattern before suspecting the scoring.
 :::
 
@@ -149,8 +149,8 @@ looks like a large gain on paper, this is a common reason.
 group regex cannot match. That is a non-match, not an error.
 
 **Editions are matched by title regex, not by a dedicated condition.** The built-in **Enhancements**
-formats do exactly this — Director's Cut is matched with
-`\b(Director'?s?[-. ]?Cut|DC)\b`, Extended with its own pattern — and you can write the same thing
+formats do exactly this - Director's Cut is matched with
+`\b(Director'?s?[-. ]?Cut|DC)\b`, Extended with its own pattern - and you can write the same thing
 yourself against `{Edition}` in naming or against the title in a format.
 
 **A format that matches everything is usually an empty optional set.** A format with one optional

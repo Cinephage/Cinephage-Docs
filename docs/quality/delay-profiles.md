@@ -7,7 +7,7 @@ description: Holding a release for a while before grabbing it, so a better versi
 
 A delay profile tells Cinephage to wait before grabbing a release it has already decided is good
 enough. The point is not to slow things down; it is to give the scene a few hours to do what it
-usually does. A PROPER, a fixed subtitle track, a better group's encode — all of these tend to appear
+usually does. A PROPER, a fixed subtitle track, a better group's encode - all of these tend to appear
 within a day of the original release. Grabbing the first acceptable candidate means downloading one
 of those twice.
 
@@ -37,7 +37,7 @@ one.
 
 Zero minutes means immediate: a profile with both delays at 0 and no bypasses does nothing.
 
-The stored profile carries more than the editor exposes — a per-resolution delay map, tags, and a
+The stored profile carries more than the editor exposes - a per-resolution delay map, tags, and a
 quality-profile link exist in the data model. The editor writes only the fields above, so treat
 per-resolution delays as unavailable rather than as a hidden setting.
 
@@ -49,7 +49,7 @@ Profile** select with **None** plus every profile.
 The lookup runs in this order:
 
 1. The item's assigned delay profile, if it is still enabled.
-2. Otherwise the first enabled profile by sort order — the oldest one, effectively a global default.
+2. Otherwise the first enabled profile by sort order - the oldest one, effectively a global default.
 3. Otherwise nothing is delayed.
 
 :::warning
@@ -70,7 +70,7 @@ quality, publish date and a process time.
   and Sonarr behave, and it means a backlog search does not restart the clock on old releases.
 - A newer candidate for the same item with a **higher score supersedes** the pending one. The older
   entry is marked superseded and will not be grabbed. A candidate that scores no higher does not
-  supersede it — it is still added as its own pending entry, so the better one stays, but a
+  supersede it - it is still added as its own pending entry, so the better one stays, but a
   lower-scoring entry whose process time arrives first can still be grabbed; entries ready in the
   same run are processed best score first, and once the item has a file the remaining entries
   expire.
@@ -79,8 +79,8 @@ quality, publish date and a process time.
 The **Pending Release Processing** task runs every 15 minutes by default. For each entry whose
 process time has passed, it checks that the item still exists, still has no file for the target (and,
 for a movie, is still monitored), and that the release has not been blocklisted since. Only then
-does it grab. If the grab fails, the release is blocklisted for 24 hours — a short expiry, because a
-failure at this point is usually transient — and the pending entry expires.
+does it grab. If the grab fails, the release is blocklisted for 24 hours - a short expiry, because a
+failure at this point is usually transient - and the pending entry expires.
 
 Pending entries older than 72 hours are expired and cleaned up, so an abandoned queue does not grow
 without bound.
@@ -104,7 +104,7 @@ A profile named **Usenet first** with usenet delay 0, torrent delay 120, preferr
 - A 1080p torrent scoring 640 arrives. No bypass applies, so it waits 120 minutes from its publish
   date.
 - Twenty minutes later a 1080p usenet release scoring 600 arrives. The preferred protocol bypasses
-  the delay, so it is grabbed now — even though it scores lower. Preference beats score here, which
+  the delay, so it is grabbed now - even though it scores lower. Preference beats score here, which
   is the point of the setting.
 - Had the second release also been a torrent, it would not have replaced the pending one: 600 is not
   an improvement over 640.

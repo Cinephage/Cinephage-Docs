@@ -52,7 +52,7 @@ Each event carries a title, a body, an optional poster, and a deep link into the
 3. Fill in the settings and select **Send test**. The test runs before anything is saved.
 4. Choose the events, name the connection, and save.
 
-Saving stores the configuration with secrets encrypted at rest. The API returns which secret fields are set, never their values. On edit, an empty secret field means "keep the stored value" — clearing a token requires deleting the connection.
+Saving stores the configuration with secrets encrypted at rest. The API returns which secret fields are set, never their values. On edit, an empty secret field means "keep the stored value" - clearing a token requires deleting the connection.
 
 Disabled connections stay in the table and keep their history, but receive nothing.
 
@@ -72,7 +72,7 @@ After consecutive failures a connection backs off, so a dead webhook does not co
 | 4 | 4 hours |
 | 5 and later | 12 hours |
 
-A manual **Retry** ignores the backoff window — that is the operator asking whether it is fixed now. A successful delivery clears the failure count and re-enables the connection.
+A manual **Retry** ignores the backoff window - that is the operator asking whether it is fixed now. A successful delivery clears the failure count and re-enables the connection.
 
 Status in the table follows the same state: **Healthy**, **Failing**, **Backing off** until a timestamp, **Disabled**, or **Not tested**.
 
@@ -120,15 +120,15 @@ If an `Authorization` header is configured, it is sent verbatim, so `Bearer <tok
 
 ## Provider notes
 
-**Discord** — create the webhook in the channel under *Integrations → Webhooks* and paste the URL. The optional display name overrides the bot name for that channel.
+**Discord** - create the webhook in the channel under *Integrations → Webhooks* and paste the URL. The optional display name overrides the bot name for that channel.
 
-**Telegram** — create a bot with @BotFather. The chat ID can be a numeric id (`-100…` for groups and channels) or `@channelname`; the bot must already be a member. Topic ID targets one thread in a forum group.
+**Telegram** - create a bot with @BotFather. The chat ID can be a numeric id (`-100…` for groups and channels) or `@channelname`; the bot must already be a member. Topic ID targets one thread in a forum group.
 
-**ntfy** — leave the server URL blank for `ntfy.sh`, or point it at your own instance. A token is only needed for a protected topic. Priority maps to ntfy's five levels.
+**ntfy** - leave the server URL blank for `ntfy.sh`, or point it at your own instance. A token is only needed for a protected topic. Priority maps to ntfy's five levels.
 
-**Pushover** — create an application at pushover.net/apps for the token, and use your own user key. Priority is silent, quiet, normal, or high; Pushover's emergency level, which repeats until acknowledged, is not offered.
+**Pushover** - create an application at pushover.net/apps for the token, and use your own user key. Priority is silent, quiet, normal, or high; Pushover's emergency level, which repeats until acknowledged, is not offered.
 
-**Gotify** — server URL plus an application token. Priority is Gotify's integer scale.
+**Gotify** - server URL plus an application token. Priority is Gotify's integer scale.
 
 ## Test behaviour
 

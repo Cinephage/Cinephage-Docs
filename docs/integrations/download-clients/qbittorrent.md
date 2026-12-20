@@ -29,7 +29,7 @@ re-authenticating when it expires. The cookie name changed in qBittorrent 5.2 (f
 `QBT_SID_<port>`); both are handled, so no setting depends on your version.
 
 The Web UI must be enabled, and the account must be allowed to log in from Cinephage's address. If
-you have restricted the Web UI to localhost, Cinephage has to reach it the same way — through the
+you have restricted the Web UI to localhost, Cinephage has to reach it the same way - through the
 same network namespace, or a reverse proxy.
 
 A quick check from the Cinephage host, before you blame the app:
@@ -48,7 +48,7 @@ and whether that address is allowed.
 
 Cinephage sends the category with every grab: the **Movies** value for films, **TV Shows** for
 episodes. Both default to `movies` and `tv`. The name goes out as-is. Cinephage does not create it
-first, because it only creates categories when it moves a torrent to a post-import category — so
+first, because it only creates categories when it moves a torrent to a post-import category - so
 create `movies` and `tv` in qBittorrent yourself if you rely on category save paths or on filtering
 the queue by category.
 
@@ -58,7 +58,7 @@ grabs. That combination has one consequence worth understanding:
 :::warning
 qBittorrent only applies a category's save path when automatic torrent management is enabled for
 that torrent. With Auto TMM off, the category is only a label and the torrent is saved to the path
-it was given — for a Cinephage grab, qBittorrent's own default save path.
+it was given - for a Cinephage grab, qBittorrent's own default save path.
 :::
 
 So there are two consistent setups:

@@ -5,8 +5,8 @@ description: Connect SABnzbd by API key, set the completed and temporary folders
 
 # SABnzbd
 
-SABnzbd downloads from Usenet. Its API is the simplest of the Usenet clients — one key, one base URL
-— but the folder configuration is where connections usually go wrong, because SABnzbd decides the
+SABnzbd downloads from Usenet. Its API is the simplest of the Usenet clients - one key, one base URL
+- but the folder configuration is where connections usually go wrong, because SABnzbd decides the
 final path from its own categories.
 
 ## Connection
@@ -55,7 +55,7 @@ skipped rather than failing the connection test.
 ## Categories
 
 SABnzbd has real categories, each with its own folder and optional post-processing script. Cinephage
-sends the category name with every NZB and **cannot create categories** — SABnzbd's API has no call
+sends the category name with every NZB and **cannot create categories** - SABnzbd's API has no call
 for it. If the category does not exist, Cinephage logs that it is missing and the download lands in
 SABnzbd's default category.
 
@@ -109,8 +109,8 @@ matters behind private trackers, where the NZB URL is tied to the client's own c
 ## Removal
 
 Usenet downloads have no seeding phase. Once a download is complete and imported, the queue row is
-removable immediately, and **Remove completed downloads from client once seed goals are met** — the
-same field all clients share — decides whether Cinephage removes it from SABnzbd's history.
+removable immediately, and **Remove completed downloads from client once seed goals are met** - the
+same field all clients share - decides whether Cinephage removes it from SABnzbd's history.
 
 Usenet removal never deletes data through the client: the import has already moved the files into
 the library, so removing the history entry is bookkeeping.
@@ -126,7 +126,7 @@ The test is more thorough than most, and it reports things worth reading:
 - Free space on the two configured disks.
 - SABnzbd's own warnings, shown as `[type] text`.
 
-Those warnings are SABnzbd's, not Cinephage's — a full disk or an unreachable news server appears
+Those warnings are SABnzbd's, not Cinephage's - a full disk or an unreachable news server appears
 here before it appears in a failed download.
 
 ## Streaming from SABnzbd's servers
@@ -145,5 +145,5 @@ to be entered again under **Settings → Integrations → NNTP Servers**. See
 | `Download client API endpoint not found. Check host, port, and URL base path.` | **URL Base** set for an install served at the root, or missing behind a proxy |
 | Category list empty after a successful test | No categories defined in SABnzbd; the fallback endpoint returned none |
 | Items complete but never import | Category folder outside `complete_dir`, or the completed folder is not mapped |
-| `… which this host cannot read` | The local path does not exist on the Cinephage host — check the mount, not the setting |
+| `… which this host cannot read` | The local path does not exist on the Cinephage host - check the mount, not the setting |
 | `Duplicate download: "<title>" already exists in SABnzbd` | The same release is already queued; the existing download is reused |

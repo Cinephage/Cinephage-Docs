@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="static/img/docs-banner.webp" alt="Cinephage Docs — install, configure and run your media stack" width="100%">
+  <img src="static/img/docs-banner.webp" alt="Cinephage Docs - install, configure and run your media stack" width="100%">
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 
 ## About
 
-This repository is the website and documentation for [Cinephage](https://github.com/Cinephage/Cinephage) — a self-hosted media management platform that brings movies, TV shows, music, live TV and streaming into one application with one database. The root page is the product homepage; the user manual and generated HTTP API reference live on the same site.
+This repository is the website and documentation for [Cinephage](https://github.com/Cinephage/Cinephage) - a self-hosted media management platform that brings movies, TV shows, music, live TV and streaming into one application with one database. The root page is the product homepage; the user manual and generated HTTP API reference live on the same site.
 
 The site is built with [Docusaurus 3](https://docusaurus.io/) and deployed to [Cloudflare Workers](https://workers.cloudflare.com/) on every push to `main`.
 
@@ -25,32 +25,32 @@ The site is built with [Docusaurus 3](https://docusaurus.io/) and deployed to [C
 
 The documentation follows the [Diataxis](https://diataxis.fr/) framework and lives in `docs/`:
 
-- **Getting started** — requirements, Docker and bare-metal installs, first run, adding media and the interface tour
-- **Libraries & content** — movies, TV, music, Discover, smart lists, requests, calendar, activity, unmatched files and existing libraries
-- **Integrations** — indexers, download clients, media servers, subtitles, notifications, metadata, captcha and streaming
-- **Quality & files** — quality profiles, custom formats, scoring, delay profiles, blocklist, naming and file management
-- **Live TV** — portal accounts, channels, EPG, M3U/XMLTV exports and HDHomeRun emulation
-- **System** — settings, users and auth, tasks and logs, backups, performance, migration and troubleshooting
-- **Reference** — environment variables, HTTP API, YAML formats and the database schema
-- **Explanation** — architecture, concepts, search pipeline, quality scoring, workers and design decisions
-- **Help & support** — FAQ, releases, roadmap and getting help
+- **Getting started** - requirements, Docker and bare-metal installs, first run, adding media and the interface tour
+- **Libraries & content** - movies, TV, music, Discover, smart lists, requests, calendar, activity, unmatched files and existing libraries
+- **Integrations** - indexers, download clients, media servers, subtitles, notifications, metadata, captcha and streaming
+- **Quality & files** - quality profiles, custom formats, scoring, delay profiles, blocklist, naming and file management
+- **Live TV** - portal accounts, channels, EPG, M3U/XMLTV exports and HDHomeRun emulation
+- **System** - settings, users and auth, tasks and logs, backups, performance, migration and troubleshooting
+- **Reference** - environment variables, HTTP API, YAML formats and the database schema
+- **Explanation** - architecture, concepts, search pipeline, quality scoring, workers and design decisions
+- **Help & support** - FAQ, releases, roadmap and getting help
 
 `sidebars.ts` is an explicit tree, so a new page needs an entry there to appear in navigation.
 
 ## How it works
 
-- **Auto-deploy** — every push to `main` deploys the site to Cloudflare Workers
-- **Build checks** — GitHub Actions runs `npm run typecheck`, `npm test`, `npm run docs:check` and `npm run build` on pushes and pull requests
-- **API reference** — `npm run build` and `npm start` regenerate the endpoint reference from `static/openapi.json`: every endpoint, schema, auth requirement and example, with the OpenAPI 3.1 document at `/openapi.json`
-- **Source sync** — a scheduled workflow updates the `repos/` submodules, regenerates `static/openapi.json` from the `dev` branch and runs `npm run docs:sync` every 6 hours
-- **Release, changelog and roadmap sync** — `scripts/sync-docs.mjs` rewrites the marker blocks in `docs/support/releases.md`, `changelog.md` and `roadmap.md`, plus the Docker tag rows on the releases page
-- **Drift gate** — `scripts/check-docs.mjs` fails when a page is missing from `sidebars.ts`, a markdown link is dead, an image is missing, frontmatter is invalid, or an env var the app reads is undocumented
+- **Auto-deploy** - every push to `main` deploys the site to Cloudflare Workers
+- **Build checks** - GitHub Actions runs `npm run typecheck`, `npm test`, `npm run docs:check` and `npm run build` on pushes and pull requests
+- **API reference** - `npm run build` and `npm start` regenerate the endpoint reference from `static/openapi.json`: every endpoint, schema, auth requirement and example, with the OpenAPI 3.1 document at `/openapi.json`
+- **Source sync** - a scheduled workflow updates the `repos/` submodules, regenerates `static/openapi.json` from the `dev` branch and runs `npm run docs:sync` every 6 hours
+- **Release, changelog and roadmap sync** - `scripts/sync-docs.mjs` rewrites the marker blocks in `docs/support/releases.md`, `changelog.md` and `roadmap.md`, plus the Docker tag rows on the releases page
+- **Drift gate** - `scripts/check-docs.mjs` fails when a page is missing from `sidebars.ts`, a markdown link is dead, an image is missing, frontmatter is invalid, or an env var the app reads is undocumented
 
 The rest of the prose is hand-written from the application source.
 
 ## Contributing
 
-The easiest way to contribute is to click **"Edit this page"** at the bottom of any page on the [live site](https://docs.cinephage.net) — it opens the file directly in GitHub for editing.
+The easiest way to contribute is to click **"Edit this page"** at the bottom of any page on the [live site](https://docs.cinephage.net) - it opens the file directly in GitHub for editing.
 
 For larger changes, fork the repository, create a branch and submit a pull request. All pull requests are built and verified before merging.
 

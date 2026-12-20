@@ -21,16 +21,16 @@ Being explicit about this saves a wasted afternoon:
 
 | Thing | Carried over? |
 |---|---|
-| Media files and folder layout on disk | Yes — it is the same disk |
+| Media files and folder layout on disk | Yes - it is the same disk |
 | Hardlinks shared with your download folders | Yes, if the container paths are identical |
 | Titles, years, TMDB IDs from folder names | Yes, read during the library scan |
 | `.nfo` and artwork sidecars | Yes, but Cinephage regenerates rather than reads them |
-| Root folders | No — re-add them |
-| Download clients | No — re-enter them |
-| Indexers | No — re-enter them (Cardigann-format YAML definitions are supported) |
-| Quality profiles, custom formats, delay profiles | No — recreate them; the defaults follow the usual TRaSH conventions |
+| Root folders | No - re-add them |
+| Download clients | No - re-enter them |
+| Indexers | No - re-enter them (Cardigann-format YAML definitions are supported) |
+| Quality profiles, custom formats, delay profiles | No - recreate them; the defaults follow the usual TRaSH conventions |
 | Blocklist, history, queue | No |
-| Radarr/Sonarr database, backup zip, API keys | No — nothing reads them |
+| Radarr/Sonarr database, backup zip, API keys | No - nothing reads them |
 
 The `Backup` command in the arr API is accepted for compatibility and reported as completed, but it does
 nothing: Cinephage's own backup needs a passphrase that an automated command cannot supply.
@@ -53,7 +53,7 @@ You will re-enter all of this. Having it written down beats switching between tw
 
 This is the step people skip, and it is the one that decides whether imports are instant or copy
 everything. Mount downloads and media at the **same container paths** the old app used. If Radarr saw
-`/downloads` and `/movies`, give Cinephage `/downloads` and `/movies` too — same paths, same filesystem.
+`/downloads` and `/movies`, give Cinephage `/downloads` and `/movies` too - same paths, same filesystem.
 
 If the paths differ, every import becomes a full copy across filesystems, and an existing library built
 from hardlinks becomes two copies of everything.
@@ -74,11 +74,11 @@ obvious, because every add form defaults to it.
 ### 5. Add download clients and indexers
 
 **Settings → Integrations → Download Clients** and **Indexers**. Use the same category/label the old app
-used if your download client sorts by category — otherwise in-flight torrents stay in the old category
+used if your download client sorts by category - otherwise in-flight torrents stay in the old category
 and Cinephage will not see them until they finish.
 
 Indexer definitions are Cardigann-derived YAML, and the ones shipped with the app are adapted from the
-Prowlarr/Jackett community definitions rather than copied from them — a definition you wrote for Prowlarr
+Prowlarr/Jackett community definitions rather than copied from them - a definition you wrote for Prowlarr
 is close, but expect to adjust fields. Custom definitions go in the `custom/` subfolder of the definitions
 directory that Cinephage already loads: `/config/data/indexers/definitions/custom` in the Docker image,
 `data/indexers/definitions/custom` on bare metal. See
@@ -135,7 +135,7 @@ for each. The toggle above them is marked *WIP* for a reason: this layer exists 
 working, not because Cinephage is trying to be Radarr.
 
 With the toggle off, every route under those prefixes answers `404 Not Found` rather than `403`. That is
-deliberate — an off feature should not advertise itself to a probing client.
+deliberate - an off feature should not advertise itself to a probing client.
 
 ### Authentication
 
@@ -148,7 +148,7 @@ deliberate — an off feature should not advertise itself to a probing client.
 The query-parameter form exists because Seerr/Jellyseerr and autobrr send the key that way. It is not
 accepted on the general API, because a key in a URL ends up in proxy logs and browser history.
 
-`GET /api/radarr/ping` and `GET /api/sonarr/ping` are unauthenticated, matching the real apps — that is
+`GET /api/radarr/ping` and `GET /api/sonarr/ping` are unauthenticated, matching the real apps - that is
 what a client uses to check reachability before it has a key configured.
 
 ### Endpoints
@@ -188,7 +188,7 @@ A client that validates a connection reads this first, so it has to look like wh
  "databaseType":"sqLite","authentication":"forms","runtimeName":"node"}
 ```
 
-`appName` is the honest difference between the two prefixes — Radarr under `/api/radarr`, Sonarr under
+`appName` is the honest difference between the two prefixes - Radarr under `/api/radarr`, Sonarr under
 `/api/sonarr`. Everything else reports Cinephage's actual version and runtime.
 
 ### IDs
@@ -223,8 +223,8 @@ real history (last 200), so a client polling for completion sees a settled statu
 | Seerr / Jellyseerr / Overseerr | Add a Radarr server: URL `http://<host>:3000/api/radarr`, your main API key, and a root folder path that exists in Cinephage |
 | Sonarr-side requests in the same tool | URL `http://<host>:3000/api/sonarr`, same key |
 | autobrr | Radarr/Sonarr connection with the main key; `release/push` accepts the grab |
-| Bazarr | Not applicable — subtitles are built in, see [Subtitles](/integrations/subtitles) |
-| Prowlarr | Not needed — indexers are managed here |
+| Bazarr | Not applicable - subtitles are built in, see [Subtitles](/integrations/subtitles) |
+| Prowlarr | Not needed - indexers are managed here |
 
 If a request fails with "No root folder configured for path: X", the tool is sending a path that is
 not one of your root folders. Fix the path in the tool, not in Cinephage; the compat layer refuses to
@@ -239,5 +239,5 @@ invent one.
 5. Regenerate sidecars if your media server reads them.
 6. Point satellite tools at `/api/radarr` and `/api/sonarr` with the main key.
 7. Leave the old apps installed but stopped for a month.
-8. Keep a configuration export from Cinephage once it is configured — see
+8. Keep a configuration export from Cinephage once it is configured - see
    [Backup and restore](/system/backup-restore).

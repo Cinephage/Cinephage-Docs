@@ -40,7 +40,7 @@ subscription, movie/series/music read endpoints, system status, request creation
 cancellation, their own sessions, language, preferences, avatar, notifications feed, and media-server
 account linking. Reads are GET-only; the only writes allowed are self-scoped (language, preferences,
 own sessions, avatar upload, request creation/cancellation, notification mark-read, media-server linking).
-Writes that belong to library management — auto search, subtitles, edits, job control, imports — stay
+Writes that belong to library management - auto search, subtitles, edits, job control, imports - stay
 admin-only even though the pages that offer them are hidden anyway.
 
 ## Signing in
@@ -92,7 +92,7 @@ edits for those fields.
 
 Sessions are rows in the database, not signed cookies with an embedded payload. A session lasts **7
 days** and its expiry is pushed forward once per day while it is in use. Cookie caching is off, which
-means every request re-reads the session — that is why a ban, a demotion, a password change or
+means every request re-reads the session - that is why a ban, a demotion, a password change or
 "sign out everywhere" takes effect on the next request instead of when the cookie expires.
 
 Each account's page lists its active sessions with the device class (desktop, tablet, phone), marks the
@@ -123,7 +123,7 @@ reason (default "Banned by an administrator"). What happens:
 ### Password reset
 
 Reset links are email, so they need two things: an SMTP server under **Settings → System → General**
-and a base URL — the External URL, or `BETTER_AUTH_URL` / `ORIGIN`. With either missing, the **Forgot
+and a base URL - the External URL, or `BETTER_AUTH_URL` / `ORIGIN`. With either missing, the **Forgot
 password?** link is not rendered at all rather than offering a flow that cannot finish. The reset URL
 is built from that base URL, never from the request's `Host` header, because that header can be forged.
 
@@ -146,7 +146,7 @@ Users upload their own picture under **Profile**; admins do not upload on their 
 | Formats | PNG, JPEG, WebP |
 | Maximum size | 2 MB |
 | Storage | `data/avatars/` |
-| Visible to | Everyone — avatars render in shared UI |
+| Visible to | Everyone - avatars render in shared UI |
 
 Images are served through `/api/user/avatar/<userId>`, which any signed-in account can read. Where the
 caller has a media-server link, that server's picture is used instead, proxied through
@@ -193,7 +193,7 @@ Three kinds of key exist, all managed by the same key store:
 
 | Key | Scope | Used by |
 |---|---|---|
-| Main API Key | `default: ['*']` — everything | Scripts, satellite apps, the arr-compatible layer |
+| Main API Key | `default: ['*']` - everything | Scripts, satellite apps, the arr-compatible layer |
 | Media Streaming API Key | `livetv`, `streaming` | `.strm` files, M3U/XMLTV exports, HDHomeRun lineups, media servers |
 | Calendar Feed | `calendar: read` | A per-account iCalendar subscription; created on first use |
 
@@ -210,7 +210,7 @@ Some behaviour worth knowing before you hand a key out:
 - A **streaming** key cannot authenticate the general API. The app verifies that the presented key has
   `default: ['*']` before bridging it to a session; a streaming key is refused even for its owner, and
   refused on the auth surface outright.
-- A **main** key is refused by the HDHomeRun tuner endpoints, which only accept streaming-scoped keys —
+- A **main** key is refused by the HDHomeRun tuner endpoints, which only accept streaming-scoped keys -
   those URLs end up in player configuration and logs.
 - Regenerating a key destroys the old one immediately. `.strm` files and playlists keep the old value
   until you run **Update .strm URLs**, and satellite apps need the new key pasted in.
