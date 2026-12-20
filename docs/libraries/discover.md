@@ -13,7 +13,7 @@ Discover is the catalogue: TMDB for movies and TV, Deezer charts for music. It i
 
 Discover is not a search across your library. The search box on a library page filters the rows you already have by title; Discover searches upstream catalogues and knows nothing about your files except which titles are already in the library.
 
-The practical consequence: if a title is in your library and you want to find it, use the library search. If you want to find something to add — or see whether the thing you are about to add already exists — use Discover.
+The practical consequence: if a title is in your library and you want to find it, use the library search. If you want to find something to add - or see whether the thing you are about to add already exists - use Discover.
 
 ## The default view
 
@@ -31,7 +31,7 @@ Any filter takes you out of the curated view and into the grid. The **Hide items
 
 ## Tabs
 
-The type switch has four values: **All**, **Movies**, **TV Shows**, **Music**. All and Music pick their own sourcing — All mixes TMDB movies and TV, Music is Deezer with MusicBrainz as the search fallback.
+The type switch has four values: **All**, **Movies**, **TV Shows**, **Music**. All and Music pick their own sourcing - All mixes TMDB movies and TV, Music is Deezer with MusicBrainz as the search fallback.
 
 ## Filters
 
@@ -47,7 +47,7 @@ Filters live in a panel on the left (a drawer on mobile). The panel has four gro
 Every applied filter appears as a chip above the grid, and each chip can be removed on its own. The whole state is in the URL, which is why filtering survives a back-button press and why a filtered view can be bookmarked.
 
 :::note
-Content Rating is a movie concept. The panel says so, and the filter is not applied on the TV tab — an empty TV grid with a rating filter set is a filter that never ran, not a filter that matched nothing.
+Content Rating is a movie concept. The panel says so, and the filter is not applied on the TV tab - an empty TV grid with a rating filter set is a filter that never ran, not a filter that matched nothing.
 :::
 
 ### Watch Providers
@@ -66,7 +66,7 @@ The useful pattern before adding something obscure: check **Where to Watch** fir
 
 The search field on Discover searches the catalogue in the scope of the active type tab: with **All** selected it queries TMDB's multi search and returns movies, TV shows and music together (music joins for queries of three characters or more), while the **Movies**, **TV Shows** and **Music** tabs narrow it to that kind alone. The result count is for the term.
 
-Results are paged. Filters stay in the URL while you search but do not narrow the results — only the type tab and **Hide items in library** apply. Clear the search to get the filtered grid back, which is the normal way to answer "is there a 1990s French crime film I have not got": search broad, then filter.
+Results are paged. Filters stay in the URL while you search but do not narrow the results - only the type tab and **Hide items in library** apply. Clear the search to get the filtered grid back, which is the normal way to answer "is there a 1990s French crime film I have not got": search broad, then filter.
 
 The search is not the same as the global search in the application header. That one looks across pages, your library and TMDB together, and is a navigation tool; Discover search is a catalogue query with results you can act on.
 
@@ -85,7 +85,7 @@ Availability is checked per title when the page renders, so a stale tab can show
 
 ## Sorting and library awareness
 
-Sort applies to the grid, not the curated rows: **Most Popular**, **Highest Rated**, **Newest Releases** and **Highest Revenue**, the last being movie-only. TV has no revenue sort because TMDB does not report it, and music has no sort at all — the chart order is the order.
+Sort applies to the grid, not the curated rows: **Most Popular**, **Highest Rated**, **Newest Releases** and **Highest Revenue**, the last being movie-only. TV has no revenue sort because TMDB does not report it, and music has no sort at all - the chart order is the order.
 
 **Hide items in library** is the other half of library awareness. It is a display toggle with a real use: with it on, a filtered view of "everything from the 90s I do not own" stays a list of things to add rather than a list you have to scan yourself.
 
@@ -95,7 +95,7 @@ Two paths, both ending in the same add dialog described in [Movies](/libraries/m
 
 **Single title.** Open the title, choose **Add to Library**, set root folder, quality profile, monitoring scope and the rest, then confirm. The secondary button, **Add + Manual Search**, adds without searching.
 
-**Batch.** Turn on selection mode (**Select multiple to add at once**), tick titles, then **Add N to Library** (the button reads the number, e.g. **Add 4 to Library**). The batch dialog applies shared options — root folder, quality profile, monitored, monitor scope and series type for the TV titles, season folders, search immediately, subtitle downloads — and then adds each title in turn with per-item progress. Titles already in the library are reported as skipped rather than duplicated, and the toast reports both the added and the skipped count. A batch where nothing was new says so instead of claiming success.
+**Batch.** Turn on selection mode (**Select multiple to add at once**), tick titles, then **Add N to Library** (the button reads the number, e.g. **Add 4 to Library**). The batch dialog applies shared options - root folder, quality profile, monitored, monitor scope and series type for the TV titles, season folders, search immediately, subtitle downloads - and then adds each title in turn with per-item progress. Titles already in the library are reported as skipped rather than duplicated, and the toast reports both the added and the skipped count. A batch where nothing was new says so instead of claiming success.
 
 :::tip
 Leaving **Search immediately** off for a batch and letting the Missing Content Search task find them is gentler on indexers and on rate limits, and produces one predictable Activity burst instead of a dozen concurrent searches.
@@ -109,7 +109,7 @@ Discover adds the title, not the file. If you want to choose the release, add th
 
 The music tab is different in two ways worth knowing:
 
-- **Browsing** is Deezer charts — albums, artists and tracks — because Deezer answers in a few hundred milliseconds where MusicBrainz is gated to roughly one request per second.
+- **Browsing** is Deezer charts - albums, artists and tracks - because Deezer answers in a few hundred milliseconds where MusicBrainz is gated to roughly one request per second.
 - **Searching** tries Deezer first and falls back to MusicBrainz. Rows from Deezer carry no MusicBrainz id and resolve one when you open them.
 
 Adding an album from Discover stores the MusicBrainz release group, so the library row is the same row you would get from **Add music** or from a smart list. Once it is in the library, all metadata and monitoring behaviour is the library's, not Deezer's.
@@ -121,7 +121,7 @@ Adding an album from Discover stores the MusicBrainz release group, so the libra
 | Symptom | Cause |
 |---|---|
 | "Configure your TMDB API key to browse and discover movies and TV shows." | No TMDB key: set one under **Settings → System → Metadata Providers** |
-| Grid empty with filters set | Filters exclude everything — clear them with the chip row |
+| Grid empty with filters set | Filters exclude everything - clear them with the chip row |
 | Everything shows as already in library | **Hide items in library** is on |
 | Music tab empty | Deezer returned nothing for the selected chart genre |
 | Providers list empty for a title | The title has no offers in the configured region |

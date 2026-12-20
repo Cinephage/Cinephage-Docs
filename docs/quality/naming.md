@@ -6,7 +6,7 @@ description: "File and folder naming schemes in Cinephage: defaults, tokens, pre
 # Naming
 
 Naming decides what an imported file is called and where it sits under its root folder. It runs on
-every import — automatic or manual — and it can be re-run over the existing library when you change
+every import - automatic or manual - and it can be re-run over the existing library when you change
 your mind.
 
 Everything on this page lives under **Settings → Library & Storage → Naming**.
@@ -57,7 +57,7 @@ only reason the two ID settings exist.
 
 Tokens are the `{...}` placeholders. They fall into categories: movie, collection, series, episode,
 quality, video, audio, release, and conditional patterns. The full table, with descriptions, is in
-[the token reference](/reference/yaml/naming-tokens) — it is long and worth reading there rather
+[the token reference](/reference/yaml/naming-tokens) - it is long and worth reading there rather
 than here.
 
 Three things about tokens are worth knowing before you edit a format:
@@ -67,7 +67,7 @@ Three things about tokens are worth knowing before you edit a format:
 - **Conditional patterns** include a segment only when the token has a value. `{[{HDR}]}` produces
   `[DV]` for a Dolby Vision release and nothing at all for an SDR one, brackets included.
   `{prefix{Token}suffix}` is the general form, and `{edition-{Edition}}` is the common special case.
-- **Tokens are sanitised.** Illegal characters — including `/`, `<`, `>`, `|`, `?`, `*` — are
+- **Tokens are sanitised.** Illegal characters - including `/`, `<`, `>`, `|`, `?`, `*` - are
   stripped from token values, so a title can never inject a path separator. A segment that renders
   to nothing, or to `.`/`..`, is dropped rather than written.
 
@@ -104,9 +104,9 @@ rename job runs, which is exactly what the rename review page is for.
 
 The page opens with three dropdowns that together describe a scheme:
 
-- **Server Preset** — Plex, Jellyfin, Emby and similar targets.
-- **Naming Style** — the shape of the name.
-- **Detail Level** — how much quality, media-info and group detail is appended.
+- **Server Preset** - Plex, Jellyfin, Emby and similar targets.
+- **Naming Style** - the shape of the name.
+- **Detail Level** - how much quality, media-info and group detail is appended.
 
 Choosing any of them rewrites the draft formats; it does not save. The card below the dropdowns
 shows the **Current Saved Setup**, so you can always see what is actually in force versus what you
@@ -159,7 +159,7 @@ Two behaviours worth knowing while the page is open:
 - Renaming only touches paths. Files that are correctly named are left alone, so running the plan
   twice is harmless.
 - **Reorganize Folders**, next to the tabs, renames the top-level movie or series folder for each
-  selected **Will Change** row using the saved folder formats — separate from renaming the files
+  selected **Will Change** row using the saved folder formats - separate from renaming the files
   themselves. It updates the stored path, moves the folder on disk with its companion files, and
   refuses an item tracked at the root folder level. Like renaming, it is paused during a library
   scan.

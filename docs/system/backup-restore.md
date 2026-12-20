@@ -62,7 +62,7 @@ need a database backup *and* the same `BETTER_AUTH_SECRET`.
 5. Confirm. The dialog states how many sections will be applied and that the action cannot be undone.
 
 Restore is a merge, not a replace: rows are upserted by primary key. Anything in the current instance
-that is not in the backup file stays where it is. That is usually what you want — restoring indexers
+that is not in the backup file stays where it is. That is usually what you want - restoring indexers
 onto a working install should not delete the download clients.
 
 Two things to expect afterwards:
@@ -100,8 +100,8 @@ the file and reports an error rather than leaving a corrupt backup behind.
 ### Pre-update backups
 
 Always on, not configurable. Before any pending schema migration is applied, the app writes a
-snapshot to `data/backups/pre-update/` and keeps the last **5**. Database initialization — including
-migrations and this snapshot — runs lazily on the first HTTP request after the process starts, not at
+snapshot to `data/backups/pre-update/` and keeps the last **5**. Database initialization - including
+migrations and this snapshot - runs lazily on the first HTTP request after the process starts, not at
 process boot, so the snapshot is taken then. Only existing databases with pending migrations get one;
 a fresh install has nothing to migrate. The filename carries the app version and the schema version
 (the schema version before the migration), so you can tell exactly which build a file belongs to:
@@ -156,7 +156,7 @@ docker exec -t <container> sqlite3 /config/data/cinephage.db \
   ".backup '/config/data/manual-$(date +%F).db'"
 ```
 
-If the image has no `sqlite3` binary, stop the app and copy the files together — `cinephage.db` **and**
+If the image has no `sqlite3` binary, stop the app and copy the files together - `cinephage.db` **and**
 `cinephage.db-wal`, if present:
 
 ```bash
@@ -175,7 +175,7 @@ still in the WAL are missing from the copy, and the copy looks fine until you re
 | Media files, `.strm` files | Your media folders | Your normal file backup |
 | `.env` / compose file | The host | Version control or a copy off-box |
 | `BETTER_AUTH_SECRET`, `ENCRYPTION_MASTER_KEY` | The host environment | A password manager; without it a database backup is only partly useful |
-| Poster cache, extracted usenet cache | `data/cache`, streaming cache | Nothing to do — both rebuild |
+| Poster cache, extracted usenet cache | `data/cache`, streaming cache | Nothing to do - both rebuild |
 
 ## A restore plan worth writing down
 

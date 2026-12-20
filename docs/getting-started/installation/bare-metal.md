@@ -71,7 +71,7 @@ Open `http://localhost:3000` and complete the wizard described in
 
 :::tip
 `npm run dev` starts Vite in development mode on port 5173 with hot reload. It is for working on the
-code, not for running a library — background workers, scheduler timings and error handling differ
+code, not for running a library - background workers, scheduler timings and error handling differ
 from a production build.
 :::
 
@@ -100,7 +100,7 @@ Note that the app resolves the database as `AUTH_DATABASE_URL`, then `DATABASE_U
 
 The database holds session tokens and password hashes. Cinephage applies mode `0600` to the database
 and its WAL companions every time it opens them, so backups taken with `cp` inherit sane
-permissions — but the parent directory should still not be world-readable.
+permissions - but the parent directory should still not be world-readable.
 
 ## systemd unit
 
@@ -151,7 +151,7 @@ Adjust `User`, `WorkingDirectory` and the node path. If you move `DATA_DIR`, add
 :::warning
 Starting `build/index.js` directly skips `server.js`. The app still runs, but `.env` is not read
 (use `EnvironmentFile`), `BODY_SIZE_LIMIT` stays at the adapter default and the keep-alive timeout
-drops to 5 seconds — which shows up as intermittent 502s behind nginx or Traefik.
+drops to 5 seconds - which shows up as intermittent 502s behind nginx or Traefik.
 :::
 
 ## Reverse proxy
@@ -204,6 +204,6 @@ version starts; see [Updating](/getting-started/installation/updating).
 | Symptom | Cause |
 |---|---|
 | `node-gyp` errors about Python or a C++ compiler | Build tools missing; install `python3`, `make`, `g++` |
-| `Cannot find module 'better-sqlite3'` after an update | `npm ci` was skipped, or the module was built for a different Node major version — reinstall dependencies |
+| `Cannot find module 'better-sqlite3'` after an update | `npm ci` was skipped, or the module was built for a different Node major version - reinstall dependencies |
 | Build killed with an out-of-memory error | The build needs several GB of heap; add swap or build on another host |
 | App starts, then the wizard never loads | Check `journalctl -u cinephage`; a missing `BETTER_AUTH_SECRET` throws at startup |

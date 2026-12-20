@@ -11,32 +11,32 @@ GitHub release feed by `npm run docs:sync` (refreshed every 6 hours), so no rele
 edit.
 
 {/* sync:changelog:start */}
-## v0.18.4 — 5 December 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.4)
+## v0.18.4 - 5 December 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.4)
 
 **Bug Fixes**
 
 - **deps:** lift minimatch and cross-spawn past their advisories
 
-## v0.18.3 — 5 December 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.3)
+## v0.18.3 - 5 December 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.3)
 
 **Bug Fixes**
 
 - **deps:** ship fast-xml-parser 5.12.1 to close CVE-2026-141469
 
-## v0.18.2 — 26 November 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.2)
+## v0.18.2 - 26 November 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.2)
 
 **Bug Fixes**
 
 - **deps:** ship patched sveltekit, zod, fast-xml-parser and adapter-node
 
-## v0.18.1 — 3 November 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.1)
+## v0.18.1 - 3 November 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.1)
 
 **Features**
 
 - **ci:** allow manually triggering Docker Build for a stable release tag
 - **docker:** add admin password reset script to the docker image
 
-## v0.18.0 — 2 November 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.0)
+## v0.18.0 - 2 November 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.0)
 
 - feat(deps)!: migrate to SvelteKit 3 + adapter-node 6
 
@@ -75,9 +75,9 @@ edit.
 
 **BREAKING CHANGES**
 
-_…and 391 more changes — see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.0)._
+_…and 391 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.0)._
 
-## v0.17.0 — 10 September 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.17.0)
+## v0.17.0 - 10 September 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.17.0)
 
 **Bug Fixes**
 
@@ -111,27 +111,27 @@ _…and 391 more changes — see the [GitHub release](https://github.com/Cinepha
 
 **Performance Improvements**
 
-_…and 132 more changes — see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.17.0)._
+_…and 132 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.17.0)._
 
-## v0.16.0 — 8 August 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.16.0)
+## v0.16.0 - 8 August 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.16.0)
 
 **Features**
 
 - **unraid:** add ca_profile.xml at repo root for CA submission
 
-## v0.15.1 — 8 August 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.15.1)
+## v0.15.1 - 8 August 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.15.1)
 
 **Bug Fixes**
 
 - **license:** restore canonical GPL-3.0 text for GitHub/Unraid CA detection
 
-## v0.15.0 — 3 August 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.15.0)
+## v0.15.0 - 3 August 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.15.0)
 
 **Features**
 
 - add Russian (ru) localization ([#472](https://github.com/MoldyTaint/Cinephage/issues/472))
 
-## v0.14.2 — 31 July 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.14.2)
+## v0.14.2 - 31 July 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.14.2)
 
 **Bug Fixes**
 
@@ -139,13 +139,13 @@ _…and 132 more changes — see the [GitHub release](https://github.com/Cinepha
 - **renovate:** move schedule to packageRules so dashboard is created immediately
 - revert baseBranches to baseBranchPatterns (correct Renovate v42+ key)
 
-## v0.14.1 — 31 July 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.14.1)
+## v0.14.1 - 31 July 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.14.1)
 
 **Bug Fixes**
 
 - **renovate:** move schedule to packageRules so dashboard is created immediately
 
-## v0.14.0 — 30 July 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.14.0)
+## v0.14.0 - 30 July 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.14.0)
 
 **Bug Fixes**
 
@@ -179,9 +179,9 @@ _…and 132 more changes — see the [GitHub release](https://github.com/Cinepha
 
 **Reverts**
 
-_…and 239 more changes — see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.14.0)._
+_…and 239 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.14.0)._
 
-## v0.13.0 — 29 June 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.13.0)
+## v0.13.0 - 29 June 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.13.0)
 
 **Bug Fixes**
 
@@ -214,9 +214,9 @@ _…and 239 more changes — see the [GitHub release](https://github.com/Cinepha
 - **profiles:** add prevent resolution downgrades option, closes [hi#scoring](https://github.com/hi/issues/scoring)
 - **ui:** add Discord/GitHub links to logged in footer menu
 
-_…and 2 more changes — see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.13.0)._
+_…and 2 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.13.0)._
 
-## v0.12.0 — 23 June 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.12.0)
+## v0.12.0 - 23 June 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.12.0)
 
 **Bug Fixes**
 
@@ -248,9 +248,9 @@ _…and 2 more changes — see the [GitHub release](https://github.com/Cinephage
 
 **Features**
 
-_…and 73 more changes — see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.12.0)._
+_…and 73 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.12.0)._
 
-## v0.11.0 — 29 May 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.11.0)
+## v0.11.0 - 29 May 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.11.0)
 
 **Bug Fixes**
 
@@ -262,7 +262,7 @@ _…and 73 more changes — see the [GitHub release](https://github.com/Cinephag
 - align metadata refresh task ID to kebab-case
 - auto-blocklist releases when downloads stall due to no seeders
 - avoid doubling category info in compact status labels
-- build errors from API migration — ApiError export, cancelEpgSync rename, data reactivity, [@const](https://github.com/const) placement
+- build errors from API migration - ApiError export, cancelEpgSync rename, data reactivity, [@const](https://github.com/const) placement
 - calendar page error handling, validation, race conditions, and locale
 - **ci:** formatting fix
 - clear in-flight settings promise on TMDB cache invalidation
@@ -284,9 +284,9 @@ _…and 73 more changes — see the [GitHub release](https://github.com/Cinephag
 
 **Performance Improvements**
 
-_…and 87 more changes — see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.11.0)._
+_…and 87 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.11.0)._
 
-## v0.10.0 — 28 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.10.0)
+## v0.10.0 - 28 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.10.0)
 
 **Bug Fixes**
 
@@ -305,13 +305,13 @@ _…and 87 more changes — see the [GitHub release](https://github.com/Cinephag
 - add TMDB now_playing and upcoming endpoints with caching
 - extend metadata refresh to process all movies and series with release dates
 
-## v0.9.1 — 28 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.9.1)
+## v0.9.1 - 28 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.9.1)
 
 **Bug Fixes**
 
 - resolve typecheck, lint, and test issues
 
-## v0.9.0 — 28 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.9.0)
+## v0.9.0 - 28 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.9.0)
 
 **Features**
 
@@ -319,19 +319,19 @@ _…and 87 more changes — see the [GitHub release](https://github.com/Cinephag
 - add metadata refresh task and improve TMDB caching
 - update movie APIs for collection support
 
-## v0.8.2 — 27 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.8.2)
+## v0.8.2 - 27 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.8.2)
 
 **Bug Fixes**
 
 - send short commit SHA to Cinephage API in release workflow
 
-## v0.8.1 — 27 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.8.1)
+## v0.8.1 - 27 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.8.1)
 
 **Bug Fixes**
 
 - remove Discord notification from release workflow
 
-## v0.8.0 — 27 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.8.0)
+## v0.8.0 - 27 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.8.0)
 
 **Bug Fixes**
 
@@ -357,32 +357,32 @@ _…and 87 more changes — see the [GitHub release](https://github.com/Cinephag
 - wire Cinephage IPTV into account modal, table, and page
 - wire Cinephage IPTV into provider factory, account manager, API schemas, and provider defs
 
-## v0.7.4 — 26 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.4)
+## v0.7.4 - 26 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.4)
 
 **Bug Fixes**
 
 - improve publish-release error diagnostics
 
-## v0.7.3 — 26 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.3)
+## v0.7.3 - 26 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.3)
 
 **Bug Fixes**
 
 - correct publish-release API key header name
 
-## v0.7.2 — 26 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.2)
+## v0.7.2 - 26 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.2)
 
 **Bug Fixes**
 
 - dispatch downstream workflows from release-please, add workflow_dispatch triggers
 - use dev ref for workflow_dispatch calls
 
-## v0.7.1 — 26 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.1)
+## v0.7.1 - 26 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.1)
 
 **Bug Fixes**
 
 - switch publish and discord workflows from release event to tag push
 
-## v0.7.0 — 26 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.0)
+## v0.7.0 - 26 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.0)
 
 **⚠ BREAKING CHANGES**
 
@@ -429,15 +429,15 @@ _…and 87 more changes — see the [GitHub release](https://github.com/Cinephag
 
 **Miscellaneous**
 
-_…and 351 more changes — see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.0)._
+_…and 351 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.7.0)._
 
-## v0.6.1 — 26 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.6.1)
+## v0.6.1 - 26 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.6.1)
 
 **Bug Fixes**
 
 - bump postcss and uuid to resolve security vulnerabilities
 
-## v0.6.0 — 25 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.6.0)
+## v0.6.0 - 25 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.6.0)
 
 **Features**
 
@@ -446,8 +446,8 @@ _…and 351 more changes — see the [GitHub release](https://github.com/Cinepha
 **Bug Fixes**
 
 - add seeding limit checks for Transmission and Deluge
-- address date parser edge cases — bare Z handling, test fixes, coverage
-- address date parser edge cases — bare Z handling, test fixes, coverage
+- address date parser edge cases - bare Z handling, test fixes, coverage
+- address date parser edge cases - bare Z handling, test fixes, coverage
 - **ci:** add gate job matching branch protection required check
 - Replace GO style date parser with a working one
 - Replace GO style date parser with a working one
@@ -470,7 +470,7 @@ _…and 351 more changes — see the [GitHub release](https://github.com/Cinepha
 
 - remove .vscode directory and add to .gitignore
 
-## v0.5.0 — 21 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.5.0)
+## v0.5.0 - 21 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.5.0)
 
 **� BREAKING CHANGES**
 
@@ -515,9 +515,9 @@ _…and 351 more changes — see the [GitHub release](https://github.com/Cinepha
 
 **Miscellaneous**
 
-_…and 364 more changes — see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.5.0)._
+_…and 364 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.5.0)._
 
-## v0.4.0 — 21 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.4.0)
+## v0.4.0 - 21 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.4.0)
 
 **0.4.0 (2026-04-21)**
 
@@ -531,7 +531,7 @@ _…and 364 more changes — see the [GitHub release](https://github.com/Cinepha
 - Resolve release workflow issues and backfill changelog
 - Fix commit detection in auto-release workflow
 
-## v0.3.0 — 21 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.3.0)
+## v0.3.0 - 21 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.3.0)
 
 **0.2.1 (2026-04-19)**
 
@@ -541,10 +541,10 @@ _…and 364 more changes — see the [GitHub release](https://github.com/Cinepha
 
 **Bug Fixes**
 
-- Fix Transmission seed ration and time settings not set correctly (#290) — by Tamás Nagy
+- Fix Transmission seed ration and time settings not set correctly (#290) - by Tamás Nagy
 - Correct git-cliff template variable (timestamp not date)
 
-## v0.2.1 — 19 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.2.1)
+## v0.2.1 - 19 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.2.1)
 
 **0.2.1 (2026-04-19)**
 
@@ -633,25 +633,25 @@ _…and 364 more changes — see the [GitHub release](https://github.com/Cinepha
 
 **Security**
 
-_…and 681 more changes — see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.2.1)._
+_…and 681 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.2.1)._
 
-## v0.2.0 — 17 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.2.0)
+## v0.2.0 - 17 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.2.0)
 
 **Full Changelog**: https://github.com/MoldyTaint/Cinephage/compare/v0.1.3...v0.2.0
 
-## v0.1.3 — 16 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.1.3)
+## v0.1.3 - 16 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.1.3)
 
 **Full Changelog**: https://github.com/MoldyTaint/Cinephage/compare/v0.1.2...v0.1.3
 
-## v0.1.2 — 15 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.1.2)
+## v0.1.2 - 15 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.1.2)
 
 **Full Changelog**: https://github.com/MoldyTaint/Cinephage/compare/v0.1.1...v0.1.2
 
-## v0.1.1 — 15 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.1.1)
+## v0.1.1 - 15 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.1.1)
 
 **Full Changelog**: https://github.com/MoldyTaint/Cinephage/compare/v0.1.0...v0.1.1
 
-## v0.1.0 — 15 April 2026 — [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.1.0)
+## v0.1.0 - 15 April 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.1.0)
 
 **What's Changed**
 **Features**
@@ -686,5 +686,5 @@ _…and 681 more changes — see the [GitHub release](https://github.com/Cinepha
 **New Contributors**
 
 **Full Changelog**: https://github.com/MoldyTaint/Cinephage/commits/v0.1.0
-_…and 124 more changes — see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.1.0)._
+_…and 124 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.1.0)._
 {/* sync:changelog:end */}

@@ -73,7 +73,7 @@ Import is separate from download on purpose. A completed download that cannot be
 
 ## Quality profile
 
-A quality profile — `scoring_profiles` in the database, "Profiles" under **Settings → Library & Storage → Quality Settings** — is the policy that turns a release into a score and a decision. It carries `upgradesAllowed`, `minScore`, `minScoreIncrement`, `upgradeUntilScore`, `preventDowngrades`, resolution bounds, allowed sources and protocols, size limits, and a map of format IDs to points.
+A quality profile - `scoring_profiles` in the database, "Profiles" under **Settings → Library & Storage → Quality Settings** - is the policy that turns a release into a score and a decision. It carries `upgradesAllowed`, `minScore`, `minScoreIncrement`, `upgradeUntilScore`, `preventDowngrades`, resolution bounds, allowed sources and protocols, size limits, and a map of format IDs to points.
 
 Five profiles ship built in: Quality, Balanced, Compact, Anime and Streamer. They are seeded on first start and marked `is_built_in`. See [Quality profiles](/quality/quality-profiles) and [Scoring](/quality/scoring).
 
@@ -130,7 +130,7 @@ In the library, a streaming item is a `.strm` file pointing at a Cinephage URL. 
 
 ## Related terms
 
-- **Blocklist** — releases that must not be grabbed again, with a reason and an expiry. Stored in `blocklist`.
-- **Delay profile** — a hold period before an automatic grab, so a better release can arrive first. Stored in `delay_profiles`, queued in `pending_releases`.
-- **Task** — a scheduled or manual unit of work with its own history. See [Workers and tasks](/explanation/workers-and-tasks).
-- **History** — `download_history` is the durable record of completed, failed and rejected downloads; `monitoring_history` is the per-item result of a monitoring search.
+- **Blocklist** - releases that must not be grabbed again, with a reason and an expiry. Stored in `blocklist`.
+- **Delay profile** - a hold period before an automatic grab, so a better release can arrive first. Stored in `delay_profiles`, queued in `pending_releases`.
+- **Task** - a scheduled or manual unit of work with its own history. See [Workers and tasks](/explanation/workers-and-tasks).
+- **History** - `download_history` is the durable record of completed, failed and rejected downloads; `monitoring_history` is the per-item result of a monitoring search.

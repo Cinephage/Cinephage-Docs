@@ -16,8 +16,8 @@ requests instead.
 
 Three things must exist, or the add dialog stops you:
 
-- A **root folder** for the media type — otherwise the dialog shows **No root folders configured**.
-- A **TMDB API key** — without it, search returns nothing and adding fails.
+- A **root folder** for the media type - otherwise the dialog shows **No root folders configured**.
+- A **TMDB API key** - without it, search returns nothing and adding fails.
 - For automatic downloads, at least one **indexer** and one **download client**.
 
 ## Add a movie
@@ -33,7 +33,7 @@ Three things must exist, or the add dialog stops you:
    | **Root Folder** | Where the file goes. Only folders of the matching media type are offered. |
    | **Quality Profile** | Which releases are acceptable and when an upgrade stops (the cutoff). |
    | **Search immediately** | Run a search as soon as the title is added. Off means it waits for the next scheduled search or a manual one. |
-   | **Minimum availability** | **Announced**, **In Theaters** or **Released** — the release state at which searching starts. |
+   | **Minimum availability** | **Announced**, **In Theaters** or **Released** - the release state at which searching starts. |
    | **Availability Delay** | Days to wait after release before searching. 0–365. |
    | **Monitored** | Monitored titles are searched and upgraded; unmonitored titles are listed but never fetched. |
    | **Desired Qualities** | Optional multi-quality targets, when the profile allows more than one. |
@@ -44,7 +44,7 @@ Three things must exist, or the add dialog stops you:
 
 :::tip
 Leave **Search immediately** on for a title you want now, and off when you are adding a large batch of
-unreleased films — otherwise every add spends indexer queries on releases that do not exist yet.
+unreleased films - otherwise every add spends indexer queries on releases that do not exist yet.
 :::
 
 ## Add a TV series
@@ -65,11 +65,11 @@ The dialog is the same until the TV-specific options:
    | **Last Season** | The most recent season only |
    | **Recent** | Episodes aired recently |
    | **Pilot** | The first episode only |
-   | **None** | Nothing — the series is a placeholder |
+   | **None** | Nothing - the series is a placeholder |
 
 4. Set **Monitor new items** to **All** or **None**. This decides what happens to episodes that air
    after the series is added; with **None**, a currently airing show stops growing.
-5. Optionally enable **Monitor specials**, and set **Series type** — **Standard**
+5. Optionally enable **Monitor specials**, and set **Series type** - **Standard**
    (season/episode numbering), **Anime** (absolute numbering) or **Daily** (date-based).
 6. Season selection lets you pick individual seasons; the dialog shows a **Monitoring Preview** with
    the episode count it will monitor.
@@ -125,7 +125,7 @@ Import**; see [Import existing files](/libraries/import-existing).
 | Symptom | Check first |
 |---|---|
 | Search returns no results | Indexers configured and enabled? The indexer's test button in Settings → Integrations → Indexers. |
-| Results found, nothing grabbed | Quality profile and custom format scores — every release may be rejected. **Activity → Searches** lists the rejections. |
+| Results found, nothing grabbed | Quality profile and custom format scores - every release may be rejected. **Activity → Searches** lists the rejections. |
 | Grabbed, never progresses | Download client connection and its category/save path. |
 | Downloaded, never imports | Path mismatch between the client and Cinephage, or a root folder the process cannot write to. |
 | Imported to the wrong place | The item's root folder on its detail page, and the library's default root folder. |

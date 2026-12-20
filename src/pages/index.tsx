@@ -117,7 +117,7 @@ const SHOWCASES: {
 			'History and files per item, not a global log'
 		],
 		image: '/img/screens/movie-detail.webp',
-		windowTitle: 'Cinephage — The Matrix',
+		windowTitle: 'Cinephage - The Matrix',
 		alt: 'Movie detail page with monitoring, quality, cast and where to watch',
 		links: [
 			{ label: 'Movies guide', to: '/libraries/movies' },
@@ -134,7 +134,7 @@ const SHOWCASES: {
 			'Import from disk with the same matching pipeline'
 		],
 		image: '/img/screens/music.webp',
-		windowTitle: 'Cinephage — Music',
+		windowTitle: 'Cinephage - Music',
 		alt: 'Music library artist grid with completeness badges',
 		links: [
 			{ label: 'Music guide', to: '/libraries/music' },
@@ -151,7 +151,7 @@ const SHOWCASES: {
 			'Smart lists that add to the library on a schedule'
 		],
 		image: '/img/screens/discover.webp',
-		windowTitle: 'Cinephage — Discover',
+		windowTitle: 'Cinephage - Discover',
 		alt: 'Discover catalogue with a poster grid across movies, TV and music',
 		links: [
 			{ label: 'Discover guide', to: '/libraries/discover' },
@@ -224,7 +224,7 @@ export default function Home(): ReactNode {
 							</h1>
 							<p className="cp-home__lead">
 								Cinephage manages movies, TV, music and Live TV from a single container: one SQLite
-								database, one indexer list, one set of quality rules — and one documented HTTP API.
+								database, one indexer list, one set of quality rules - and one documented HTTP API.
 							</p>
 							<div className="cp-home__actions">
 								<Link className="cp-home__btn cp-home__btn--primary" to="/getting-started/installation/docker">
@@ -246,7 +246,7 @@ export default function Home(): ReactNode {
 						<div className="cp-home__preview">
 							<Window
 								src="/img/screens/dashboard.webp"
-								title="Cinephage — Dashboard"
+								title="Cinephage - Dashboard"
 								alt="Cinephage dashboard with library totals, quick actions, recently added media and recent history"
 								width={1600}
 								height={1000}

@@ -10,11 +10,11 @@ creates the administrator account; everything else is configured afterwards in t
 
 ## The setup wizard
 
-### Step 1 — Welcome
+### Step 1 - Welcome
 
 The first screen explains that an admin account is needed. Select **Get Started**.
 
-### Step 2 — Create Admin Account
+### Step 2 - Create Admin Account
 
 | Field | Rules |
 |---|---|
@@ -24,7 +24,7 @@ The first screen explains that an admin account is needed. Select **Get Started*
 | **Confirm Password** | Must match. |
 
 The username is lowercased when saved, so `Admin` and `admin` are the same account. A handful of
-names are refused because they collide with application routes or system identities — `api`, `auth`,
+names are refused because they collide with application routes or system identities - `api`, `auth`,
 `login`, `logout`, `signin`, `signout`, `signup`, `register`, `root`, `setup`, `system`, `profile`
 and `user`.
 
@@ -34,16 +34,16 @@ When you select **Create Account**:
 2. Two API keys are generated for it automatically: a **Main API Key** and a **Media Streaming API
    Key**. The Main key has full API access; the Media Streaming key is scoped to Live TV and
    streaming endpoints for media servers and `.strm` playback. The per-account calendar feed has its
-   own separately scoped key. If key creation fails, the wizard still completes and warns you — the
+   own separately scoped key. If key creation fails, the wizard still completes and warns you - the
    keys can be generated later in **Settings → System → General**.
 3. Setup is marked complete once a user exists, so the redirect to `/setup` stops.
 
-### Step 3 — Setup Complete
+### Step 3 - Setup Complete
 
 The confirmation screen appears, and after two seconds you land on the dashboard.
 
 :::note
-There is no login screen at this point — the wizard signs you in. From now on, `/login` asks for the
+There is no login screen at this point - the wizard signs you in. From now on, `/login` asks for the
 username and password. Plex, Jellyfin, Emby and OIDC sign-in appear as additional buttons only after
 an administrator configures them.
 :::
@@ -82,7 +82,7 @@ A root folder is the directory Cinephage writes into. You need one per media typ
    | **Media Type** | Movies, TV Shows or Music. |
    | **Library Subtype** | Standard or Anime (music has no anime shelf). |
    | **Path** | The path as the Cinephage process sees it, e.g. `/media/movies`. |
-   | **Read-only folder (catalog only, no imports)** | Catalogue existing files without writing to them — for virtual mounts such as NZBDav. |
+   | **Read-only folder (catalog only, no imports)** | Catalogue existing files without writing to them - for virtual mounts such as NZBDav. |
    | **Monitor new content** | When off, content found by a scan or manual match is added unmonitored. |
    | **Preserve symlinks (for Rclone mounts)** | Recreate symlinks at the destination instead of copying bytes. |
 
@@ -110,7 +110,7 @@ aria2, SABnzbd, NZBGet, a debrid service or slskd. The client's download directo
 from Cinephage at the path the client reports. See
 [Download clients](/integrations/download-clients).
 
-If you only stream, you can skip this step — the hosted streaming service works without a client.
+If you only stream, you can skip this step - the hosted streaming service works without a client.
 
 ### 5. Libraries
 
@@ -118,7 +118,7 @@ Five libraries exist from the start: **Movies**, **Anime Movies**, **TV Shows**,
 **Music**. They are system libraries and cannot be deleted, but you can attach root folders to them
 and change their defaults in **Settings → Library & Storage → Libraries**.
 
-Add a library when you want a separate shelf — Kids, Documentary, a second TV root on another disk.
+Add a library when you want a separate shelf - Kids, Documentary, a second TV root on another disk.
 Each library has a media type, a subtype, one or more root folders and per-library defaults for
 monitoring, search-on-add and subtitles.
 
@@ -131,7 +131,7 @@ monitoring, search-on-add and subtitles.
 | **Admin** | Everything: settings, users, libraries, indexers, downloads |
 | **User** | Browse the shared library read-only, use Discover and submit requests |
 
-Users see a reduced sidebar — Discover, Library, Calendar and Requests — and no Settings menu. Open
+Users see a reduced sidebar - Discover, Library, Calendar and Requests - and no Settings menu. Open
 an account to reset its password, ban it or review its active sessions. See
 [Users and authentication](/system/users-and-auth).
 

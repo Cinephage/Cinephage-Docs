@@ -79,7 +79,7 @@ docker compose up -d
 ```
 
 Pinning to a full version (`0.18.4`) means the container never changes until you change `IMAGE_TAG`.
-Pinning to `0.18` gets you patch releases — including security fixes — without a minor-version jump.
+Pinning to `0.18` gets you patch releases - including security fixes - without a minor-version jump.
 
 Database migrations run lazily, on the first HTTP request after the container starts rather than at
 process boot, so a downgrade is not supported: once 0.18.4 has served its first request against a

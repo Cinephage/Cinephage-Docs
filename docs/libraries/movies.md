@@ -21,7 +21,7 @@ The add dialog offers these settings:
 | Quality profile | Which releases are accepted and when upgrading stops. The default profile is marked **(Default)** |
 | Monitor | Whether the movie is eligible for automatic search and upgrades |
 | Search immediately | Whether a search runs as soon as the row is created |
-| Minimum availability | **Announced**, **In Theaters** or **Released** — the earliest state in which a search is allowed |
+| Minimum availability | **Announced**, **In Theaters** or **Released** - the earliest state in which a search is allowed |
 | Availability Delay | Extra days to wait after the release date before searching |
 | Auto-download subtitles | Whether imported files get subtitle searches |
 | Language Profile | Audio and subtitle requirements for this title; blank inherits the library or instance default |
@@ -40,7 +40,7 @@ Monitoring is per movie and is the only thing that makes the row eligible for au
 
 Two bulk controls sit on the list page header, behind the admin-only monitoring menu:
 
-- **Monitor All** / **Unmonitor All** — applies to the whole visible library scope, not only the selected rows.
+- **Monitor All** / **Unmonitor All** - applies to the whole visible library scope, not only the selected rows.
 - Selecting rows enables the bulk bar: **Monitor**, **Unmonitor**, **Quality Profile**, **Language Profile**, **Delete**.
 
 The single-row toggle lives on the card, in the row, and on the detail page.
@@ -64,30 +64,30 @@ Profiles are built under **Settings → Library & Storage → Quality Settings �
 
 The score panel on a movie's file compares the file's score with the profile's **Upgrade until score** (`upgrade_until_score`, −1 meaning no target) and reports one of four states:
 
-- **No cutoff** — the profile has no target score, so every better release is a candidate.
-- **Below cutoff** — the file scores under the profile's target.
-- **At cutoff** — the file has reached the profile's target score.
-- **Upgrades disabled** — **Allow Upgrades** is off for the profile.
+- **No cutoff** - the profile has no target score, so every better release is a candidate.
+- **Below cutoff** - the file scores under the profile's target.
+- **At cutoff** - the file has reached the profile's target score.
+- **Upgrades disabled** - **Allow Upgrades** is off for the profile.
 
 Reaching the target does not stop upgrade searches: as long as **Allow Upgrades** is on, Cinephage keeps looking for releases that beat the current file by at least **Minimum Improvement**. Turning **Allow Upgrades** off is the only way to stop replacements entirely.
 
 Two scheduled tasks look for better releases for monitored movies that already have a file: **Upgrade Search**, and **Cutoff Unmet Search**, which restricts itself to items whose profile still allows upgrades (the name predates the removal of the hard cutoff). Both are tasks you can disable in **Settings → Monitoring → Tasks**.
 
-A candidate also has to survive the pipeline before it is grabbed — deduplication across indexers, relevance filters (title, year, category), quality scoring, and the profile's size limits. Interactive search lists each candidate's score, its score breakdown and its rejection reasons, and the footer can download the full debug JSON for the search.
+A candidate also has to survive the pipeline before it is grabbed - deduplication across indexers, relevance filters (title, year, category), quality scoring, and the profile's size limits. Interactive search lists each candidate's score, its score breakdown and its rejection reasons, and the footer can download the full debug JSON for the search.
 
 ## Manual search
 
 The detail page has two search controls:
 
-- **Auto-grab** — searches every eligible indexer and grabs the best accepted release. The tooltip reads "Automatically search and grab movie".
-- **Manual search** — opens the interactive search with every candidate listed, accepted or not.
+- **Auto-grab** - searches every eligible indexer and grabs the best accepted release. The tooltip reads "Automatically search and grab movie".
+- **Manual search** - opens the interactive search with every candidate listed, accepted or not.
 
 In interactive search each row shows the indexer, size, seeders, parsed quality and the profile score. Rejected candidates stay on the list with their rejection reasons, which is the fastest way to find out why nothing was grabbed. Row actions are **Grab** and **Block**; blocking adds the release to the blocklist so it is not offered again.
 
 The detail page also keeps a **Recent search rejections** panel: it reports how many candidates were refused in the last seven days, so a title that never grabs anything explains itself.
 
 :::note
-Manual searches bypass the monitoring check — you can search an unmonitored movie. Automatic searches do not, so an unmonitored row stays quiet no matter how many times the scheduled task runs.
+Manual searches bypass the monitoring check - you can search an unmonitored movie. Automatic searches do not, so an unmonitored row stays quiet no matter how many times the scheduled task runs.
 :::
 
 ## Reading a movie row
@@ -96,7 +96,7 @@ The list page is dense on purpose. Per row you get the poster, title and year, a
 
 Sorting covers title, date added, year, size and collection. Filtering covers monitored state, file state, quality profile, resolution, video codec and HDR (including an explicit **SDR** value), plus a **Library** filter when a second movie library exists. **Collections** groups the grid by TMDB collection when any row has one.
 
-The list renders progressively — a screenful at a time as you scroll — so a large library does not block on painting every card.
+The list renders progressively - a screenful at a time as you scroll - so a large library does not block on painting every card.
 
 ## The detail page
 
@@ -115,7 +115,7 @@ File rows carry the parsed quality, media info (codec, resolution, HDR, audio), 
 
 Release dates for movies do not depend on monitoring. The [calendar](/libraries/calendar) builds movie entries from two sources: TMDB's in-theatres and upcoming lists for anything not yet released, and recorded release events for titles in the library.
 
-Library movies are dated by the event that actually makes them obtainable — digital, physical, or TV — not by the theatrical date. A film that hit cinemas in March and digital in May appears in May.
+Library movies are dated by the event that actually makes them obtainable - digital, physical, or TV - not by the theatrical date. A film that hit cinemas in March and digital in May appears in May.
 
 The iCalendar feed is stricter than the page: it publishes only monitored movies, with the first downloadable release event in the feed window. If a title is missing from your subscribed calendar but visible on the calendar page, check its monitoring flag before anything else.
 

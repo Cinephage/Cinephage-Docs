@@ -28,7 +28,7 @@ duplicates.
 
 :::warning
 Symlink mode is fragile by design: the library entry breaks if the source file is moved, deleted, or
-your download folder is cleaned up. It also needs **Preserve symlinks** on the root folder — selecting
+your download folder is cleaned up. It also needs **Preserve symlinks** on the root folder - selecting
 symlink mode enables that on the affected root folders automatically and reverts it if you switch
 back, and the page tells you how many folders it changed.
 :::
@@ -41,7 +41,7 @@ is removed.
 
 **Wait before failing an import**, in minutes. Default 60, maximum 1440, and 0 to fail on the first
 attempt. The section explains why the field exists: a download client can report a download as
-finished before the files are visible to Cinephage — a seedbox syncing over the network, or a slow
+finished before the files are visible to Cinephage - a seedbox syncing over the network, or a slow
 mount.
 
 While the wait runs, Cinephage keeps checking for files. When it gives up, the import is treated as
@@ -56,10 +56,10 @@ and take the database and the OS down with it.
 
 ## Folder cleanup and the recycle bin
 
-**Delete Empty Folders** — after a successful move, remove folders left empty up to the download
+**Delete Empty Folders** - after a successful move, remove folders left empty up to the download
 root. Default off. It has no effect in Copy or Symlink mode, because the source is not emptied.
 
-**Enable Recycle Bin** — default off. When a file is deleted or replaced, it is moved to a hidden
+**Enable Recycle Bin** - default off. When a file is deleted or replaced, it is moved to a hidden
 `.trash` folder inside the library root, keeping its relative path, instead of being unlinked. That
 covers upgrade replacements, redundant-file cleanup when you change a movie's desired qualities, and
 files you delete from the library UI.
@@ -75,8 +75,8 @@ Two separate mechanisms, often confused:
 
 ### Import extra files
 
-**Extra File Extensions** copies non-video files that belong to a download — subtitles, an existing
-`.nfo`, an image — alongside the media when importing from a download client. Enter extensions with
+**Extra File Extensions** copies non-video files that belong to a download - subtitles, an existing
+`.nfo`, an image - alongside the media when importing from a download client. Enter extensions with
 the dot (`.srt`, `.nfo`, `.jpg`); leave the list empty to disable. Nothing is generated; only files
 that already exist next to the media are carried over.
 
@@ -90,9 +90,9 @@ artwork for what it imports. It is off by default.
 | Sidecar files enabled | off | Master switch |
 | **Overwrite existing files** | off | When off, only missing sidecars are written; existing ones are left alone |
 | **Download poster & fanart artwork** | on | Fetches images from TMDB. Turn it off to write only `.nfo` metadata with no network calls |
-| Write files for TV shows — Show (`tvshow.nfo`) | on | Each level is independent |
-| Write files for TV shows — Season (`season.nfo`) | on | |
-| Write files for TV shows — Episode (`episode .nfo`) | on | |
+| Write files for TV shows - Show (`tvshow.nfo`) | on | Each level is independent |
+| Write files for TV shows - Season (`season.nfo`) | on | |
+| Write files for TV shows - Episode (`episode .nfo`) | on | |
 
 Movies always get an `.nfo` (and artwork, when artwork is on) once the master switch is enabled.
 Episode and movie sidecars use the media file's stem; show and season sidecars use the fixed
@@ -107,7 +107,7 @@ Three modes for imported files:
 |---|---|
 | **Default** | Files are written with mode `0644`. This is set explicitly rather than inherited from the process umask, because the container runs with a restrictive umask that would otherwise leave files unreadable to a media server running as another user |
 | **Preserve source permissions** | The source file's own mode is applied. Useful when the download client runs as a different user and you want the library to match it |
-| **Custom chmod** | An explicit octal mode, 3 or 4 digits — `664`, `0664`. Invalid input is rejected with "Must be 3 or 4 octal digits (0–7)" |
+| **Custom chmod** | An explicit octal mode, 3 or 4 digits - `664`, `0664`. Invalid input is rejected with "Must be 3 or 4 octal digits (0–7)" |
 
 Custom chmod takes precedence over Preserve source, which takes precedence over the default.
 
@@ -144,7 +144,7 @@ Manage these on **Settings → Library & Storage → Root Folders**:
 ## Deleting files, and what happens next
 
 Deleting a file does not unmonitor the item. If the movie or series is monitored, the item now has no
-file, and the missing-content search will look for a replacement on its next run — which is usually
+file, and the missing-content search will look for a replacement on its next run - which is usually
 the opposite of what someone deleting a file wants.
 
 Unmonitor the item first if the deletion is meant to be permanent. The recycle bin setting decides
@@ -154,7 +154,7 @@ whether the file is unlinked or moved to `.trash`; it has no effect on monitorin
 
 **Default Import Folder**, near the bottom of the page, sets the folder the manual importer's file
 browser opens at. Type a path or use **Browse**, and select **Clear** to go back to the root. It
-only changes the starting location — you can still navigate anywhere from there — and it does not
+only changes the starting location - you can still navigate anywhere from there - and it does not
 affect automatic imports from download clients.
 
 ## A sane default setup

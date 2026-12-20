@@ -13,10 +13,10 @@ clients.
 
 | Item | Requirement |
 |---|---|
-| Docker | Any current Docker Engine or Podman with Compose v2 — the supported default |
+| Docker | Any current Docker Engine or Podman with Compose v2 - the supported default |
 | Node.js (bare metal only) | 22.17.0 or newer; the project declares `>=22.17.0` in `package.json` |
 | Architecture | `linux/amd64` and `linux/arm64` images are published |
-| Database | None to install — SQLite is embedded and stored in the data directory |
+| Database | None to install - SQLite is embedded and stored in the data directory |
 | Reverse proxy | Optional. Nginx, Caddy, Traefik and similar work; see the notes on the Docker page |
 
 A bare-metal build compiles a native SQLite module, so the host also needs Python 3, `make` and a C++
@@ -90,7 +90,7 @@ download client container. Imports fail, or stall at 0%, when the two disagree.
 | 3000 | Web UI and HTTP API (change with `PORT`) |
 
 Outbound access is needed to TMDB, MusicBrainz, your indexers, your download clients, subtitle
-providers and — unless you disable it — the hosted Cinephage Streaming service. Live TV adds outbound
+providers and - unless you disable it - the hosted Cinephage Streaming service. Live TV adds outbound
 access to your IPTV portal.
 
 The image also exposes health endpoints for orchestrators: `/api/health`, `/api/ready` and `/health`.
@@ -100,7 +100,7 @@ They need no authentication.
 
 | Tool | Needed for | Notes |
 |---|---|---|
-| `ffprobe` | Media info (codecs, resolution, HDR) during scan and import | Bundled in the image; on bare metal install `ffmpeg`. Without it, library scans are slower and quality detection is less accurate — the app logs a warning at startup. |
+| `ffprobe` | Media info (codecs, resolution, HDR) during scan and import | Bundled in the image; on bare metal install `ffmpeg`. Without it, library scans are slower and quality detection is less accurate - the app logs a warning at startup. |
 | `ffmpeg` | Remuxing and audio extraction for subtitle work | Bundled in the image |
 | Tesseract OCR | Subtitle extraction from image-based (PGS/VOBSUB) tracks | Bundled in the image with English, French, German, Spanish and Russian data |
 | `yt-dlp` | Resolving audio for stream-backed albums | Optional; owned files never need it |
@@ -108,17 +108,17 @@ They need no authentication.
 
 ## Supported clients
 
-**Download clients** — qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd, NZBGet, debrid
+**Download clients** - qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd, NZBGet, debrid
 services (download and streaming) and slskd for Soulseek.
 
-**Indexers** — any Cardigann-compatible definition, the bundled definition set, your own YAML
+**Indexers** - any Cardigann-compatible definition, the bundled definition set, your own YAML
 definitions, and sync from an existing Prowlarr or Jackett install.
 
-**Media servers** — Jellyfin, Emby and Kodi play `.strm` files that Cinephage generates; Plex is
+**Media servers** - Jellyfin, Emby and Kodi play `.strm` files that Cinephage generates; Plex is
 served Live TV through the built-in HDHomeRun emulation. A Jellyfin plugin is served by the app from
 `/api/jellyfin-plugin/` so servers can install it from a repository URL.
 
-**Subtitles** — OpenSubtitles, OpenSubtitles.org (Legacy VIP), SubDL, Addic7ed, Betaseries,
+**Subtitles** - OpenSubtitles, OpenSubtitles.org (Legacy VIP), SubDL, Addic7ed, Betaseries,
 Podnapisi, Subf2m, YIFY Subtitles, Assrt, Gestdown, LegendasDivx, Napiprojekt and Super Subtitles.
 
 ## Browsers

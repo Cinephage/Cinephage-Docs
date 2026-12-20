@@ -7,7 +7,7 @@ description: Indexers, download clients, categories and paths, quality profiles,
 
 ## Why are no downloads starting after I add something?
 
-Automatic grabbing needs four things at once. Missing any one of them fails quietly — the item sits in the library with no file and no error on the page.
+Automatic grabbing needs four things at once. Missing any one of them fails quietly - the item sits in the library with no file and no error on the page.
 
 | Requirement | Where it is |
 |---|---|
@@ -18,7 +18,7 @@ Automatic grabbing needs four things at once. Missing any one of them fails quie
 
 The fourth one catches people out. A profile's allowed protocols are explicit: the built-in **Streamer** profile allows streaming only, so it never sends anything to a torrent client. A profile restricted to usenet is equally silent when you only have torrents.
 
-You can also trigger a search by hand — the search action on a movie or series — which lists the candidates and marks the rejected ones; **Show rejected** reveals them with the reason. A movie detail page keeps the last week of refusals under **Recent search rejections**, which is often faster than re-running the search.
+You can also trigger a search by hand - the search action on a movie or series - which lists the candidates and marks the rejected ones; **Show rejected** reveals them with the reason. A movie detail page keeps the last week of refusals under **Recent search rejections**, which is often faster than re-running the search.
 
 ## What is a quality profile, and how is it different from a custom format?
 
@@ -37,7 +37,7 @@ A **profile** decides what those matches are worth. The same format can be worth
 | Prevent downgrades | Whether a lower-scoring file may ever replace a higher one |
 | Min/max resolution, allowed and excluded sources | Hard filters applied before scoring |
 | Required formats | Formats that must match, combined with AND or OR logic |
-| Allowed protocols | Torrent, usenet, streaming — which sources this profile may use |
+| Allowed protocols | Torrent, usenet, streaming - which sources this profile may use |
 | Size limits | Movie limits in GB, episode limits in MB |
 | Allowed indexers | Restrict this profile to specific indexers |
 
@@ -89,9 +89,9 @@ Open **Activity → Unmatched**. It lists downloads sitting in your clients that
 
 From there you have three actions:
 
-- **Track download** — tell Cinephage this download belongs to a title; it imports automatically on completion and the torrent keeps seeding.
-- **Link now** — for a title already in the library, so the download is attached as its file.
-- **Import** — open the import wizard and correct the match by hand.
+- **Track download** - tell Cinephage this download belongs to a title; it imports automatically on completion and the torrent keeps seeding.
+- **Link now** - for a title already in the library, so the download is attached as its file.
+- **Import** - open the import wizard and correct the match by hand.
 
 The common causes are a category that does not match either of the client's categories, a save path outside the local mapping, and a release name that resolved to a different title than you expected.
 
@@ -118,7 +118,7 @@ A held release shows in **Settings → Monitoring → Reports** with the reason 
 | Required format mismatch | A format the profile requires did not match |
 | Delay profile pending | The release is being held, not rejected |
 
-The report also offers **Override and grab anyway**, which queues the release without re-scoring. Use it when the profile is wrong for this one title — and then fix the profile, because the same rejection will happen on the next search.
+The report also offers **Override and grab anyway**, which queues the release without re-scoring. Use it when the profile is wrong for this one title - and then fix the profile, because the same rejection will happen on the next search.
 
 :::tip
 If a category of releases is rejected consistently, the diagnostic bundle on that page copies the full decision, including per-format scores. That is the fastest way to see which format lost the points.
@@ -128,9 +128,9 @@ If a category of releases is rejected consistently, the diagnostic bundle on tha
 
 Per download client, under the client's **Download Behavior**:
 
-- **Stalled downloads** — a torrent below a progress threshold is removed after a timeout, with a separate timeout above the threshold. Removal is followed by a blocklist entry whose duration you set, and a new search.
-- **Dead torrents** — a torrent with no seeds, or less than one full copy, that makes no progress for a set period, or is still fetching metadata after a set wait, is removed, blocklisted and searched again. It takes several consecutive checks, about ten minutes apart, before that happens, and the first few minutes after adding are excluded.
-- **Private trackers** — dead-torrent detection can warn only instead of removing, which avoids a hit-and-run on a tracker that counts them.
+- **Stalled downloads** - a torrent below a progress threshold is removed after a timeout, with a separate timeout above the threshold. Removal is followed by a blocklist entry whose duration you set, and a new search.
+- **Dead torrents** - a torrent with no seeds, or less than one full copy, that makes no progress for a set period, or is still fetching metadata after a set wait, is removed, blocklisted and searched again. It takes several consecutive checks, about ten minutes apart, before that happens, and the first few minutes after adding are excluded.
+- **Private trackers** - dead-torrent detection can warn only instead of removing, which avoids a hit-and-run on a tracker that counts them.
 
 Blocklisted releases are visible under **Settings → Blocklist → Blocked Releases** and can be removed from the list if you want them considered again.
 

@@ -29,8 +29,8 @@ Entries can be permanent or time-limited.
 ### What fills it automatically
 
 Automatic entries are tied to the item they failed for, so a bad release of one film does not block
-the same release name for another. Entries created without an item — a stalled orphan torrent, for
-instance — do not block item-scoped grabs at all.
+the same release name for another. Entries created without an item - a stalled orphan torrent, for
+instance - do not block item-scoped grabs at all.
 
 | Reason | Written when | Default expiry |
 |---|---|---|
@@ -41,7 +41,7 @@ instance — do not block item-scoped grabs at all.
 
 :::note
 Only automatic acquisitions are auto-blocklisted. A release you grabbed by hand and that fails to
-import is left in your hands — it stays in the queue with its error rather than being silently
+import is left in your hands - it stays in the queue with its error rather than being silently
 excluded from future searches.
 :::
 
@@ -58,7 +58,7 @@ release while it waits also cancels the eventual grab.
 :::warning
 The blocklist gate is skipped for a manual grab. Selecting a blocklisted release in interactive
 search will still download it. The list exists to stop automatic re-grabs, not to override your own
-decision — if you never want a release back, remove it from the search results entirely by fixing
+decision - if you never want a release back, remove it from the search results entirely by fixing
 the profile or banning the format.
 :::
 
@@ -82,7 +82,7 @@ active-only, and by free-text search on the title or message.
 - **Edit expiry** by selecting the expiry badge and choosing a new duration. Changing a permanent
   entry to 24 hours makes the next cleanup remove it.
 - **Remove** a single entry, or select several and use the bulk delete. Removal returns the release
-  to the pool of grabbable candidates — for that item only.
+  to the pool of grabbable candidates - for that item only.
 - **Purge Expired** removes every entry whose expiry has passed, without touching live ones.
 
 An entry that has expired stops blocking, but it is not deleted automatically: it stays in the list
@@ -104,7 +104,7 @@ The page filters by **All Types**, **Movies** and **TV Shows**, and supports sea
 bulk unblock and unblock-all.
 
 Unblocking restores discover and search visibility. It does **not** put the item back in your library
-— add it again if you want it. That asymmetry is deliberate: an unblock is "I was wrong to hide
+- add it again if you want it. That asymmetry is deliberate: an unblock is "I was wrong to hide
 this", not "restore what I deleted".
 
 Blocking is available from the button on a movie or series page and from the media hero on discover,
@@ -117,7 +117,7 @@ blocked keyword is hidden from discover and from smart list results.
 
 This is the tool for filtering a category rather than a title: a genre you never want to see, a theme
 that keeps turning up in recommendations. Keywords come from TMDB, so add them by searching the
-keyword name — typing fewer than two characters does nothing, and results show an **Add** or
+keyword name - typing fewer than two characters does nothing, and results show an **Add** or
 **Remove** action depending on whether the keyword is already blocked.
 
 **Add default NSFW keywords** seeds a curated list in one step and reports how many were added, or
@@ -158,7 +158,7 @@ video) to fail loudly rather than silently disappear.
 | Make a film or show invisible everywhere | Blocked Media |
 | Filter a whole subject area out of discover | Blocked Keywords |
 | Keep a file type out of my library | Blocked Video Extensions |
-| Never accept a release group or source at all | Neither — use a banned custom format score on the profile, which is documented under [Scoring](/quality/scoring) |
+| Never accept a release group or source at all | Neither - use a banned custom format score on the profile, which is documented under [Scoring](/quality/scoring) |
 
 That last row matters. The blocklist is reactive and per-item; a format ban is proactive and applies
 to every search. If you find yourself blocklisting the same group repeatedly, ban it instead.

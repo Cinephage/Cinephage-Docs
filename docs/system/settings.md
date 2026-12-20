@@ -31,7 +31,7 @@ Four sections on one page.
 
 **API Authentication** holds the two managed keys. **Main API Key** is badged *Full Access* and
 authenticates every endpoint including the arr-compatible layer. **Media Streaming API Key** is badged
-*Live TV + Streaming* and is scoped to `livetv`, `streaming` and the token routes — it cannot read the
+*Live TV + Streaming* and is scoped to `livetv`, `streaming` and the token routes - it cannot read the
 library or change settings, and the app refuses to bridge it into a normal session even for its
 owner. Both keys show a creation date and a **Regenerate** button; regenerating destroys the old key
 at once, so every `.strm` file, playlist and satellite app holding it stops working until updated.
@@ -39,7 +39,7 @@ at once, so every `.strm` file, playlist and satellite app holding it stops work
 **External URL** is the address the outside world uses to reach Cinephage. It is what auth callbacks,
 `.strm` files, calendar feed links, notification links and the arr connection URLs are built from.
 Leave it blank only when the app is reached directly at the same host and port it binds to. Changing
-it does not rewrite existing `.strm` files — run the **Update .strm URLs** maintenance task afterwards.
+it does not rewrite existing `.strm` files - run the **Update .strm URLs** maintenance task afterwards.
 
 **Mail server** is the SMTP relay used for password reset links and for notification agents that do
 not set their own server. The page states which of three conditions you are in:
@@ -85,7 +85,7 @@ Drives the embedded headless browser that clears Cloudflare and DDoS-Guard chall
 | Proxy URL / username / password | none | Routes the browser through a proxy; `http://` or `socks5://` |
 
 The status strip reports one of: initializing, ready, busy, browser not available, disabled. **Browser
-not available** means the bundled Camoufox (Firefox-based) browser could not start — usually because it
+not available** means the bundled Camoufox (Firefox-based) browser could not start - usually because it
 failed to provision or because `/dev/shm` is too small. **Test Solver** takes a URL and reports the
 challenge type and solve time, or "no challenge detected". Statistics below it count solves attempted,
 success rate, average solve time, fetch success rate, cache hits, cached domains, and the last error.
@@ -110,7 +110,7 @@ Below the key, a status strip shows the connection state (**Not verified**, **Co
 **Disconnected**; click the dot to test) next to the detected version/commit and the master toggle
 **Enable Cinephage Network**. Below it is a **Modules** list with per-module toggles (disabled until the
 network is enabled); each module's settings include **Use HTTPS** and **Cinephage server address** (your
-own host:port, used by Jellyfin and `.strm` playback — not the gateway host). A collapsed **Advanced**
+own host:port, used by Jellyfin and `.strm` playback - not the gateway host). A collapsed **Advanced**
 card holds the latest-release fetch, **Auto-update to latest release**, and the version/commit overrides
 used for build telemetry. The page also carries the notice that gateway access is moving to per-install
 keys, which is why an unregistered install is worth registering now.
@@ -189,10 +189,10 @@ Expired Files** action.
 
 Four independent lists, all shared by automatic and manual grabs:
 
-- **Blocked Releases** — specific releases you never want grabbed again.
-- **Blocked Media** — titles excluded from search and import.
-- **Blocked Keywords** — words that disqualify a release title.
-- **Blocked Extensions** — file extensions refused at import, per root folder.
+- **Blocked Releases** - specific releases you never want grabbed again.
+- **Blocked Media** - titles excluded from search and import.
+- **Blocked Keywords** - words that disqualify a release title.
+- **Blocked Extensions** - file extensions refused at import, per root folder.
 
 An automatic grab that is removed as stalled is blocklisted for 72 hours by default; that entry lands
 in Blocked Releases.
@@ -226,6 +226,6 @@ These do need the process to restart, because they are read once when it starts:
 - Every `WORKER_MAX_*` limit and `FFPROBE_CONCURRENCY`
 - The SQLite connection pragmas
 
-Everything else in this section — including the captcha browser and the scheduler — picks up changes
+Everything else in this section - including the captcha browser and the scheduler - picks up changes
 without one. A newly dropped-in YAML indexer definition is the exception: drop it in the `custom/`
 subfolder of the definitions directory and restart, because nothing in the UI triggers a reload.

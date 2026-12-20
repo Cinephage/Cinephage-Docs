@@ -58,13 +58,13 @@ Cinephage writes everything you need into its own logs, so a report usually fail
 
 A SvelteKit error page in Cinephage shows an **Error ID** with a copy button. That value is the request's support ID: the same string appears in every log entry for that request, and it is also returned in the `x-support-id` response header.
 
-That makes the Error ID the most useful thing on the page. Pasting it into a report lets someone pull the exact log window instead of guessing from a screenshot — which is what the bug report page does when you start from an error.
+That makes the Error ID the most useful thing on the page. Pasting it into a report lets someone pull the exact log window instead of guessing from a screenshot - which is what the bug report page does when you start from an error.
 
 ## Reporting a bug
 
 The **Report a Bug** page under **Settings → Monitoring** assembles a report from the running instance: version and commit, deployment type, operating system, and a log excerpt you scope by area and filter word. You can copy each block into the matching field of the GitHub issue form, or download the full log file and drag it into the issue.
 
-Use it rather than assembling a report by hand. It fills in the two fields maintainers ask for first — the exact build and the log window — and it prompts for the dropdowns the issue form requires (deployment type and operating system).
+Use it rather than assembling a report by hand. It fills in the two fields maintainers ask for first - the exact build and the log window - and it prompts for the dropdowns the issue form requires (deployment type and operating system).
 
 Report bugs at [github.com/Cinephage/Cinephage/issues](https://github.com/Cinephage/Cinephage/issues). Include one problem per issue; a report that mixes three symptoms usually gets triaged as none of them.
 
@@ -79,7 +79,7 @@ The [Roadmap](/support/roadmap) lists what is planned. Something that is on the 
 
 ## Discord
 
-The [Discord server](https://discord.gg/scGCBTSWEt) is where quick questions go: a setting you cannot find, a client that will not connect, an indexer that behaves differently than the log suggests. It is chat, not a knowledge base — if an answer there solves your problem, consider whether the FAQ should say it, and open an issue or a pull request.
+The [Discord server](https://discord.gg/scGCBTSWEt) is where quick questions go: a setting you cannot find, a client that will not connect, an indexer that behaves differently than the log suggests. It is chat, not a knowledge base - if an answer there solves your problem, consider whether the FAQ should say it, and open an issue or a pull request.
 
 Two house rules keep it useful: do not paste credentials or `.strm` URLs with the key intact, and do not ask for help obtaining content. Cinephage is a management tool and the community is built around configuring it.
 
@@ -108,14 +108,14 @@ grep '"level":"error"' ./config/data/logs/app-2026-12-13.jsonl | tail -20
 
 Two values identify a build, and both appear in a bug report:
 
-- **Version** — the release, shown at the bottom of the sidebar and returned by `GET /api/ready`. A source checkout that was never packaged reports `dev-local`.
-- **Commit** — the short git SHA the image was built from, taken from `APP_COMMIT`. Containers have it; a plain `node` run from a checkout reports `unknown`.
+- **Version** - the release, shown at the bottom of the sidebar and returned by `GET /api/ready`. A source checkout that was never packaged reports `dev-local`.
+- **Commit** - the short git SHA the image was built from, taken from `APP_COMMIT`. Containers have it; a plain `node` run from a checkout reports `unknown`.
 
 If you are on `dev` or a `dev-YYYYMMDD-RUN` image, quote both. Two `dev` images a day apart behave differently, and the commit is the only way to tell them apart.
 
 ## Contributing an answer
 
-The FAQ is written from the source, which means it goes stale when behaviour changes. If you find an answer that no longer matches what the app does, an issue saying so is worth more than a workaround in Discord — and a pull request against the docs is better still.
+The FAQ is written from the source, which means it goes stale when behaviour changes. If you find an answer that no longer matches what the app does, an issue saying so is worth more than a workaround in Discord - and a pull request against the docs is better still.
 
 Code contributions follow `CONTRIBUTING.md` in the repository: branch from `dev`, keep a change focused, and include the reproduction. The AI-assistance disclosure in the README applies to contributions as much as to the app itself; say what you used.
 
@@ -130,4 +130,4 @@ Two categories of question have no answer here, because the answer lives outside
 - **Credentials and access.** Indexer accounts, IPTV portal subscriptions, debrid plans and private tracker invitations are yours. If a provider rejects your login, Cinephage can only report what the provider said.
 - **Content availability.** Cinephage does not host, store or distribute media. It searches the sources you configured and files what they return. A title that no indexer carries is not a bug.
 
-Everything else — the search behaviour, the import rules, the scoring, the database — is documented from the source, and the [reference](/reference) section is the place to check before concluding something is undocumented.
+Everything else - the search behaviour, the import rules, the scoring, the database - is documented from the source, and the [reference](/reference) section is the place to check before concluding something is undocumented.

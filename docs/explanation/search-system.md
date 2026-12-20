@@ -21,7 +21,7 @@ All of them end in `IndexerManager.searchEnhanced()` or `SearchOrchestrator.sear
 
 ## Building the query
 
-A `SearchCriteria` object is assembled first: search type (`movie`, `tv`, `music`, `book`), a query title, TMDB and IMDB IDs when known, a year, a season/episode pointer, and `searchTitles` — the title variants list. Variants come from `AlternateTitleService`, which stores original titles and alternates in `alternate_titles`, so a film can be searched under its release title and its local title without a second request per indexer.
+A `SearchCriteria` object is assembled first: search type (`movie`, `tv`, `music`, `book`), a query title, TMDB and IMDB IDs when known, a year, a season/episode pointer, and `searchTitles` - the title variants list. Variants come from `AlternateTitleService`, which stores original titles and alternates in `alternate_titles`, so a film can be searched under its release title and its local title without a second request per indexer.
 
 Before any indexer is touched, `enrichCriteriaWithIds()` fills in gaps: a missing IMDB or TVDB ID is looked up from TMDB (`/external_ids`), and the response is cached by the TMDB client. An ID search is much cheaper for the indexer than a title search, and it removes most title-matching errors.
 
@@ -46,10 +46,10 @@ Survivors are sorted by priority, lowest number first, so a fast, trusted indexe
 
 Each indexer call is wrapped in four limits:
 
-1. **Rate limit** — `HostRateLimiter.checkAndRecord()` consults the indexer's own limiter, or the per-indexer `rate_limit_per_minute` override. If the wait is longer than the per-indexer timeout, the indexer is skipped rather than queued.
-2. **Host concurrency** — `HostConcurrencyLimiter.acquire()` caps in-flight requests per host, so twenty Prowlarr-backed indexers sharing one instance do not open twenty sockets at once.
-3. **Timeout** — `Promise.race()` against a timer. The default is `INDEXER_SEARCH_TIMEOUT_MS`, or 30 seconds; the interactive endpoint passes 45 seconds because a person is waiting and proxied indexers add latency.
-4. **Abort** — when the timeout wins, an `AbortController` cancels the in-flight request and closes any headless browser it started, so the host slot is not held by a zombie.
+1. **Rate limit** - `HostRateLimiter.checkAndRecord()` consults the indexer's own limiter, or the per-indexer `rate_limit_per_minute` override. If the wait is longer than the per-indexer timeout, the indexer is skipped rather than queued.
+2. **Host concurrency** - `HostConcurrencyLimiter.acquire()` caps in-flight requests per host, so twenty Prowlarr-backed indexers sharing one instance do not open twenty sockets at once.
+3. **Timeout** - `Promise.race()` against a timer. The default is `INDEXER_SEARCH_TIMEOUT_MS`, or 30 seconds; the interactive endpoint passes 45 seconds because a person is waiting and proxied indexers add latency.
+4. **Abort** - when the timeout wins, an `AbortController` cancels the in-flight request and closes any headless browser it started, so the host slot is not held by a zombie.
 
 Timeouts and aborts are not recorded as indexer failures. Real errors are, and repeated failures push the indexer into backoff. A response that says the API quota is exhausted disables the indexer until the quota is expected to reset, since that is an authoritative answer rather than a transient fault.
 
@@ -58,15 +58,15 @@ Timeouts and aborts are not recorded as indexer failures. Real errors are, and r
 Each indexer gets an ID attempt before a title attempt:
 
 1. If the criteria carry IDs the definition supports, search by ID only.
-2. For movies on a non-Prowlarr indexer, if that returns nothing, retry once with the IDs and no year or query — some Newznab instances over-constrain when both are present.
+2. For movies on a non-Prowlarr indexer, if that returns nothing, retry once with the IDs and no year or query - some Newznab instances over-constrain when both are present.
 3. If the ID search returned nothing usable and a title is available, run the title search and keep both result sets.
 4. If the indexer supports no IDs, go straight to the title search.
 
-Title searches try the variants the definition declares — standard, European and compact episode formats for TV, absolute numbering for anime — and stop early when a variant produces results, except in the anime case where the absolute search runs in addition.
+Title searches try the variants the definition declares - standard, European and compact episode formats for TV, absolute numbering for anime - and stop early when a variant produces results, except in the anime case where the absolute search runs in addition.
 
 ## Parsing
 
-Every returned release is parsed by `ReleaseParser`. The parser extracts resolution, source, codec, audio channels and codec, HDR formats, language tags, release group, edition, and TV episode information including season packs and multi-episode files. Everything downstream — filters, scoring, size checks, upgrade comparisons — works on those parsed attributes, not on the raw string.
+Every returned release is parsed by `ReleaseParser`. The parser extracts resolution, source, codec, audio channels and codec, HDR formats, language tags, release group, edition, and TV episode information including season packs and multi-episode files. Everything downstream - filters, scoring, size checks, upgrade comparisons - works on those parsed attributes, not on the raw string.
 
 A release that parses badly is not necessarily dropped, but it scores badly: an unknown resolution earns fewer points than a detected one.
 
@@ -88,21 +88,21 @@ For a duplicate, the survivor is chosen by seeders, then size, then publish date
 
 After deduplication, releases are filtered in this order, each pass recording a count for the UI's search diagnostics:
 
-1. **Blocklist** — info hash, GUID or title matches a `blocklist` row. Interactive searches keep the release but annotate it as blocklisted so it can be shown with a badge.
-2. **Season/episode** — for TV searches, drop releases for the wrong season or episode, keep packs that contain the target episode, and apply per-indexer feature flags when a definition says it handles packs differently.
-3. **Category** — drop releases filed in a category that contradicts the search type. Skipped for season-only searches, because pack categories are unreliable.
-4. **Non-video artifacts** — soundtracks, samples, extras and similar by title pattern.
-5. **ID or title match** — a hard check that the release actually refers to the requested title and year, with a title-containment fallback for releases that carry no IDs.
+1. **Blocklist** - info hash, GUID or title matches a `blocklist` row. Interactive searches keep the release but annotate it as blocklisted so it can be shown with a badge.
+2. **Season/episode** - for TV searches, drop releases for the wrong season or episode, keep packs that contain the target episode, and apply per-indexer feature flags when a definition says it handles packs differently.
+3. **Category** - drop releases filed in a category that contradicts the search type. Skipped for season-only searches, because pack categories are unreliable.
+4. **Non-video artifacts** - soundtracks, samples, extras and similar by title pattern.
+5. **ID or title match** - a hard check that the release actually refers to the requested title and year, with a title-containment fallback for releases that carry no IDs.
 
 ## Two ranking paths
 
 Which of these runs depends on whether the caller asked for enrichment.
 
-**Ranking only** (`search()`): after the filters, releases get a language boost and an audio-preference boost, then `ReleaseRanker.rank()` computes a weighted score — seeders 0.4, freshness 0.2, detected quality 0.25, size 0.15 — and sorts descending. This is cheap and is what a plain listing uses.
+**Ranking only** (`search()`): after the filters, releases get a language boost and an audio-preference boost, then `ReleaseRanker.rank()` computes a weighted score - seeders 0.4, freshness 0.2, detected quality 0.25, size 0.15 - and sorts descending. This is cheap and is what a plain listing uses.
 
 **Enrichment** (`searchEnhanced()`): every surviving release is parsed, scored against the active scoring profile, optionally matched to a TMDB entry, and optionally filtered. `ReleaseEnricher` runs parse → score → match → filter in that order, so the expensive TMDB calls only happen for releases that already passed the cheap checks.
 
-`search()` caches raw indexer results for five minutes, keyed by criteria and by the protocol/indexer filters in the cache key. `searchEnhanced()` caches its raw indexer results for five minutes too, but only for interactive searches; automatic enhanced searches always query the indexers. Everything after the raw results — blocklist state, scoring profile, language preference, limits — is re-run on cache hits, because those can change between two searches a minute apart.
+`search()` caches raw indexer results for five minutes, keyed by criteria and by the protocol/indexer filters in the cache key. `searchEnhanced()` caches its raw indexer results for five minutes too, but only for interactive searches; automatic enhanced searches always query the indexers. Everything after the raw results - blocklist state, scoring profile, language preference, limits - is re-run on cache hits, because those can change between two searches a minute apart.
 
 ## From ranked list to grab
 
@@ -119,9 +119,9 @@ So "found releases, grabbed nothing" almost always means every candidate was ref
 
 The search response carries more than the list:
 
-- `totalResults` — everything the indexers returned, before filtering.
-- `filterBreakdown` — how many survived dedup, season/episode, category, non-video and ID/title checks.
-- `rejectedCount` and `rejectedIndexers` — how many releases and which indexers were excluded, with reasons.
-- `fromCache` and `searchTimeMs` — whether the raw results were cached and how long the whole call took.
+- `totalResults` - everything the indexers returned, before filtering.
+- `filterBreakdown` - how many survived dedup, season/episode, category, non-video and ID/title checks.
+- `rejectedCount` and `rejectedIndexers` - how many releases and which indexers were excluded, with reasons.
+- `fromCache` and `searchTimeMs` - whether the raw results were cached and how long the whole call took.
 
 When a search returns nothing, those fields distinguish "no indexer answered" from "indexers answered and every candidate was filtered".

@@ -44,7 +44,7 @@ list routes return a bare array or an unwrapped object; where that is the case, 
 says so.
 
 Placeholders in paths are written in square brackets the way SvelteKit does: `[id]`, `[taskId]`,
-`[tmdbId]`. They are opaque strings unless a page says otherwise — library ids are UUIDs, TMDB ids
+`[tmdbId]`. They are opaque strings unless a page says otherwise - library ids are UUIDs, TMDB ids
 are integers.
 
 Timestamps are ISO 8601 strings in UTC. Sizes are bytes. Progress is a percentage between 0 and

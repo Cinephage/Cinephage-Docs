@@ -33,7 +33,7 @@ The URL base is joined with the RPC path, so the real endpoint depends on what y
 | `proxy/transmission` | `http://host:9091/proxy/transmission/rpc` |
 | `…/rpc` | used as given |
 
-If Transmission answers a request with `409` — which is how it issues its session id — Cinephage
+If Transmission answers a request with `409` - which is how it issues its session id - Cinephage
 retries once with the `X-Transmission-Session-Id` it received. You do not need to do anything
 about this; it is normal on the first request of a connection.
 
@@ -88,7 +88,7 @@ If **Start As** is Pause, `paused` is true; **Force** in the form is not forward
 
 Optional **Recent** priority is sent as `bandwidthPriority = 1` for High or Force.
 
-File selection for episode grabs is sent as `files-wanted` and `files-unwanted`, which requires the release to have file indices — a magnet still fetching metadata has none yet, and the client says so rather than guessing.
+File selection for episode grabs is sent as `files-wanted` and `files-unwanted`, which requires the release to have file indices - a magnet still fetching metadata has none yet, and the client says so rather than guessing.
 
 ## Seeding and removal
 
@@ -125,7 +125,7 @@ There is no write during a test: no label is created, no directory is touched.
 | `Authentication failed. Check username/password or API key.` | RPC credentials wrong, or `rpc-authentication-required` is on and Cinephage has no username |
 | `Unable to reach the download client. Check host, port, SSL, and URL base.` | Wrong port, RPC disabled, or HTTPS against a plain RPC port |
 | `Download client API endpoint not found. Check host, port, and URL base path.` | **URL Base** producing `/proxy/transmission/transmission/rpc` when the proxy already strips the prefix |
-| `Transmission session negotiation failed` | Something between Cinephage and Transmission is stripping the `X-Transmission-Session-Id` response header — usually a proxy that caches or rewrites headers |
+| `Transmission session negotiation failed` | Something between Cinephage and Transmission is stripping the `X-Transmission-Session-Id` response header - usually a proxy that caches or rewrites headers |
 | Files arrive in `/downloads/movies` but never import | **Client Path** points at `/downloads/movies` instead of `/downloads`, so the category subfolder is not part of the mapped path |
 | Torrents vanish from the queue as failures | Transmission is set to remove torrents when goals are met; Cinephage cannot track a torrent it can no longer see |
 

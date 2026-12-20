@@ -85,7 +85,7 @@ Every playlist entry and every tuner entry points at the same proxy:
 
 The `.ts` suffix exists so media servers detect MPEG-TS instead of guessing HLS. The proxy's default
 mode fetches the provider's HLS stream, pulls segments in order and repipes them as one continuous
-MPEG-TS stream — that is what a media server's M3U tuner expects, and it avoids the replay loop
+MPEG-TS stream - that is what a media server's M3U tuner expects, and it avoids the replay loop
 Stalker portals produce when a single-use play token is reconnected.
 
 Two modes exist for diagnostics:
@@ -125,7 +125,7 @@ Cinephage answers the three endpoints a Plex tuner discovers:
 5. Map the guide to the tuner and finish.
 
 Plex keeps the number from the guide's numeric display-name alias, so channel order in Plex matches
-your lineup numbers. If it does not, the guide has not been refreshed after a renumber — refresh
+your lineup numbers. If it does not, the guide has not been refreshed after a renumber - refresh
 the guide in Plex.
 
 ### Jellyfin and Emby
@@ -164,7 +164,7 @@ top of the file. Copy the URL rather than the file where you can.
 |---|---|
 | 401 from the playlist or guide | Missing, wrong or rotated `api_key`. |
 | Export menu has no tuner address | No Media Streaming API Key yet; create one under **Settings → System → General**. |
-| Playlist downloads but is empty | The lineup is empty — the playlist is generated from lineup rows, not from accounts. |
+| Playlist downloads but is empty | The lineup is empty - the playlist is generated from lineup rows, not from accounts. |
 | Playlist lists channels, every one fails | The account's stream URLs are dead or the account is disabled. Test the account. |
 | A channel plays a different station | The primary feed failed and a same-account fallback resolved, or a backup is misconfigured. Check the edit dialog's backup order. |
 | Tuner found by Plex, no channels | `/lineup.json` returned 401: the tuner address has the wrong key. |

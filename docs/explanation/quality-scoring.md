@@ -23,7 +23,7 @@ The format registry merges built-ins with custom formats at runtime and caches t
 
 `extractAttributes()` normalises the parser output into the shape scoring reads. Only attributes the parser actually detected are set; an unrecognised resolution stays `unknown` rather than being guessed from file size. That is deliberate: a wrong resolution would change the ordering of candidates, and a missing one only costs the release some points.
 
-When scoring an existing file rather than a candidate, `buildExistingAttrs()` prefers the quality stored on the file row — written by ffprobe at import — and falls back to parsing the scene name or relative path. The stored HDR set wins over a re-parse, because a filename often loses HDR10+ but ffprobe does not.
+When scoring an existing file rather than a candidate, `buildExistingAttrs()` prefers the quality stored on the file row - written by ffprobe at import - and falls back to parsing the scene name or relative path. The stored HDR set wins over a re-parse, because a filename often loses HDR10+ but ffprobe does not.
 
 ## Additive scoring
 
@@ -79,7 +79,7 @@ Score is not the only gate. A release is rejected regardless of score when:
 | 15 | upgrade | upgrades are disabled for the profile, or the candidate is not an improvement (see below) |
 | 16 | delay | a delay profile says wait |
 
-Order matters. Identity and blocklist run before any scoring work, and upgrade runs after the candidate has already proven it is acceptable on its own terms — there is no point comparing a release you would never accept to a file you already have.
+Order matters. Identity and blocklist run before any scoring work, and upgrade runs after the candidate has already proven it is acceptable on its own terms - there is no point comparing a release you would never accept to a file you already have.
 
 ## How an upgrade is decided
 
@@ -117,7 +117,7 @@ A delay profile holds a release back so a better one can arrive first. It is app
 
 A delayed release is written to `pending_releases` with a `process_at` time. When a new release for the same movie or series scores higher, `addToPending()` marks the waiting row `superseded` straight away, so a superseded row is not grabbed later. The `pendingRelease` task, which runs every fifteen minutes, takes pending rows whose `process_at` has passed (highest score first) and tries to grab them through the normal pipeline with the delay stage skipped. A row is marked `expired` instead if its movie or series is gone or already has a file, a movie is no longer monitored, all target episodes have files, or the release has since been blocklisted; a failed grab blocklists the release briefly and expires the row. Rows older than 72 hours are cleaned up.
 
-If no delay profile is assigned to the movie or series — or the assigned one has been deleted or disabled — the first enabled delay profile (lowest `sort_order`) is used. If none is enabled, no delay applies.
+If no delay profile is assigned to the movie or series - or the assigned one has been deleted or disabled - the first enabled delay profile (lowest `sort_order`) is used. If none is enabled, no delay applies.
 
 ## Cutoff, honestly
 
@@ -145,5 +145,5 @@ Both candidates beat the existing file; the 2160p one beats it by more and ranks
 
 - Raise `minScore` to reject marginal releases outright, rather than relying on rank order.
 - Raise `minScoreIncrement` if upgrades keep landing for small gains; lower it if you want remux-level swaps.
-- Use custom formats for preferences, not for bans you also express as `excluded_sources` — a ban is a clearer signal and shows up as `banned` in the rejection.
+- Use custom formats for preferences, not for bans you also express as `excluded_sources` - a ban is a clearer signal and shows up as `banned` in the rejection.
 - Watch the rejection summary in the error text on a monitoring history row before changing anything. `not_upgrade`, `below_minimum` and `desired_quality` point at three different settings.

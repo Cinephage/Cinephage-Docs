@@ -24,7 +24,7 @@ Configure them at **Settings → Integrations → Download Clients**.
 | slskd | Soulseek | 5030 | API key | Destination folder | No | No |
 | Debrid providers | Debrid | 443 | API token | No | No, provider order instead | No |
 
-The five debrid providers — Real-Debrid, TorBox, Debrid-Link, AllDebrid and Premiumize — are covered
+The five debrid providers - Real-Debrid, TorBox, Debrid-Link, AllDebrid and Premiumize - are covered
 on [Other clients](/integrations/download-clients/others), along with aria2 and slskd.
 
 Streaming is not a download client. `.strm` playback and direct NZB streaming are configured on
@@ -52,9 +52,9 @@ servers and Cinephage writes the finished file into the root folder.
 2. Pick the client type from the grid; the port and name fill with that client's defaults.
 3. Fill **Connection**: **Name**, **Host**, **Port**, credentials, **Use SSL**, **Enabled**, and
    **Use URL Base** if the client is served under a path prefix. The **URL Base** field takes the
-   prefix only, not a full URL — `sabnzbd`, not `http://host:8080/sabnzbd`.
-4. Fill **Categories** — which category name a movie and a TV grab should use.
-5. Fill **Path Mapping** — what the client calls the download folder, and what Cinephage calls it.
+   prefix only, not a full URL - `sabnzbd`, not `http://host:8080/sabnzbd`.
+4. Fill **Categories** - which category name a movie and a TV grab should use.
+5. Fill **Path Mapping** - what the client calls the download folder, and what Cinephage calls it.
 6. Adjust **Download Behavior**, **Stalled downloads** and **Dead torrents** as needed.
 7. Select **Test connection**, then save.
 
@@ -168,7 +168,7 @@ of its own.
 Once a torrent has met its goals and paused, **Remove completed downloads from client once seed goals
 are met** decides what happens next. New clients are created with this on; debrid clients are
 created with it off. When it is on, Cinephage deletes the torrent and asks the client to delete its
-data — the imported file is already in the library and is not affected.
+data - the imported file is already in the library and is not affected.
 
 Seed goals come from the first of these that applies:
 
@@ -242,7 +242,7 @@ The messages are normalised before they reach the UI:
 | `Authentication failed. Check username/password or API key.` | Wrong credentials, or a reverse proxy answering the login page |
 | `Unable to reach the download client. Check host, port, SSL, and URL base.` | Client not listening on that interface, wrong port, or SSL where the client speaks plain HTTP |
 | `Connection timed out. Verify the service is online and reachable.` | Firewall dropping packets, or the client hung |
-| `Download client API endpoint not found. Check host, port, and URL base path.` | URL base missing or wrong — `sabnzbd` vs `/sabnzbd/` |
+| `Download client API endpoint not found. Check host, port, and URL base path.` | URL base missing or wrong - `sabnzbd` vs `/sabnzbd/` |
 | `Download client returned a server error. Check service health and try again.` | The client is up but failing internally |
 
 ## Health

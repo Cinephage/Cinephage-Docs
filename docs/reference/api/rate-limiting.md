@@ -23,7 +23,7 @@ the app clears them.
 | Activity stream | 15 minutes | 300 | `/api/activity/stream` |
 | Streaming | 1 minute | 30 | `/api/streaming/*` and `/api/livetv/stream/*` that are not exempt |
 
-The anonymous ceiling is deliberately low — it is sized for a shared NAT where a whole household
+The anonymous ceiling is deliberately low - it is sized for a shared NAT where a whole household
 looks like one client. The signed-in ceiling is high enough that page loads and polling never
 reach it: it exists so a script loop cannot hammer fan-out endpoints like `/api/calendar` without
 bound, which was previously possible because authenticated traffic was exempt entirely.
@@ -44,7 +44,7 @@ dropped, so a client cannot nominate its own origin or escape a limiter by rotat
 | Peer | Trusted by default |
 |---|---|
 | `127.0.0.0/8`, `::1/128` | Yes |
-| Any other address | No — replaced with the socket address |
+| Any other address | No - replaced with the socket address |
 
 A reverse proxy on another address must be named in `TRUSTED_PROXY_ADDRESSES`. When it is, the
 limiter walks the forwarded chain right to left and takes the first address that is not itself
@@ -56,7 +56,7 @@ private, so a client cannot prepend a fake entry.
 |---|---|
 | Anything outside `/api/` | Page loads and assets are not API traffic |
 | `/api/auth/*` | Better Auth runs its own database-backed limiter; a second in-memory limit would double-lock sign-in |
-| Playback routes when a valid key was presented | `/api/livetv/playlist.m3u`, `/api/livetv/epg.xml`, `/api/livetv/stream/*`, `/api/calendar/feed.ics`, and `/api/streaming/session/*`, `/api/streaming/usenet/*`, `/api/streaming/library/*`, `/api/streaming/music/*` — governed by the per-key limit instead |
+| Playback routes when a valid key was presented | `/api/livetv/playlist.m3u`, `/api/livetv/epg.xml`, `/api/livetv/stream/*`, `/api/calendar/feed.ics`, and `/api/streaming/session/*`, `/api/streaming/usenet/*`, `/api/streaming/library/*`, `/api/streaming/music/*` - governed by the per-key limit instead |
 
 The health and liveness probes (`/api/health`, `/api/ready`, `/api/radarr/ping`, `/api/sonarr/ping`) are public but not exempt from the in-memory limiter; they count against the anonymous bucket. The playback exemption only applies when the key actually validated. A request to `/api/streaming/session/...` with no key is rejected before it reaches the limiter's exemption check.
 
@@ -115,8 +115,8 @@ API keys carry their own counter, enforced by Better Auth's api-key plugin:
 | Key type | Window | Limit |
 |---|---|---|
 | Streaming key | 1 hour | 10000, enabled explicitly on the key row |
-| Main key | — | No per-key limit; the account bucket applies |
-| Calendar key | — | No per-key limit |
+| Main key | - | No per-key limit; the account bucket applies |
+| Calendar key | - | No per-key limit |
 
 Streaming keys are the only ones created with `rateLimitEnabled`, because they are the ones
 handed to media servers and embedded in URLs. Main and calendar keys fall back to the API limiter:
@@ -150,7 +150,7 @@ Playback is the one place where the API limiter and the key limiter overlap by d
 
 If a Jellyfin or Plex client starts returning `429` mid-playback, the usual cause is a client
 re-fetching the M3U playlist on every channel change while using a session rather than a key. Give
-it the streaming key — see [API authentication](/reference/api/authentication).
+it the streaming key - see [API authentication](/reference/api/authentication).
 
 ## Tuning
 

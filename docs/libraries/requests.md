@@ -16,7 +16,7 @@ Requests turn "can you get this" into a queue. A non-admin account files a reque
 
 Admins skip the queue entirely: a request filed by an admin is approved immediately, regardless of the auto-approve settings.
 
-The Requests page shows **All requests** to an admin — defaulting to the pending filter — and **My requests** to everyone else, with a quota card at the top.
+The Requests page shows **All requests** to an admin - defaulting to the pending filter - and **My requests** to everyone else, with a quota card at the top.
 
 ## Filing a request
 
@@ -25,7 +25,7 @@ The **Request** button appears on Discover pages for titles that are not in the 
 - A movie or album request is one call.
 - A series request asks which seasons or episodes you want. **Select all seasons** ticks everything; unaired episodes are counted and shown separately so nobody is surprised by a request for episodes that do not exist yet.
 
-The button is stateful. Once a request exists it shows the status instead — and a pending request gets a cancel control next to it.
+The button is stateful. Once a request exists it shows the status instead - and a pending request gets a cancel control next to it.
 
 Requests are refused when:
 
@@ -50,7 +50,7 @@ Quotas are per user, per media type, with an optional rolling window:
 | Movie quota | Limit and window in days |
 | Series quota | Limit and window in days |
 | Music quota | Limit and window in days |
-| Count series quota in | **Episodes** or **Seasons** — what one series request costs |
+| Count series quota in | **Episodes** or **Seasons** - what one series request costs |
 | Window (days) | Rolling window; blank means all time |
 | Unlimited | No limit |
 
@@ -71,7 +71,7 @@ Approving a request does the work:
 3. It adds the title to the library monitored, with subtitles requested and a search on add, at minimum availability **Released**.
 4. If the title is already in the library, it turns monitoring on and searches instead of adding a duplicate.
 
-A failed approval — TMDB unavailable, folder validation refused, import path broken — leaves the request in **Failed** with the reason, and notifies the admins. Failed requests can be retried, or removed.
+A failed approval - TMDB unavailable, folder validation refused, import path broken - leaves the request in **Failed** with the reason, and notifies the admins. Failed requests can be retried, or removed.
 
 Declining requires a reason. The requester sees it, so "no" without an explanation is not an option the UI offers.
 
@@ -91,14 +91,14 @@ Admins can act on many requests at once: select rows, then approve or decline in
 | Fulfilled | The title is available in the library |
 | Failed | The add or search failed; the reason is on the request |
 
-**Mark fulfilled** exists for the cases where availability tracking will not settle by itself — a title you sourced outside Cinephage, for example. It skips the tracking and closes the request.
+**Mark fulfilled** exists for the cases where availability tracking will not settle by itself - a title you sourced outside Cinephage, for example. It skips the tracking and closes the request.
 
 ## Expiry and cooldown
 
 Two timers keep the queue from rotting:
 
-- **Pending request expiry (days)** — pending requests are declined automatically when they age out. The default is 30 days; `0` disables expiry.
-- **Re-request cooldown after a decline (days)** — blocks the same title for a number of days after a decline. The default is 7; `0` allows an immediate re-request.
+- **Pending request expiry (days)** - pending requests are declined automatically when they age out. The default is 30 days; `0` disables expiry.
+- **Re-request cooldown after a decline (days)** - blocks the same title for a number of days after a decline. The default is 7; `0` allows an immediate re-request.
 
 Expiry declines the request the same way an admin would, and the requester is notified.
 
@@ -106,15 +106,15 @@ Expiry declines the request the same way an admin would, and the requester is no
 
 Three levels decide auto-approval, first match wins:
 
-1. The requester is an admin — always approved.
-2. The user has an auto-approve override on their account — that value.
-3. The global **Auto-approve movie / series / music requests** switches — the default is off for all three.
+1. The requester is an admin - always approved.
+2. The user has an auto-approve override on their account - that value.
+3. The global **Auto-approve movie / series / music requests** switches - the default is off for all three.
 
 A per-user override is set on the user's page under **Auto-approve override**, where **Use global setting** is the inherit option. The same page can disable requesting for that account entirely.
 
 ## Notifications
 
-Requests have their own notification feed — the bell on the Requests page — with a live update channel, plus external delivery if you have a notification connection configured.
+Requests have their own notification feed - the bell on the Requests page - with a live update channel, plus external delivery if you have a notification connection configured.
 
 | Event | Goes to |
 |---|---|
@@ -143,7 +143,7 @@ The global settings live under **Settings → System → Requests**:
 | Pending request expiry | 30 days | `0` disables |
 | Re-request cooldown after a decline | 7 days | `0` allows immediate |
 
-Per-user overrides — auto-approval, disabled requesting, quota overrides — are on the user's own settings page.
+Per-user overrides - auto-approval, disabled requesting, quota overrides - are on the user's own settings page.
 
 ## What requests do not do
 
@@ -155,7 +155,7 @@ Requests also never bypass quality rules. A requester cannot ask for a specific 
 
 | Symptom | Cause |
 |---|---|
-| Requester sees "Waiting for destination" | No writable root folder for that media type — add one under **Settings → Library & Storage → Root Folders** |
+| Requester sees "Waiting for destination" | No writable root folder for that media type - add one under **Settings → Library & Storage → Root Folders** |
 | Request approved but nothing downloads | No indexer match, or the title is below minimum availability |
 | Quota says full with nothing pending | Failed or approved-but-unfulfilled requests still count |
 | Can't re-request a declined title | Cooldown window; wait it out or clear the setting |

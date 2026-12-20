@@ -5,7 +5,7 @@ description: Where guide data comes from, how channels are matched to it, when i
 
 # EPG
 
-The EPG is programme data — title, description, times, category, credits — kept in Cinephage's
+The EPG is programme data - title, description, times, category, credits - kept in Cinephage's
 database and matched to your lineup channels. It answers three questions: what is on now, what is on
 next, and what does the exported XMLTV contain.
 
@@ -17,10 +17,10 @@ Guide data is pulled per account, so each account is its own source.
 
 | Provider | Default source | Override |
 |---|---|---|
-| Stalker Portal | The portal's own EPG endpoint (`get_epg_info`) | Not used — Stalker guide sync reads only the portal's own EPG endpoint; the form's **EPG URL** is not saved for Stalker accounts |
+| Stalker Portal | The portal's own EPG endpoint (`get_epg_info`) | Not used - Stalker guide sync reads only the portal's own EPG endpoint; the form's **EPG URL** is not saved for Stalker accounts |
 | XStream Codes | The panel's own EPG endpoints (`get_epg`, `get_simple_data_table`, `get_short_epg`) | An XMLTV **EPG URL** on the account; if it returns no programmes, Cinephage falls back to the panel endpoints |
 | M3U Playlist | The **EPG URL** on the account, or an XMLTV URL declared in the playlist header | The account field, which wins |
-| Cinephage IPTV | None — guide sync returns no programmes yet | None (a per-channel **EPG source override** can borrow another channel's guide) |
+| Cinephage IPTV | None - guide sync returns no programmes yet | None (a per-channel **EPG source override** can borrow another channel's guide) |
 | Cinephage Live | The Cinephage Live event schedule | None |
 
 M3U playlists often declare their guide in the `#EXTM3U` header. When the account has no EPG URL,
@@ -39,7 +39,7 @@ Guide sync runs on a timer. The defaults:
 |---|---|---|---|
 | Sync interval | 6 hours | 1–168 hours | **EPG → Status → EPG Settings** |
 | Keep past programmes | 48 hours | 24–720 hours | Same |
-| Cleanup | Every hour | — | Fixed |
+| Cleanup | Every hour | - | Fixed |
 
 Changes apply on the scheduler's next tick (it polls once a minute); no restart. Each sync requests
 roughly 48 hours of history and 72 hours of future programmes from the provider, so the guide fills
@@ -70,13 +70,13 @@ Matching decides which programmes appear under which channel. A lineup channel g
 1. **Its own cached channel.** By default a channel reads the guide rows stored for its own cached
    provider channel id.
 2. **EPG source override.** **Set EPG Source** points a channel at another channel's guide data. Use
-   it when a provider's guide is attached to a channel you did not add — a duplicate feed, or a
+   it when a provider's guide is attached to a channel you did not add - a duplicate feed, or a
    differently numbered copy of the same station.
 3. **Automatic attach by name.** When a lineup channel has no override and one of the account's
    other channels has guide data, Cinephage can attach it. Candidates must normalise to the same
    channel name (region prefixes, quality markers and bracketed metadata removed); a candidate in
    the same provider category wins, then an exact name, then the most programmes. If two candidates
-   tie, no attachment is made — a wrong guess is worse than a missing guide.
+   tie, no attachment is made - a wrong guess is worse than a missing guide.
 
 The **EPG ID** field is not a matching input: it only sets the channel id written to the exported
 playlist and XMLTV (`tvg-id` and `<channel id>`). Nothing is matched by channel number. Two providers
@@ -118,7 +118,7 @@ program with no variant in the chosen language falls back to the untagged text.
 Work down this list; each step is a different failure.
 
 1. **Is the account synced?** Guide rows attach to cached channels. An account whose channel sync
-   failed has nothing to attach guide data to. Fix the sync first — [Accounts](/live-tv/accounts).
+   failed has nothing to attach guide data to. Fix the sync first - [Accounts](/live-tv/accounts).
 2. **Does the account report an EPG error?** **Status** shows "EPG not configured" when the provider
    has no guide and no EPG URL is set, and "EPG unreachable" with the message when a URL is set but
    fails. An XStream account with an XMLTV EPG URL that needs credentials fails here when the URL
@@ -129,7 +129,7 @@ Work down this list; each step is a different failure.
    that shows nothing for yesterday may be outside the retention you set.
 5. **Does the provider send anything for that channel?** Some portals carry guide data for a subset
    of channels only. Coverage will show those as **Missing** however often you sync, and no setting
-   fixes it — use an EPG source override from a channel that does have data, or (for XStream and M3U
+   fixes it - use an EPG source override from a channel that does have data, or (for XStream and M3U
    accounts) an external XMLTV URL on the account.
 
 If the guide tab is populated but programmes are attached to the wrong channel, the cause is almost

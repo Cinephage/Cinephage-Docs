@@ -19,7 +19,7 @@ The dialog is longer than the movie one because it has to decide what to monitor
 | Quality profile | Grading and upgrade rules for episodes |
 | Monitor | The initial monitoring scope (table below) |
 | Season Selection | Which seasons are ticked; changing it overrides the scope for those seasons |
-| Monitor new items | **All** or **None** — whether future episodes and seasons get monitored automatically |
+| Monitor new items | **All** or **None** - whether future episodes and seasons get monitored automatically |
 | Monitor specials | Whether season 0 is included |
 | Series Type | **Standard** (season/episode numbering), **Anime** (absolute numbering), **Daily** (date-based episodes) |
 | Use Season Folders | Whether episodes are filed under `Season NN` subfolders |
@@ -38,7 +38,7 @@ The dialog is longer than the movie one because it has to decide what to monitor
 | Last Season | The highest-numbered season only |
 | Recent | Episodes that have not aired, plus anything aired in the last 90 days |
 | Pilot | S1E1 only |
-| None | Nothing — the series row exists, nothing is monitored |
+| None | Nothing - the series row exists, nothing is monitored |
 
 **Monitor new items** is a separate switch and it is easy to miss: a series monitored with scope **Missing** and **Monitor new items → None** will not pick up episodes that air next month.
 
@@ -54,8 +54,8 @@ The detail page turns series monitoring on and off. Turning it on for a series t
 
 Two buttons answer it:
 
-- **Series only** — sets the series flag and leaves seasons and episodes as they are.
-- **Yes, enable all** — sets the series flag and monitors every season above 0 and every episode in them.
+- **Series only** - sets the series flag and leaves seasons and episodes as they are.
+- **Yes, enable all** - sets the series flag and monitors every season above 0 and every episode in them.
 
 **Series only** is the button that produces the classic "why is nothing happening" library: the series is monitored, the episodes are not, so no episode is eligible for search and none appear on the calendar.
 
@@ -90,7 +90,7 @@ Searching TV is scoped, and the header buttons are narrower than they look:
 | Season search | Releases for that season: packs and the episodes inside it |
 | Episode search | A single episode |
 
-Automatic episode searches cascade: series packs first, then a season pack for each season that is at least 50% missing, then individual episode searches — capped at 40 episode searches per series in one run, so a large back catalogue cannot burn an indexer's API quota in a single pass. Once an episode is covered by a grabbed pack it is skipped for the rest of the run.
+Automatic episode searches cascade: series packs first, then a season pack for each season that is at least 50% missing, then individual episode searches - capped at 40 episode searches per series in one run, so a large back catalogue cannot burn an indexer's API quota in a single pass. Once an episode is covered by a grabbed pack it is skipped for the rest of the run.
 
 Each episode row reports its own search state, so a failed episode search does not look like a failed series.
 
@@ -115,24 +115,24 @@ Episode files are attached per episode; a season pack import creates one file ro
 
 Two file-level operations live on the detail page:
 
-- **Rename files** — re-files every episode file of the series using the current naming settings and the Naming tokens in [Naming](/quality/naming).
-- **Import** — opens the import wizard pre-targeted at this series, which is what you want for a folder of episodes sitting outside the library.
+- **Rename files** - re-files every episode file of the series using the current naming settings and the Naming tokens in [Naming](/quality/naming).
+- **Import** - opens the import wizard pre-targeted at this series, which is what you want for a folder of episodes sitting outside the library.
 
 Deleting is available per episode, per season, and for the whole series, with the choice of removing only the database rows or the files as well.
 
 ## Upgrades and cutoff
 
-Episode upgrades follow the same profile rules as movies: minimum score to accept, minimum improvement to replace, and **Allow Upgrades** as the switch that permits replacement at all. The score panel on an episode file reports **At cutoff**, **Below cutoff**, **No cutoff** or **Upgrades disabled** — the cutoff is the profile's target score and is displayed, not enforced; upgrades keep running while **Allow Upgrades** is on. The **Upgrade Search** task works through monitored episodes that already have a file.
+Episode upgrades follow the same profile rules as movies: minimum score to accept, minimum improvement to replace, and **Allow Upgrades** as the switch that permits replacement at all. The score panel on an episode file reports **At cutoff**, **Below cutoff**, **No cutoff** or **Upgrades disabled** - the cutoff is the profile's target score and is displayed, not enforced; upgrades keep running while **Allow Upgrades** is on. The **Upgrade Search** task works through monitored episodes that already have a file.
 
-Custom formats are the practical lever here — a profile that scores HDR10 and a specific release group higher will replace a plain 1080p WEB-DL over time, one task run at a time. See [Scoring](/quality/scoring).
+Custom formats are the practical lever here - a profile that scores HDR10 and a specific release group higher will replace a plain 1080p WEB-DL over time, one task run at a time. See [Scoring](/quality/scoring).
 
 ## Troubleshooting a series that never downloads
 
 | Symptom | Usual cause |
 |---|---|
-| No episodes on the calendar | Episodes unmonitored — usually because the series was enabled with **Series only** |
+| No episodes on the calendar | Episodes unmonitored - usually because the series was enabled with **Series only** |
 | Episodes exist but nothing searches | **Monitor new items** set to None, or the episode aired before the series was added and the scope was **Future** |
-| Search runs, nothing grabbed | Profile rejects every candidate, or no TV indexer is enabled — check [Indexers](/integrations/indexers) |
+| Search runs, nothing grabbed | Profile rejects every candidate, or no TV indexer is enabled - check [Indexers](/integrations/indexers) |
 | Folder imported but episodes show as missing | Season mapping failed on import; see [Import](/libraries/import-existing) |
 | Episode file present but the episode shows no file | The file was matched to a different episode number; use **Rename files** or a manual match |
 | Series at 100% but still searching | The Upgrade Search task is replacing files below cutoff, not looking for missing ones |

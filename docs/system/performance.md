@@ -46,7 +46,7 @@ from the environment.
 | `WORKER_MAX_LOGS` | 1000 | Log lines buffered per worker |
 
 Exceeding a limit does not queue: the spawn throws a concurrency error at the call site. That is why a
-pool set too low can look like work silently not happening — the log line to look for is a
+pool set too low can look like work silently not happening - the log line to look for is a
 `ConcurrencyLimitError` naming the pool and the limit.
 
 :::note
@@ -54,7 +54,7 @@ pool set too low can look like work silently not happening — the log line to l
 searches run on the search pool. Setting it has no effect.
 :::
 
-A value of `0` is documented in the code as "unlimited", and the worker manager does treat `0` that way —
+A value of `0` is documented in the code as "unlimited", and the worker manager does treat `0` that way -
 but the environment parser falls back to the default when the parsed number is falsy, so `0` in `.env`
 gives you the default, not unlimited. Leave these at defaults unless you have measured a reason.
 
@@ -80,7 +80,7 @@ skipped with a debug log rather than queued. Large `IN (...)` queries are chunke
 a SQLite parameter limit workaround, not a tunable.
 
 Files that `ffprobe` cannot read are not imported. A file that is still being written, or is a fragment
-adopted by mistake, fails at the probe and the import is marked failed — that is intentional, and it is
+adopted by mistake, fails at the probe and the import is marked failed - that is intentional, and it is
 the reason a "finished" download with a partial file does not land in the library.
 
 ## Subtitle work
@@ -131,7 +131,7 @@ source reads them; they are leftovers from an earlier provider-selection design.
 changes nothing.
 :::
 
-The extraction cache directory and its cleanup service exist, with retention fixed at 48 hours — the
+The extraction cache directory and its cleanup service exist, with retention fixed at 48 hours - the
 selector on **Settings → Integrations → Streaming** is disabled and the page says custom configuration
 is coming. In this build the streaming path rejects RAR-only releases and its extracted-file lookup is
 a stub that always returns null, so nothing is served from the cache; the **Settings → Integrations →
@@ -221,7 +221,7 @@ instantly.
 5. Do not shorten search intervals to make things "faster". They make indexers rate-limit you, which is
    slower.
 6. If the database has grown far beyond the size of your library data, check that the one-time `VACUUM`
-   ran after upgrading — its log line appears once; the regular incremental pass on later
+   ran after upgrading - its log line appears once; the regular incremental pass on later
    initializations is silent.
 
 Environment variables are listed in full, with defaults, in

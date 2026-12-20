@@ -13,12 +13,12 @@ The page is admin-only.
 
 | Tab | Shows |
 |---|---|
-| Active Downloads | Queue rows still in play — downloading, seeding, paused, waiting |
+| Active Downloads | Queue rows still in play - downloading, seeding, paused, waiting |
 | History | Finished rows: imported, streaming, failed, rejected, removed |
 | Unmatched | Downloads sitting in a client that Cinephage cannot tie to a library item |
 | Searches | What the searches returned, including the ones that returned nothing |
 
-The page opens on **Active Downloads** when the queue is not empty — or when a manual import job is running, since an import has no queue row of its own — and on **History** otherwise.
+The page opens on **Active Downloads** when the queue is not empty - or when a manual import job is running, since an import has no queue row of its own - and on **History** otherwise.
 
 ## Row states
 
@@ -33,7 +33,7 @@ Each row carries one status badge. The badge is the same for a queued download a
 | Failed | Download or import failed; the reason is on the row |
 | Removed | Removed from the queue |
 | Imported | Filed into the library; a torrent that is imported while still seeding shows **Seeding**, not Imported |
-| Rejected | Refused before or during the grab — quality, upgrade rules, blocklist |
+| Rejected | Refused before or during the grab - quality, upgrade rules, blocklist |
 | Streaming | Served as a stream rather than a file |
 
 The Active tab filters by **status** (all, downloading, seeding, paused), **media type**, **protocol** (torrent, usenet, streaming), **indexer**, **download client**, release group, resolution, and a date range. **Upgrades only** narrows to rows that replace an existing file.
@@ -49,10 +49,10 @@ The Active tab filters by **status** (all, downloading, seeding, paused), **medi
 | Mark failed, blocklist and search | Gives up: removes the torrent and its files, blocklists the release, and starts a new search |
 | Add to blocklist | Blocklists the release without touching the download |
 
-Bulk actions mirror those: pause, resume, cancel (with partial-file deletion), remove failed, retry failed, and **Clear All Failed**. **Re-link Orphans** scans the download clients for downloads that are still active but have no queue row — typically after **Clear All Failed** was used while the download was running — and recreates those rows from the failed history, matched by info hash, keeping the media association.
+Bulk actions mirror those: pause, resume, cancel (with partial-file deletion), remove failed, retry failed, and **Clear All Failed**. **Re-link Orphans** scans the download clients for downloads that are still active but have no queue row - typically after **Clear All Failed** was used while the download was running - and recreates those rows from the failed history, matched by info hash, keeping the media association.
 
 :::warning
-"Remove" and "Cancel" can delete data on disk. The confirmation says how many downloads and whether their files go with them. Read it before confirming — there is no undo, and a hardlinked file that is deleted is only gone from the library if no other link exists.
+"Remove" and "Cancel" can delete data on disk. The confirmation says how many downloads and whether their files go with them. Read it before confirming - there is no undo, and a hardlinked file that is deleted is only gone from the library if no other link exists.
 :::
 
 ## Swarm health
@@ -79,7 +79,7 @@ History rows record outcomes, not processes:
 | Imported | Filed into the library |
 | Streaming | Served as a stream rather than a file |
 | Failed | Download or import failed, with a reason |
-| Rejected | Refused before or during the grab — quality, upgrade rules, blocklist |
+| Rejected | Refused before or during the grab - quality, upgrade rules, blocklist |
 | Removed | Removed from the queue or the library |
 
 Each row keeps the release name, indexer, protocol, size, quality, release group, the timestamps that matter (grabbed, completed, imported) and the import method:
@@ -92,7 +92,7 @@ Each row keeps the release name, indexer, protocol, size, quality, release group
 | Symlinked | A link was created |
 | Already in library | The target existed and the transfer was skipped |
 
-A "Copied" row on a setup that expects hardlinks is the fastest signal that the download folder and the library folder are on different filesystems or different mounts — which is a configuration problem, not a download problem.
+A "Copied" row on a setup that expects hardlinks is the fastest signal that the download folder and the library folder are on different filesystems or different mounts - which is a configuration problem, not a download problem.
 
 History filters add **Include no results** and the date range to the active-tab set. **History Management** offers retention, **Purge Older** (7, 14, 30, 60 or 90 days), **Purge All**, and **Delete Selected**, with an option to also remove the corresponding downloads from the client.
 
@@ -105,25 +105,25 @@ The Searches tab is the indexer side of the story:
 | Grabbed | A release was found and grabbed |
 | Searched | The search ran and something was returned, but nothing was grabbed |
 | No Results | Every indexer answered with nothing |
-| Skipped | The search did not run — monitoring, availability, or a rule |
+| Skipped | The search did not run - monitoring, availability, or a rule |
 
 No-results rows are hidden by default because they are noisy. **Include no results** turns them on, which is exactly what you want when diagnosing a title that never downloads: a wall of "No Results" means indexers, a wall of rejected candidates means the quality profile.
 
-The tab is also where searches are controlled. **Pause All** / **Resume All** stop and restart every automatic search task — including a manual Run Now — until resumed, and each row's detail panel shows the search type, the indexers queried and the recent attempts. Selecting rows gives **Search Now**, **Reset Failure Count**, **Pause** / **Resume** for one item's auto-search, and **Delete Selected**; **Paused only** narrows the list to items whose auto-search is paused.
+The tab is also where searches are controlled. **Pause All** / **Resume All** stop and restart every automatic search task - including a manual Run Now - until resumed, and each row's detail panel shows the search type, the indexers queried and the recent attempts. Selecting rows gives **Search Now**, **Reset Failure Count**, **Pause** / **Resume** for one item's auto-search, and **Delete Selected**; **Paused only** narrows the list to items whose auto-search is paused.
 
 ## Unmatched
 
-The Unmatched tab lists downloads that exist in a download client but are not tracked by Cinephage — typically a torrent you added by hand, or one whose grab record was lost. Each row can be:
+The Unmatched tab lists downloads that exist in a download client but are not tracked by Cinephage - typically a torrent you added by hand, or one whose grab record was lost. Each row can be:
 
-- **Attach** — links the download to an existing library item, if the title is already there,
-- **Track download** — tracks it for auto-import, which imports it on completion, or
-- **Import** — opens the wizard, with full review.
+- **Attach** - links the download to an existing library item, if the title is already there,
+- **Track download** - tracks it for auto-import, which imports it on completion, or
+- **Import** - opens the wizard, with full review.
 
 That is a different problem from files the library scan could not identify; those are on [Unmatched files](/libraries/unmatched).
 
 ## Live updates
 
-The queue refreshes over a live channel, so progress, status changes and new rows appear without reloading. The refresh control forces a poll if the stream has dropped. A queue row that never moves while the client shows progress usually means the client connection broke — check [Download clients](/integrations/download-clients).
+The queue refreshes over a live channel, so progress, status changes and new rows appear without reloading. The refresh control forces a poll if the stream has dropped. A queue row that never moves while the client shows progress usually means the client connection broke - check [Download clients](/integrations/download-clients).
 
 ## Reading a stuck queue
 

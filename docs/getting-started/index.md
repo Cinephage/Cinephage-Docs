@@ -14,13 +14,13 @@ Three things decide whether the install goes smoothly:
 
 1. **Where the data lives.** Cinephage keeps its database inside one data directory (`/config/data`
    in Docker, `./data` on bare metal). Point that at persistent storage and back it up.
-2. **Where the media lives.** You need at least one writable folder per media type you use — movies,
+2. **Where the media lives.** You need at least one writable folder per media type you use - movies,
    TV and music. Cinephage writes into these folders; it does not manage the disk for
    you.
 3. **A TMDB API key.** All movie and TV metadata comes from TMDB, and the app cannot add or search
    for a title without it. The key is free.
 
-Everything else — indexers, download clients, subtitles, notifications — can be added later from the
+Everything else - indexers, download clients, subtitles, notifications - can be added later from the
 dashboard and Settings.
 
 ## Choose an installation method
@@ -32,7 +32,7 @@ dashboard and Settings.
 
 Both methods run the same application and read the same environment variables. Docker is the
 recommended path: the image ships `ffmpeg`, `ffprobe` and OCR tooling, and provisions the headless
-browser used for Cloudflare challenges on first boot — all of which you would otherwise install
+browser used for Cloudflare challenges on first boot - all of which you would otherwise install
 yourself.
 
 The minimums are on [Requirements](/getting-started/requirements): a TMDB API key, Docker or
@@ -79,7 +79,7 @@ matter are the metadata and the files, and both can be re-established.
 | Pre-update and scheduled backups | `DATA_DIR/backups/` | Same volume |
 | Indexer definitions and list presets | `DATA_DIR/indexers`, `DATA_DIR/external-lists` | Same volume; the bundled set is re-copied on every boot, custom files are not |
 | Media | Your root folders | Your own media backups |
-| Logs | `DATA_DIR/logs` and container stdout | Nothing — they are diagnostic |
+| Logs | `DATA_DIR/logs` and container stdout | Nothing - they are diagnostic |
 
 The database is the only thing that cannot be rebuilt from the filesystem, so it is the thing to back
 up first.

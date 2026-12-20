@@ -45,18 +45,18 @@ The example values come from *Heat* (1995), Bluray 1080p, x265, DTS-HD MA 5.1, r
 | `{OriginalCleanTitle}` | `SeriesOriginalCleanTitle`, `MovieOriginalCleanTitle` | `Heat` | `Andor` |
 | `{Year}` | `Release Year`, `Series Year` | `1995` | `2022` |
 
-`Title` keeps punctuation as-is; `CleanTitle` removes `<> " / \ | ? *` and collapses whitespace. Neither touches colons the way the final clean-up pass does — that is `colonReplacement`, applied afterwards to the whole name.
+`Title` keeps punctuation as-is; `CleanTitle` removes `<> " / \ | ? *` and collapses whitespace. Neither touches colons the way the final clean-up pass does - that is `colonReplacement`, applied afterwards to the whole name.
 
 ### Quality
 
 | Token | Aliases | Movie example | Notes |
 |---|---|---|---|
-| `{Quality}` | — | `Bluray-1080p` | Source and resolution |
+| `{Quality}` | - | `Bluray-1080p` | Source and resolution |
 | `{QualityFull}` | `Quality Full`, `Quality Source` | `Proper Bluray-1080p` | Adds `Proper` / `Repack` |
 | `{Resolution}` | `Quality Title` | `1080p` | Resolution only |
 | `{Source}` | `Quality Type` | `Bluray` | Source only |
-| `{Proper}` | — | `PROPER` | Empty when not a proper |
-| `{Repack}` | — | `REPACK` | Empty when not a repack |
+| `{Proper}` | - | `PROPER` | Empty when not a proper |
+| `{Repack}` | - | `REPACK` | Empty when not a repack |
 
 Sources are normalised: `blu-ray`, `bdrip`, and `brrip` all render `Bluray`; `web-dl` renders `WEB-DL`; `webrip` renders `WEBRip`. An unknown source renders nothing rather than the literal word "unknown".
 
@@ -69,7 +69,7 @@ All quality tokens render empty when **Include Quality** is off.
 | `{VideoCodec}` | `Codec`, `MediaInfo VideoCodec` | `x264` |
 | `{HDR}` | `MediaInfo VideoDynamicRangeType` | `HDR10` |
 | `{BitDepth}` | `MediaInfo VideoBitDepth` | `10` |
-| `{3D}` | — | `3D` (empty when not 3D) |
+| `{3D}` | - | `3D` (empty when not 3D) |
 
 Codecs normalise to `x264`, `x265`, `AV1`, `VP9`, `XviD`, `DivX`, `MPEG2`. HDR normalises to `DV`, `HDR10`, `HDR10+`, or `HLG`; Dolby Vision profiles with an HDR10 base layer still render `DV`. Video, audio, and bit-depth tokens render empty when **Include Media Info** is off.
 
@@ -79,7 +79,7 @@ Codecs normalise to `x264`, `x265`, `AV1`, `VP9`, `XviD`, `DivX`, `MPEG2`. HDR n
 |---|---|---|
 | `{AudioCodec}` | `MediaInfo AudioCodec` | `DTS-HD MA` |
 | `{AudioChannels}` | `Audio`, `Audio Channels`, `MediaInfo AudioChannels`, `MediaInfo AudioChannelsFriendly` | `5.1` |
-| `{AudioLanguages}` | — | `en` |
+| `{AudioLanguages}` | - | `en` |
 
 `AudioLanguages` lists canonical language tags once each, space-separated, skipping duplicates and unknown tracks. A file with only unknown tracks renders `und`.
 
@@ -88,12 +88,12 @@ Codecs normalise to `x264`, `x265`, `AV1`, `VP9`, `XviD`, `DivX`, `MPEG2`. HDR n
 | Token | Aliases | Movie example | Episode example |
 |---|---|---|---|
 | `{ReleaseGroup}` | `Group`, `Release Group` | `GRP` | `GRP` |
-| `{Edition}` | `Edition Tags` | `Directors Cut` | — |
+| `{Edition}` | `Edition Tags` | `Directors Cut` | - |
 | `{TmdbId}` | `TMDB Id` | `949` | `83867` |
-| `{TvdbId}` | `TVDb Id` | — | `393189` |
-| `{ImdbId}` | `IMDb Id` | `tt0113277` | — |
-| `{MediaId}` | `MovieId` | `{tmdb-949}` | — |
-| `{SeriesId}` | — | — | `{tvdb-393189}` |
+| `{TvdbId}` | `TVDb Id` | - | `393189` |
+| `{ImdbId}` | `IMDb Id` | `tt0113277` | - |
+| `{MediaId}` | `MovieId` | `{tmdb-949}` | - |
+| `{SeriesId}` | - | - | `{tvdb-393189}` |
 
 `MediaId` and `SeriesId` include their own braces, because Plex and Emby read them as an id hint. With **Media Server ID Format** set to Jellyfin they render `[tmdbid-949]` and `[tvdbid-393189]` instead. Use `{TmdbId}` when you want the bare number.
 
@@ -103,12 +103,12 @@ Codecs normalise to `x264`, `x265`, `AV1`, `VP9`, `XviD`, `DivX`, `MPEG2`. HDR n
 
 | Token | Aliases | Example |
 |---|---|---|
-| `{Season}` | — | `1` — `S{Season:00}` gives `S01` |
-| `{Episode}` | — | `1` — `E{Episode:00}` gives `E01` |
+| `{Season}` | - | `1` - `S{Season:00}` gives `S01` |
+| `{Episode}` | - | `1` - `E{Episode:00}` gives `E01` |
 | `{EpisodeTitle}` | `Episode Title` | `Kassa` |
-| `{EpisodeCleanTitle}` | — | `Kassa` |
-| `{Absolute}` | `Absolute Episode` | `1` — `{Absolute:000}` gives `001` |
-| `{SeasonYear}` | — | `2022`, the year the season first aired |
+| `{EpisodeCleanTitle}` | - | `Kassa` |
+| `{Absolute}` | `Absolute Episode` | `1` - `{Absolute:000}` gives `001` |
+| `{SeasonYear}` | - | `2022`, the year the season first aired |
 | `{AirDate}` | `Air Date` | `2022-09-21` |
 
 `Season` and `Episode` are bare numbers: the `S` and `E` are literal text in the scheme, not part of the token. Multi-episode files render according to **Multi-Episode Style**:
@@ -128,7 +128,7 @@ With `S{Season:00}E{Episode:00}` and `range`, a three-episode file becomes `S01E
 | Token | Aliases | Movie example |
 |---|---|---|
 | `{Collection}` | `Movie Collection` | `Spider-Man Collection` |
-| `{CleanCollectionTitle}` | — | `Spider-Man Collection` |
+| `{CleanCollectionTitle}` | - | `Spider-Man Collection` |
 
 Collection tokens need a TMDB collection id on the movie. Without one they render empty, which is what makes `{edition-{Edition}}`-style conditionals useful for folder schemes too.
 
@@ -204,7 +204,7 @@ Anime, which keeps absolute numbering in the name so a long-running show is stil
 One Piece (1999) - S01E01 - 001 - I'm Luffy! The Man Who's Gonna Be King of the Pirates! [WEBRip-1080p][x264][AAC 2.0]-GRP.mkv
 ```
 
-The naming settings page offers a three-part picker — server (Plex, Jellyfin, Emby, Kodi, generic), style (recommended, compact, scene, original release title, anime-focused), and detail (minimal, balanced) — and combines them into one scheme. Every component remains editable afterwards under **Settings → Library & Storage → Naming**.
+The naming settings page offers a three-part picker - server (Plex, Jellyfin, Emby, Kodi, generic), style (recommended, compact, scene, original release title, anime-focused), and detail (minimal, balanced) - and combines them into one scheme. Every component remains editable afterwards under **Settings → Library & Storage → Naming**.
 
 ## Validation
 

@@ -84,7 +84,7 @@ It collects version and commit, OS, and a scoped slice of log history, then give
 | Errors | Warnings and errors from every domain over 24 hours |
 | All | The full persisted history, trimmed to a character budget |
 
-Log lines are redacted when they are written. The reporter applies the same redaction again before assembling the block, so a pasted report should not contain credentials — but check before you post, especially if you added lines manually.
+Log lines are redacted when they are written. The reporter applies the same redaction again before assembling the block, so a pasted report should not contain credentials - but check before you post, especially if you added lines manually.
 
 ### From the container
 
@@ -140,10 +140,10 @@ The last point matters: if Prowlarr has a working definition, attaching the trac
 ## What not to post
 
 - API keys, indexer passkeys, tracker cookies, session cookies, or the contents of `.env`.
-- Full magnet links or download URLs from private trackers — they can carry your passkey.
+- Full magnet links or download URLs from private trackers - they can carry your passkey.
 - Screenshots of logs when text would do; text can be searched and quoted.
 
-If you realise after posting that you included a credential, rotate it. Deleting the message is not enough — issues and chat history are cached and indexed.
+If you realise after posting that you included a credential, rotate it. Deleting the message is not enough - issues and chat history are cached and indexed.
 
 ## When nothing happens
 

@@ -24,7 +24,7 @@ Add it at **Settings → Integrations → Download Clients → Add Download Clie
 | **Use URL Base** / **URL Base** | For a reverse proxy that publishes NZBGet under a prefix |
 
 Credentials are sent as HTTP basic auth, but only when **both** fields are filled. A username without
-a password produces an unauthenticated request, which NZBGet rejects — so enter both or neither,
+a password produces an unauthenticated request, which NZBGet rejects - so enter both or neither,
 depending on how the control interface is configured.
 
 The API lives at `/jsonrpc` under the configured base. Every call is a JSON-RPC method: `version`,
@@ -63,7 +63,7 @@ which is the behaviour you want when a retry and a fresh search overlap.
 
 Which call is used depends on what Cinephage has: an NZB already in hand goes through `append` as
 base64, while a bare download URL goes through `appendurl` and leaves the fetching to NZBGet. The
-two paths fail differently — the first fails in Cinephage, when it cannot retrieve the NZB, and the
+two paths fail differently - the first fails in Cinephage, when it cannot retrieve the NZB, and the
 second fails in NZBGet, with whatever error the tracker returned to it.
 
 ## Removal
@@ -95,7 +95,7 @@ turn a working queue red.
 ## Test connection
 
 The test calls `status`, then `version`, then `config` for `MainDir`. Only the first two decide
-success: a `config` call that fails — which happens when the control account is restricted — leaves
+success: a `config` call that fails - which happens when the control account is restricted - leaves
 the save path blank and the test still passes. The reported save path is `MainDir`, not the category
 destination, so a blank path here does not mean imports will fail.
 
@@ -118,6 +118,6 @@ reports. See [Streaming](/integrations/streaming).
 | Files import from the wrong folder | **Client Path** does not match NZBGet's `MainDir` |
 | Same release added twice | The NZB has no info hash, so NZBGet's dupe key cannot match it |
 
-Category problems in NZBGet are silent by design — the download succeeds and imports from the
+Category problems in NZBGet are silent by design - the download succeeds and imports from the
 default folder, which is why a wrong `DestDir` looks like a naming bug rather than a configuration
 one.

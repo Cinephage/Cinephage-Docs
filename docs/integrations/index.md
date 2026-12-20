@@ -106,8 +106,8 @@ services:
       - /mnt/downloads:/downloads
 ```
 
-Here the two containers disagree about the name — the client calls it `/downloads`, Cinephage calls
-it `/mnt/downloads` — so the client entry needs `Client Path: /downloads` and
+Here the two containers disagree about the name - the client calls it `/downloads`, Cinephage calls
+it `/mnt/downloads` - so the client entry needs `Client Path: /downloads` and
 `Local Path: /mnt/downloads`. If both mounts used `/mnt/downloads`, no mapping would be needed at
 all, which is the simpler arrangement and the one worth choosing when you are setting the stack up
 rather than fixing it later.
@@ -118,7 +118,7 @@ Every integration page in this section that has credentials also has a **Test co
 and the behaviour is consistent:
 
 - The test runs against the values currently in the form, saved or not.
-- It reports what the service said — version, save path, categories, warnings — rather than a bare
+- It reports what the service said - version, save path, categories, warnings - rather than a bare
   pass or fail.
 - It does not change the service's configuration; the only state it creates is a login session or
   daemon connection on a client that requires one.
@@ -126,12 +126,12 @@ and the behaviour is consistent:
   rather than an errno.
 
 Once saved, each integration keeps a health state that survives restarts. Indexers and download
-clients show **Healthy**, **Degraded**, **Unhealthy** or **Disabled** — an indexer can also show
-**Quota reached** — and the hover text carries the failure count and the last failure time. A quiet
+clients show **Healthy**, **Degraded**, **Unhealthy** or **Disabled** - an indexer can also show
+**Quota reached** - and the hover text carries the failure count and the last failure time. A quiet
 `Degraded` badge is worth checking before you debug a grab failure, because an unreachable client
 explains it completely.
 
-The tasks that use these integrations — searches, grabs, imports, health checks — are listed on
+The tasks that use these integrations - searches, grabs, imports, health checks - are listed on
 [Tasks and logs](/system/tasks-and-logs), which is also where a failed run leaves its error.
 
 ## Where to look when a grab fails

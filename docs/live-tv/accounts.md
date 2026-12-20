@@ -17,7 +17,7 @@ account updates the channel cache, and you add channels from that cache in
 ## Add an account
 
 1. Open **Live TV → Accounts** and select **Add Account**.
-2. Pick a provider type. The picker shows what each one supports — EPG, archive, auto-refresh, and
+2. Pick a provider type. The picker shows what each one supports - EPG, archive, auto-refresh, and
    whether it needs credentials at all.
 3. Fill in the fields for that type (below) and give the account a **Name**. The name is only a label;
    it appears in the lineup's **Source** column and in the channel browser's account filter.
@@ -56,7 +56,7 @@ stable, so the portal sees one device rather than a new one every restart.
 | Simultaneous streams | Per-account stream cap; empty stores the default limit of 2. |
 
 An XStream authentication failure carries the provider's own message, which is usually the useful
-part — a wrong password and an expired line read differently.
+part - a wrong password and an expired line read differently.
 
 ### M3U Playlist
 
@@ -81,7 +81,7 @@ them at an EPG source override from a channel that has data.
 
 ### Cinephage Live
 
-No credentials and no country selection — a single account type for live sports and events from the
+No credentials and no country selection - a single account type for live sports and events from the
 Cinephage network. Fields are **Name**, **Simultaneous streams** and **Enabled**. Add it once; it
 carries no expiry date. Its guide data comes from the Cinephage Live event schedule.
 
@@ -98,7 +98,7 @@ it into the channel cache:
   error kept next to the badge.
 
 Channels the provider no longer lists are deleted from the cache, and a lineup entry built on a
-deleted channel is deleted with it — the channel disappears from the playlist and the guide without
+deleted channel is deleted with it - the channel disappears from the playlist and the guide without
 an error. A provider that returns an empty list does not wipe the cache: stale-channel deletion is
 skipped when the returned id list is empty, though the sync still completes and records a channel
 count of 0. This is the reason to keep a second account's feed as a backup for channels you rely
@@ -118,7 +118,7 @@ Accounts are independent. There is no pool, no round-robin and no load balancing
   shows every enabled account's channels side by side, which is how you build one lineup from
   several providers.
 - Two accounts carrying the same channel produce two separate channels. To make one lineup entry
-  survive a dead provider, attach the other as a backup feed — see [Channels](/live-tv/channels).
+  survive a dead provider, attach the other as a backup feed - see [Channels](/live-tv/channels).
 - The **Simultaneous streams** value per account is what the HDHomeRun tuner advertises: the tuner
   count is the smallest limit among enabled accounts, and 2 when none reports one; see
   [Exports](/live-tv/exports). Plex will not schedule more concurrent recordings than that.
@@ -131,7 +131,7 @@ The **Status** column is about the account, not the stream:
 
 | Badge | Meaning | What to check |
 |---|---|---|
-| Active | No test has failed and the account is not expired. An untested account also shows Active. | — |
+| Active | No test has failed and the account is not expired. An untested account also shows Active. | - |
 | `N days` | Test succeeded and the provider reported an expiry less than 30 days away. | Renew with the provider. |
 | Expired | The provider reported an expiry in the past. | Renew with the provider; the account is past its expiry date. |
 | Error | The last test failed. | Re-run **Test**; a stored sync failure shows as a **Sync Error** badge whose tooltip holds the message. |

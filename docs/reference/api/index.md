@@ -11,7 +11,7 @@ native API uses Cinephage's own field names and envelopes, while the compatibili
 only so existing \*arr clients can talk to it.
 
 Everything ships in one SvelteKit server. There is no separate API service, no GraphQL, and no
-WebSocket endpoint — real-time updates are Server-Sent Events.
+WebSocket endpoint - real-time updates are Server-Sent Events.
 
 ## Quick start
 
@@ -72,20 +72,20 @@ stream from a dead one.
 | Prefix | `/api/...` | `/api/radarr/api/v3/...`, `/api/sonarr/api/v3/...` |
 | Shape | Cinephage's own: `success`, `error`, `code` | The \*arr shape the client expects, including `system/status`, `movie`, `series`, `queue`, `release` |
 | Versioning | None in the path | Fixed `v3` |
-| Key in query string | Only on token playback/calendar routes (`api_key`) | Yes — `apikey` or `api_key`, because Seerr-style clients send it that way |
-| Can be disabled | No | Yes — Settings → System → General |
-| When disabled | — | Every route answers `404` with `{"message":"Not Found"}` |
+| Key in query string | Only on token playback/calendar routes (`api_key`) | Yes - `apikey` or `api_key`, because Seerr-style clients send it that way |
+| Can be disabled | No | Yes - Settings → System → General |
+| When disabled | - | Every route answers `404` with `{"message":"Not Found"}` |
 
 The arr layer is off by default, and it is a convenience rather than a product goal: the source
 file that owns the setting says plainly that arr-client expectations never override Cinephage
 behaviour, so treat these routes as best-effort. Turning it on is covered in
-[System settings](/system/settings) — the toggle is **Radarr / Sonarr Compatibility** under
+[System settings](/system/settings) - the toggle is **Radarr / Sonarr Compatibility** under
 **Settings → System → General**, stored in the database and read on every request, so it takes
 effect without a restart.
 
 Leaving it off is worth considering: those routes are admin-only and expose write access to your
 library, so an install that nothing calls should not advertise them. When it is on, a disabled
-layer deliberately looks absent — probing `/api/radarr/api` returns `404`, not a `403` that would
+layer deliberately looks absent - probing `/api/radarr/api` returns `404`, not a `403` that would
 confirm the feature exists.
 
 Two arr routes sit outside the `v3` tree because real Radarr and Sonarr do:
@@ -137,7 +137,7 @@ Exceptions to the envelope, all documented on their endpoint pages:
 
 Uncaught errors are normalized by the server hook: `5xx` responses return a generic message plus
 `code: "INTERNAL_ERROR"` and don't leak internal paths or SQL; the `x-support-id` header carries
-the support id. Application errors keep their own code — `VALIDATION_ERROR`, `NOT_FOUND`,
+the support id. Application errors keep their own code - `VALIDATION_ERROR`, `NOT_FOUND`,
 `CONFIGURATION_ERROR`, `EXTERNAL_SERVICE_ERROR`, `LIBRARY_CONFIGURATION_STALE`, `RATE_LIMITED`,
 `UNAUTHORIZED`, `FORBIDDEN`, `API_KEY_REQUIRED`, `INVALID_API_KEY`.
 
@@ -160,7 +160,7 @@ query parameters and returns a `pagination` object:
 }
 ```
 
-List routes that return everything — the movie and series libraries, indexers, download clients —
+List routes that return everything - the movie and series libraries, indexers, download clients -
 do not paginate. They are fast because the underlying SQLite queries are indexed and the UI loads
 the whole list, which is fine for the tens of thousands of rows a personal library holds.
 
@@ -198,7 +198,7 @@ and status codes are read from the route handlers. Each endpoint shows its auth 
 example, and a request body example built from the zod schema; response bodies carry a schema for the
 most-used endpoints (health, library lists, adding a movie, the queue, grab, search), and for the
 rest the reference lists the status codes and you read the shape from the handler or the database
-table it selects. The pages are plain HTML — no client-side renderer parses the spec on your phone.
+table it selects. The pages are plain HTML - no client-side renderer parses the spec on your phone.
 
 ## Where to go next
 

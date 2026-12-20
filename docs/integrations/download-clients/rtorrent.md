@@ -53,8 +53,8 @@ shows and filters on:
 - The category list Cinephage shows is the set of `d.custom1` values already present on the
   client. There is nothing to create, and an empty list is normal on a fresh rTorrent.
 
-Because the label lives in `d.custom1`, other tools that use that field — ruTorrent's own label
-plugin, ratio rules, autotools — will see Cinephage's categories. That is usually what you want, but
+Because the label lives in `d.custom1`, other tools that use that field - ruTorrent's own label
+plugin, ratio rules, autotools - will see Cinephage's categories. That is usually what you want, but
 it does mean renaming a category in Cinephage does not rename anything already loaded.
 
 ## Directories
@@ -74,7 +74,7 @@ The order is:
 2. Otherwise the category is appended to `directory.default`: `/downloads` plus `movies` becomes
    `/downloads/movies`.
 3. If the default cannot be read, the load goes ahead without a directory and Cinephage logs that it
-   fell back to label-only — the torrent then lands in rTorrent's own default, which may be outside
+   fell back to label-only - the torrent then lands in rTorrent's own default, which may be outside
    your mapping.
 
 Point **Client Path** at `directory.default` so every category subfolder sits inside the mapped
@@ -101,9 +101,9 @@ nothing enforces the tracker's rule.
 
 The test calls four things and reports what they return:
 
-- `system.client_version` — the rTorrent version.
-- `system.api_version` — informational, and tolerated if the build does not answer.
-- `directory.default` — the default save path.
+- `system.client_version` - the rTorrent version.
+- `system.api_version` - informational, and tolerated if the build does not answer.
+- `directory.default` - the default save path.
 - The existing torrents' labels, as the category list.
 
 rTorrent builds differ in method names; where `system.client_version` fails, the client retries the

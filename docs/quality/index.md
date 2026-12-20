@@ -21,7 +21,7 @@ across tabs:
 
 - A **custom format** is a rule that answers one question: does this release match? It holds
   conditions (resolution, source, codec, audio, HDR, release group, streaming service, indexer,
-  language, a title regex) and nothing else. Formats ship with Cinephage — 267 of them — and you can
+  language, a title regex) and nothing else. Formats ship with Cinephage - 267 of them - and you can
   add your own.
 - A **quality profile** assigns points to formats. "A Remux is worth 250 to me, a 2160p encode 300,
   a micro encode less than nothing, CAM is not allowed at all." The profile also holds the
@@ -39,7 +39,7 @@ A release that matches no format scores 0. That is not automatically a rejection
 2. **Format matching.** Every active format is evaluated against those attributes. Required
    conditions must all match; optional conditions are OR-ed.
 3. **Scoring.** Each matched format contributes the score your profile gives it. Scores add up, in
-   both directions — negative scores are allowed and are how penalties are expressed.
+   both directions - negative scores are allowed and are how penalties are expressed.
 4. **Gates.** The candidate goes through the grab decision pipeline (below), in order. The first
    gate that refuses it wins, with a reason you can read in the UI.
 5. **Delay.** If a delay profile applies, the release is parked in a pending queue instead of being
@@ -62,7 +62,7 @@ skipped. Identity and slot exclusivity still apply.
 |---|---|---|
 | identity | the release does not actually refer to the target movie or series | every grab |
 | blocklist | its title, info hash or indexer matches an entry for this item | automatic grabs |
-| scoring | never — this step computes attributes, matched formats and the total score | every grab |
+| scoring | never - this step computes attributes, matched formats and the total score | every grab |
 | banned format | a matched format carries the banned score | automatic grabs |
 | required formats | the profile lists required formats (AND/OR) and one is missing | automatic grabs |
 | desired quality | the movie declares desired qualities and the resolution is outside that list | movies, automatic grabs |
@@ -81,7 +81,7 @@ Two of these deserve a warning, because both surprise people coming from Radarr 
 
 :::warning
 There is no hard cutoff. A file that reaches the profile's target score does not stop upgrade
-searching. What stops pointless grabs is **Minimum Improvement** — a candidate must beat the
+searching. What stops pointless grabs is **Minimum Improvement** - a candidate must beat the
 existing file's score by more than that many points. A cutoff value still exists on the profile and
 is shown on the item as "At cutoff", but it is an indicator, not a brake.
 :::
@@ -126,5 +126,5 @@ produces empty searches, and a profile whose scores are too close together produ
 replace a file with its own equivalent. The scoring page explains how to tell the two apart from
 the numbers.
 
-For the reasoning behind the design — why additive scores instead of a quality ladder, why formats
-and profiles are separate — see [how quality scoring works](/explanation/quality-scoring).
+For the reasoning behind the design - why additive scores instead of a quality ladder, why formats
+and profiles are separate - see [how quality scoring works](/explanation/quality-scoring).

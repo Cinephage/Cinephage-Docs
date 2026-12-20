@@ -5,8 +5,8 @@ description: How Cinephage adds up a release score, what the thresholds mean, an
 
 # Scoring
 
-A release's score is one integer. Everything the grab decision does with quality — accepting,
-rejecting, upgrading, ranking — is a comparison between integers. This page explains how that
+A release's score is one integer. Everything the grab decision does with quality - accepting,
+rejecting, upgrading, ranking - is a comparison between integers. This page explains how that
 number is built and which of the profile's settings change it.
 
 ## The arithmetic
@@ -35,7 +35,7 @@ both are available. They are fixed values, applied when scoring search results, 
 in the profile editor.
 
 A negative total is meaningful rather than an error: it means "worse than neutral", and the grab
-decision compares it like any other number. The one exception is a ban — a matched format whose
+decision compares it like any other number. The one exception is a ban - a matched format whose
 score is at or below the banned value makes the total negative infinity, and the release is
 rejected rather than ranked.
 
@@ -100,7 +100,7 @@ start-up sync.
 
 A ban is a score, not a separate mechanism. The banned value is `-999999`; set a format's score to
 that and any release matching it is rejected, with the format's name as the reason. The UI shows the
-total as banned rather than as a number. Use the number rather than something merely very negative —
+total as banned rather than as a number. Use the number rather than something merely very negative -
 anything above it is only a penalty.
 
 The universal banned formats ship pre-scored that way in every built-in profile: deceptive groups,
@@ -134,7 +134,7 @@ nothing to its score, and a file whose stored quality is missing is scored entir
 
 Ties are possible and are resolved by order, not by luck of the draw:
 
-- When several releases have the same total score, the first one encountered with that score wins —
+- When several releases have the same total score, the first one encountered with that score wins -
   the comparison used while picking the best candidate is strictly greater-than, so a later
   equal-scoring release does not displace an earlier one.
 - Ranking a list sorts by score descending, and rejected releases (banned, size, protocol) are pushed
@@ -158,6 +158,6 @@ dialog. That dialog is the ground truth for "why this number":
   streaming service, edition, remux/repack flags, and the scene name
 
 When a file is rejected rather than scored low, a **Rejection Status** section in the dialog lists
-the reason for a ban, a size rejection, or a protocol rejection. Other grab gates — a missing
-required format, a disallowed indexer, a pending delay — are reported in the search result's own
+the reason for a ban, a size rejection, or a protocol rejection. Other grab gates - a missing
+required format, a disallowed indexer, a pending delay - are reported in the search result's own
 rejection reason instead of this dialog.

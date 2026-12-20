@@ -50,10 +50,10 @@ data/
 ```
 
 The database file and its companions are created with mode `0600`; the backup files are tightened to
-`0600` too. Nothing in this directory is disposable — losing it means losing every setting, every
+`0600` too. Nothing in this directory is disposable - losing it means losing every setting, every
 indexer and every account.
 
-Database initialization — including schema migrations and the pre-update backup — is lazy: it runs on
+Database initialization - including schema migrations and the pre-update backup - is lazy: it runs on
 the first HTTP request after the process starts, not at process boot.
 
 ## The pages in this section
@@ -66,7 +66,7 @@ the first HTTP request after the process starts, not at process boot.
 | [Backup and restore](/system/backup-restore) | Configuration export, database backups, and how to restore either |
 | [Performance](/system/performance) | Worker limits, probe concurrency, scan behaviour, SQLite tuning, what actually costs time |
 | [Migration](/system/migration) | Moving from Radarr and Sonarr, and the arr-compatible API layer |
-| [Troubleshooting](/system/troubleshooting) | Symptom, cause, fix — for the failures the code actually produces |
+| [Troubleshooting](/system/troubleshooting) | Symptom, cause, fix - for the failures the code actually produces |
 
 Environment variables are documented separately, in
 [Environment variables](/reference/environment-variables), because the list is long and most of it

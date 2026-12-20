@@ -40,7 +40,7 @@ the media server never sees the provider.
 Live TV sits in the sidebar as a group with three entries, all administrator-only:
 
 - **Channels** (`/livetv/channels`) is the lineup itself: order, numbers, categories, exports.
-- **EPG** (`/livetv/epg`) has three tabs — Status, Coverage and Guide.
+- **EPG** (`/livetv/epg`) has three tabs - Status, Coverage and Guide.
 - **Accounts** (`/livetv/accounts`) is where providers are added, tested and synced.
 
 :::note
@@ -67,7 +67,7 @@ and no catch-up playback is wired up. Streams are live only.
 
 ## Requirements
 
-- An IPTV source of your own — a portal login, an Xtream account, or an M3U/XMLTV pair. Cinephage
+- An IPTV source of your own - a portal login, an Xtream account, or an M3U/XMLTV pair. Cinephage
   ships no channels apart from the two Cinephage network providers.
 - A media server to watch on: Plex, Jellyfin, Emby, or any player that accepts an M3U playlist. There
   is no player inside Cinephage.
@@ -89,7 +89,7 @@ and no catch-up playback is wired up. Streams are live only.
 
 ## What survives a resync
 
-A channel sync updates the cached channel rows — name, provider number, logo, provider category — and
+A channel sync updates the cached channel rows - name, provider number, logo, provider category - and
 nothing else. What you set on the lineup stays: the channel number, the custom name, the custom logo,
 your category, the EPG ID and any backup feeds. The lineup is keyed to the cached channel, not to the
 provider's current numbering, so a portal reshuffle rearranges the source list without moving your
@@ -125,7 +125,7 @@ Live TV has no settings page of its own. The knobs are where the thing they affe
 ## Where to start
 
 1. [Add an account](/live-tv/accounts) and sync its channels.
-2. [Build the lineup](/live-tv/channels) — add channels, number them, group them.
+2. [Build the lineup](/live-tv/channels) - add channels, number them, group them.
 3. [Match the guide](/live-tv/epg) and check the Coverage tab for channels without data.
 4. [Export](/live-tv/exports) to your media server and confirm a channel tunes.
 

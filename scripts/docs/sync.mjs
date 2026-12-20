@@ -108,13 +108,13 @@ export function renderRecentReleases(releases, limit = 9) {
 
 function labelValue(labels, prefix) {
 	const match = labels.find((l) => l.name.startsWith(`${prefix}: `));
-	return match ? match.name.slice(prefix.length + 2) : '—';
+	return match ? match.name.slice(prefix.length + 2) : '-';
 }
 
 /** `[Bug]: title` carries the type the repo's templates put in the title. */
 export function parseIssueTitle(title) {
 	const match = String(title).match(/^\[(Bug|Feature)\]:\s*(.*)$/i);
-	if (!match) return { type: '—', subject: String(title) };
+	if (!match) return { type: '-', subject: String(title) };
 	const type = match[1][0].toUpperCase() + match[1].slice(1).toLowerCase();
 	return { type, subject: match[2] };
 }
@@ -142,7 +142,7 @@ export function renderOpenIssues(issues, asOf = new Date().toISOString()) {
 		const typeLabel = labelValue(labels, 'Type');
 		const subject = parsed.subject.replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 		lines.push(
-			`| [#${issue.number}](https://github.com/Cinephage/Cinephage/issues/${issue.number}) | ${labelValue(labels, 'Area')} | ${typeLabel === '—' ? parsed.type : typeLabel} | ${labelValue(labels, 'Priority')} | ${labelValue(labels, 'Status')} | ${subject} |`
+			`| [#${issue.number}](https://github.com/Cinephage/Cinephage/issues/${issue.number}) | ${labelValue(labels, 'Area')} | ${typeLabel === '-' ? parsed.type : typeLabel} | ${labelValue(labels, 'Priority')} | ${labelValue(labels, 'Status')} | ${subject} |`
 		);
 	}
 	if (open.length === 0) lines.push('', 'No open issues.');
@@ -164,7 +164,7 @@ export function renderOpenPrs(prs, asOf = new Date().toISOString()) {
 	const lines = open.map((p) => {
 		const title = String(p.title).replace(/\s+/g, ' ').trim();
 		const draft = p.draft ? ' (draft)' : '';
-		return `- [#${p.number}](${p.html_url}) — ${title}${draft} — @${p.user?.login ?? 'unknown'}`;
+		return `- [#${p.number}](${p.html_url}) - ${title}${draft} - @${p.user?.login ?? 'unknown'}`;
 	});
 	return `_${count}_\n\n${lines.join('\n')}`;
 }
@@ -185,7 +185,7 @@ export function formatReleaseBody(body, { maxBullets = 25, url } = {}) {
 		first = false;
 		line = line
 			.replace(/\s*\(\s*\[[0-9a-f]{7,40}\]\(https:\/\/github\.com\/(?:Cinephage|MoldyTaint)\/Cinephage\/commit\/[0-9a-f]+\)\s*\)/g, '')
-			.replace(/\s+—\s+by\s+[A-Za-z0-9_-]+$/, '');
+			.replace(/\s+-\s+by\s+[A-Za-z0-9_-]+$/, '');
 		line = line.replaceAll('{', '&#123;').replaceAll('}', '&#125;');
 		const heading = line.match(/^\s*#+\s*(.+)$/);
 		if (heading) {
@@ -212,7 +212,7 @@ export function formatReleaseBody(body, { maxBullets = 25, url } = {}) {
 	}
 	if (skipped) {
 		const more = url
-			? `_…and ${skipped} more change${skipped === 1 ? '' : 's'} — see the [GitHub release](${url})._`
+			? `_…and ${skipped} more change${skipped === 1 ? '' : 's'} - see the [GitHub release](${url})._`
 			: `_…and ${skipped} more change${skipped === 1 ? '' : 's'}._`;
 		kept.push(more);
 	}
@@ -223,8 +223,8 @@ export function renderChangelog(releases) {
 	return releases
 		.map((r) => {
 			const date = formatDate(r.published_at);
-			const link = r.html_url ? ` — [GitHub release](${r.html_url})` : '';
-			return `## ${r.tag_name} — ${date}${link}\n\n${formatReleaseBody(r.body, { url: r.html_url })}`;
+			const link = r.html_url ? ` - [GitHub release](${r.html_url})` : '';
+			return `## ${r.tag_name} - ${date}${link}\n\n${formatReleaseBody(r.body, { url: r.html_url })}`;
 		})
 		.join('\n\n');
 }

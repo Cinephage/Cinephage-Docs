@@ -45,9 +45,9 @@ They are kept in parity by tests, but neither file alone is the whole runtime sc
 
 `schema-sync.ts` contains:
 
-- `TABLE_DEFINITIONS` — the base `CREATE TABLE IF NOT EXISTS` strings (a handful of tables are created only by migrations)
-- `INDEX_DEFINITIONS` — 181 `CREATE INDEX` / `CREATE UNIQUE INDEX` statements
-- `CURRENT_SCHEMA_VERSION` — `210`
+- `TABLE_DEFINITIONS` - the base `CREATE TABLE IF NOT EXISTS` strings (a handful of tables are created only by migrations)
+- `INDEX_DEFINITIONS` - 181 `CREATE INDEX` / `CREATE UNIQUE INDEX` statements
+- `CURRENT_SCHEMA_VERSION` - `210`
 
 ## What happens on the first request
 
@@ -57,7 +57,7 @@ The sync itself runs in a fixed order:
 
 1. **Create `schema_migrations`** if it does not exist.
 2. **Backfill migration records** for databases that predate the current migration table.
-3. **Detect and repair schema drift** — columns that the recorded version says should exist but do not.
+3. **Detect and repair schema drift** - columns that the recorded version says should exist but do not.
 4. **Clean up legacy Live TV tables** left by an older feature rewrite.
 5. **Create every table** with `CREATE TABLE IF NOT EXISTS`.
 6. **Create every index**, logging a warning rather than failing if one cannot be created.
@@ -67,7 +67,7 @@ The sync itself runs in a fixed order:
 
 Before step 7, if the database already has a `schema_migrations` table and pending migrations, a pre-update backup is written. If an upgrade goes wrong, that file is what you restore.
 
-After the sync, database maintenance runs: the first sync after an upgrade switches SQLite to `auto_vacuum = INCREMENTAL` with a one-time `VACUUM`, and every later sync reclaims freed pages. A failure here is logged and ignored — a VACUUM that runs out of memory must not leave the instance unstartable.
+After the sync, database maintenance runs: the first sync after an upgrade switches SQLite to `auto_vacuum = INCREMENTAL` with a one-time `VACUUM`, and every later sync reclaims freed pages. A failure here is logged and ignored - a VACUUM that runs out of memory must not leave the instance unstartable.
 
 ### `schema_migrations`
 
@@ -101,7 +101,7 @@ export const migration_v210: MigrationDefinition = {
 Conventions that matter when reading them:
 
 - Additive changes use `ALTER TABLE … ADD COLUMN` and check `tableExists` / column presence first, because a fresh install may already have the column from `TABLE_DEFINITIONS`.
-- Destructive rebuilds (changing a constraint, renaming a column) create a new table, copy rows, drop the old one, and rename — SQLite cannot alter constraints in place.
+- Destructive rebuilds (changing a constraint, renaming a column) create a new table, copy rows, drop the old one, and rename - SQLite cannot alter constraints in place.
 - Data migrations are versioned the same way as structure. A migration that rewrites `subtitles.relative_path` is not separable from one that adds a column.
 - A migration that throws is recorded with `success = 0` and retried on the next sync, so migrations must be written to be re-runnable.
 

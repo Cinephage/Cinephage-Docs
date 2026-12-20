@@ -44,9 +44,9 @@ A page load is not required to go through a service. `src/routes/library/movies/
 
 `src/hooks.server.ts` composes three handlers with `sequence(csrfGuard, localeHandler, customHandler)`. In order:
 
-1. **CSRF** — unsafe methods with a cross-site `Origin` are rejected unless the origin is trusted. A missing `Origin` means a non-browser client and is allowed through.
-2. **Locale** — Paraglide resolves the request language and rewrites `%sveltekit.lang%` in the page chunk.
-3. **Main handler** — assigns a correlation ID and a support ID, opens a request log context, and calls `ensureServicesInitialized()` so the first request of a cold start begins service startup.
+1. **CSRF** - unsafe methods with a cross-site `Origin` are rejected unless the origin is trusted. A missing `Origin` means a non-browser client and is allowed through.
+2. **Locale** - Paraglide resolves the request language and rewrites `%sveltekit.lang%` in the page chunk.
+3. **Main handler** - assigns a correlation ID and a support ID, opens a request log context, and calls `ensureServicesInitialized()` so the first request of a cold start begins service startup.
 
 The main handler then decides access. Health routes and `/login` are public. Before setup completes, everything redirects to `/setup`. After that, a request without a session is redirected to `/login`, or answered with a `401` JSON body if it is under `/api/`. API keys are accepted through `x-api-key`, and on arr-compat routes also as an `apikey` query parameter, because Seerr-style clients use the query form. Only full-access keys can bridge to their owner's session; streaming-scoped keys are confined to playback routes.
 
@@ -74,12 +74,12 @@ Everything under `src/lib/server` is grouped by domain:
 
 ## Database
 
-There is exactly one SQLite connection per process. `src/lib/server/db/connection.ts` resolves the path in one order — `AUTH_DATABASE_URL`, then `DATABASE_URL`, then `DATA_DIR/cinephage.db` — opens it with `better-sqlite3`, and applies pragmas: WAL journal, `synchronous=NORMAL`, a 5 s busy timeout, `foreign_keys=ON`, a 32 MB page cache. It also chmods the database and its `-wal`/`-shm` companions to `0600`, because the file holds sessions and password hashes.
+There is exactly one SQLite connection per process. `src/lib/server/db/connection.ts` resolves the path in one order - `AUTH_DATABASE_URL`, then `DATABASE_URL`, then `DATA_DIR/cinephage.db` - opens it with `better-sqlite3`, and applies pragmas: WAL journal, `synchronous=NORMAL`, a 5 s busy timeout, `foreign_keys=ON`, a 32 MB page cache. It also chmods the database and its `-wal`/`-shm` companions to `0600`, because the file holds sessions and password hashes.
 
 Types and runtime schema are two different files on purpose:
 
 - `src/lib/server/db/schema.ts` declares the Drizzle tables. Queries are typed from it.
-- `src/lib/server/db/schema-sync.ts` contains the DDL that actually runs. When the database is initialised — lazily, on the first HTTP request (see [Startup and shutdown](#startup-and-shutdown)) — it creates `schema_migrations`, backfills migration records for older databases, repairs column drift, runs every `CREATE TABLE IF NOT EXISTS`, applies pending migrations and then verifies integrity. `CURRENT_SCHEMA_VERSION` is `210`.
+- `src/lib/server/db/schema-sync.ts` contains the DDL that actually runs. When the database is initialised - lazily, on the first HTTP request (see [Startup and shutdown](#startup-and-shutdown)) - it creates `schema_migrations`, backfills migration records for older databases, repairs column drift, runs every `CREATE TABLE IF NOT EXISTS`, applies pending migrations and then verifies integrity. `CURRENT_SCHEMA_VERSION` is `210`.
 
 The tables are created by `schema-sync.ts` rather than by a separate migration tool, so a fresh database and an upgraded one take the same code path. Before applying pending migrations on an existing install, the app writes a pre-update database backup.
 
@@ -87,13 +87,13 @@ The tables are created by `schema-sync.ts` rather than by a separate migration t
 
 Services implement a `BackgroundService` interface with `start()`, `stop()` and a status. `src/lib/server/services/initializer.ts` registers them and calls `startAll()`, which returns immediately; each service then initialises on its own. Among them:
 
-- `MonitoringScheduler` — the task scheduler described in [Workers and tasks](/explanation/workers-and-tasks).
-- `DownloadMonitorService` — polls download clients and moves queue items forward.
-- `ImportService` — copies or links completed downloads into the library.
-- `LibraryScheduler` plus `LibraryJobWorker` instances — scans and library jobs.
-- `EpgScheduler`, `LiveTvAccountManager`, `StalkerPortalManager` — Live TV.
-- `ProwlarrSyncScheduler`, `JackettSyncScheduler` — mirror indexers from upstream managers.
-- `CaptchaSolver`, `NntpManager`, `ExtractionCacheManager`, `MediaBrowserNotifier`, `ReconciliationService`, `DebridPollService`, `CinephageApiService` — infrastructure.
+- `MonitoringScheduler` - the task scheduler described in [Workers and tasks](/explanation/workers-and-tasks).
+- `DownloadMonitorService` - polls download clients and moves queue items forward.
+- `ImportService` - copies or links completed downloads into the library.
+- `LibraryScheduler` plus `LibraryJobWorker` instances - scans and library jobs.
+- `EpgScheduler`, `LiveTvAccountManager`, `StalkerPortalManager` - Live TV.
+- `ProwlarrSyncScheduler`, `JackettSyncScheduler` - mirror indexers from upstream managers.
+- `CaptchaSolver`, `NntpManager`, `ExtractionCacheManager`, `MediaBrowserNotifier`, `ReconciliationService`, `DebridPollService`, `CinephageApiService` - infrastructure.
 
 Long operations that a browser is waiting on report progress over Server-Sent Events (`text/event-stream`), not WebSockets. The library scan status, job events and auto-search endpoints all use the shared helpers in `src/lib/server/sse.ts`.
 
