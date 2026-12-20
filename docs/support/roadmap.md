@@ -21,15 +21,13 @@ every release's notes.
 ## Pull requests in flight
 
 {/* sync:open-prs:start */}
-_As of 19 December 2026 there is 1 open pull request (automated dependency updates excluded)._
-
-- [#792](https://github.com/Cinephage/Cinephage/pull/792) — fix(search-on-add): claim only the episodes a series-search release holds — @Watashi199
+_As of 20 December 2026 there are 0 open pull requests (automated dependency updates excluded). Nothing is open._
 {/* sync:open-prs:end */}
 
 ## Open issues
 
 {/* sync:open-issues:start */}
-_As of 19 December 2026 the tracker had 5 open issues (pull requests and automated dependency updates excluded)._
+_As of 20 December 2026 the tracker had 5 open issues (pull requests and automated dependency updates excluded)._
 
 | Issue | Area | Type | Priority | Status | Subject |
 |---|---|---|---|---|---|
