@@ -21,9 +21,7 @@ every release's notes.
 ## Pull requests in flight
 
 {/* sync:open-prs:start */}
-_As of 20 December 2026 there is 1 open pull request (automated dependency updates excluded)._
-
-- [#796](https://github.com/Cinephage/Cinephage/pull/796) - feat(arr-compat): add bulk endpoints for queue, blocklist, movie, and series - @keonramses
+_As of 20 December 2026 there are 0 open pull requests (automated dependency updates excluded). Nothing is open._
 {/* sync:open-prs:end */}
 
 ## Open issues

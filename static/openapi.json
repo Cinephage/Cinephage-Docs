@@ -315,7 +315,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -527,7 +527,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -553,7 +553,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -833,7 +833,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -940,7 +940,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "401": {
             "description": "Not authenticated"
@@ -968,7 +968,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "403": {
             "description": "Authenticated but not allowed"
@@ -1048,7 +1048,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -1162,7 +1162,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -1237,7 +1237,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -1310,7 +1310,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -1365,7 +1365,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -1898,7 +1898,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -2155,7 +2155,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -2430,7 +2430,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -2746,7 +2746,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -3069,7 +3069,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "403": {
             "description": "Authenticated but not allowed"
@@ -3237,7 +3237,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -3699,7 +3699,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "502": {
             "description": "Upstream fetch failed"
@@ -3774,7 +3774,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "502": {
             "description": "Upstream fetch failed"
@@ -3803,7 +3803,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "502": {
             "description": "Upstream fetch failed"
@@ -3856,7 +3856,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "401": {
             "description": "Not authenticated"
@@ -3887,7 +3887,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -3962,7 +3962,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "502": {
             "description": "Upstream fetch failed"
@@ -3991,7 +3991,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "502": {
             "description": "Upstream fetch failed"
@@ -4044,7 +4044,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "422": {
             "description": "Unprocessable entity"
@@ -4236,7 +4236,7 @@
             }
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -4698,7 +4698,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -4766,7 +4766,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -4808,7 +4808,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -5058,7 +5058,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -5127,7 +5127,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -5154,7 +5154,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -5234,7 +5234,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "403": {
             "description": "Authenticated but not allowed"
@@ -5268,7 +5268,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "403": {
             "description": "Authenticated but not allowed"
@@ -5305,7 +5305,7 @@
             "description": "Accepted"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "403": {
             "description": "Authenticated but not allowed"
@@ -5470,7 +5470,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -5538,7 +5538,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -5572,7 +5572,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -5711,7 +5711,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -6106,7 +6106,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -6179,7 +6179,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -6400,7 +6400,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -6817,7 +6817,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -6891,7 +6891,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -6997,7 +6997,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -7023,7 +7023,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -7050,7 +7050,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -7077,7 +7077,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -7350,7 +7350,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -7395,7 +7395,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -7433,7 +7433,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -7471,7 +7471,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -7749,7 +7749,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -7822,7 +7822,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -8013,7 +8013,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -8352,7 +8352,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -8466,7 +8466,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -8535,7 +8535,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -8561,7 +8561,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -8588,7 +8588,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -8615,7 +8615,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -8772,7 +8772,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -8883,7 +8883,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -9034,7 +9034,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -9069,7 +9069,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -9108,7 +9108,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -9143,7 +9143,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -9345,7 +9345,7 @@
             "description": "Created"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "409": {
             "description": "Conflict"
@@ -9646,7 +9646,7 @@
             "description": "Created"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -10562,7 +10562,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -10695,7 +10695,7 @@
             "description": "Created"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -11061,7 +11061,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -11114,7 +11114,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -11148,7 +11148,7 @@
             "description": "No content"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "403": {
             "description": "Authenticated but not allowed"
@@ -11478,7 +11478,7 @@
             "description": "Accepted"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -11704,7 +11704,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -11762,7 +11762,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -11794,7 +11794,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -11860,7 +11860,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -11892,7 +11892,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -11988,7 +11988,7 @@
             "description": "No content"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "403": {
             "description": "Authenticated but not allowed"
@@ -12051,7 +12051,7 @@
             "description": "OK"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "403": {
             "description": "Authenticated but not allowed"
@@ -12302,7 +12302,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -12603,7 +12603,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -12656,7 +12656,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -12687,7 +12687,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -12715,7 +12715,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -13152,7 +13152,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -13288,7 +13288,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -13312,7 +13312,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -13336,7 +13336,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "422": {
             "description": "Unprocessable entity"
@@ -13441,7 +13441,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -13552,7 +13552,7 @@
             "description": "Created"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "502": {
             "description": "Upstream fetch failed"
@@ -13593,7 +13593,7 @@
             "description": "Created"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -13664,7 +13664,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "502": {
             "description": "Upstream fetch failed"
@@ -13728,7 +13728,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -13754,7 +13754,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -13778,7 +13778,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -13805,7 +13805,7 @@
             "description": "Created"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -13904,7 +13904,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -14010,7 +14010,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "502": {
             "description": "Upstream fetch failed"
@@ -14048,7 +14048,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -14200,7 +14200,7 @@
             "description": "Accepted"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -14305,7 +14305,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -14343,7 +14343,7 @@
             "description": "Accepted"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -14497,7 +14497,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "502": {
             "description": "Upstream fetch failed"
@@ -14548,7 +14548,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -14576,7 +14576,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -14856,7 +14856,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -14924,7 +14924,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -14997,7 +14997,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -15115,7 +15115,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -15188,7 +15188,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -15243,7 +15243,7 @@
             "description": "Created"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -15354,7 +15354,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -15555,7 +15555,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -15746,7 +15746,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -15940,7 +15940,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -15966,7 +15966,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -16094,7 +16094,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -16228,7 +16228,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -16251,7 +16251,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -16389,7 +16389,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -16432,7 +16432,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -16483,7 +16483,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -16990,7 +16990,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -17034,7 +17034,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "409": {
             "description": "Conflict"
@@ -17124,7 +17124,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -17476,7 +17476,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -17586,6 +17586,31 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/radarr/api/v3/blocklist/bulk": {
+      "delete": {
+        "tags": [
+          "radarr"
+        ],
+        "summary": "DELETE /api/radarr/api/v3/blocklist/bulk",
+        "operationId": "delete__api_radarr_api_v3_blocklist_bulk",
+        "parameters": [],
         "responses": {
           "200": {
             "description": "OK"
@@ -18235,7 +18260,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -18339,6 +18364,54 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/radarr/api/v3/movie/editor": {
+      "delete": {
+        "tags": [
+          "radarr"
+        ],
+        "summary": "DELETE /api/radarr/api/v3/movie/editor",
+        "operationId": "delete__api_radarr_api_v3_movie_editor",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      },
+      "put": {
+        "tags": [
+          "radarr"
+        ],
+        "summary": "PUT /api/radarr/api/v3/movie/editor",
+        "operationId": "put__api_radarr_api_v3_movie_editor",
+        "parameters": [],
         "responses": {
           "200": {
             "description": "OK"
@@ -18694,6 +18767,49 @@
             "required": false,
             "schema": {
               "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/radarr/api/v3/queue/bulk": {
+      "delete": {
+        "tags": [
+          "radarr"
+        ],
+        "summary": "Bulk queue removal. Some clients (e.g. Decypharr's queue cleanup) only",
+        "description": "ever call this, never the single-item delete, so without it every cleanup pass 404s.",
+        "operationId": "delete__api_radarr_api_v3_queue_bulk",
+        "parameters": [
+          {
+            "name": "removeFromClient",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "blocklist",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -19253,7 +19369,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "409": {
             "description": "Conflict"
@@ -19284,7 +19400,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -19318,7 +19434,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -19355,7 +19471,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -19392,7 +19508,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -19420,7 +19536,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "409": {
             "description": "Conflict"
@@ -19577,7 +19693,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -19612,7 +19728,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -19675,7 +19791,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -19809,7 +19925,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "409": {
             "description": "Conflict"
@@ -20222,7 +20338,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "401": {
             "description": "Not authenticated"
@@ -20568,7 +20684,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -21383,7 +21499,7 @@
             }
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -21678,7 +21794,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -21745,7 +21861,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -21794,7 +21910,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -21896,7 +22012,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -21970,7 +22086,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -22057,7 +22173,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -22157,7 +22273,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -22240,7 +22356,7 @@
             "description": "Created"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -22309,7 +22425,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -22360,7 +22476,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -22639,7 +22755,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -22975,7 +23091,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "403": {
             "description": "Authenticated but not allowed"
@@ -23116,7 +23232,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -23356,7 +23472,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -23485,7 +23601,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -23614,7 +23730,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -23878,7 +23994,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -24220,7 +24336,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "401": {
             "description": "Not authenticated"
@@ -24658,7 +24774,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -24707,7 +24823,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -24749,7 +24865,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -25110,7 +25226,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "502": {
             "description": "Upstream fetch failed"
@@ -25212,7 +25328,7 @@
             "description": "Created"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -25680,7 +25796,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -25792,7 +25908,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -25896,7 +26012,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -26024,7 +26140,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -26052,7 +26168,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "413": {
             "description": "Payload too large"
@@ -26105,7 +26221,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -26379,6 +26495,31 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/sonarr/api/v3/blocklist/bulk": {
+      "delete": {
+        "tags": [
+          "sonarr"
+        ],
+        "summary": "DELETE /api/sonarr/api/v3/blocklist/bulk",
+        "operationId": "delete__api_sonarr_api_v3_blocklist_bulk",
+        "parameters": [],
         "responses": {
           "200": {
             "description": "OK"
@@ -27264,6 +27405,49 @@
         "x-cinephage-arr-compat": true
       }
     },
+    "/api/sonarr/api/v3/queue/bulk": {
+      "delete": {
+        "tags": [
+          "sonarr"
+        ],
+        "summary": "Bulk queue removal. Some clients (e.g. Decypharr's queue cleanup) only",
+        "description": "ever call this, never the single-item delete, so without it every cleanup pass 404s.",
+        "operationId": "delete__api_sonarr_api_v3_queue_bulk",
+        "parameters": [
+          {
+            "name": "removeFromClient",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "blocklist",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
     "/api/sonarr/api/v3/queue/details": {
       "get": {
         "tags": [
@@ -27589,7 +27773,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -27693,6 +27877,54 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/sonarr/api/v3/series/editor": {
+      "delete": {
+        "tags": [
+          "sonarr"
+        ],
+        "summary": "DELETE /api/sonarr/api/v3/series/editor",
+        "operationId": "delete__api_sonarr_api_v3_series_editor",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      },
+      "put": {
+        "tags": [
+          "sonarr"
+        ],
+        "summary": "PUT /api/sonarr/api/v3/series/editor",
+        "operationId": "put__api_sonarr_api_v3_series_editor",
+        "parameters": [],
         "responses": {
           "200": {
             "description": "OK"
@@ -28484,7 +28716,7 @@
             "description": "OK"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "403": {
             "description": "Authenticated but not allowed"
@@ -28761,7 +28993,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -29678,7 +29910,7 @@
             "description": "OK"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "403": {
             "description": "Authenticated but not allowed"
@@ -29764,7 +29996,7 @@
             "description": "OK"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -29835,7 +30067,7 @@
             "description": "Response"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -29887,7 +30119,7 @@
             "description": "OK"
           },
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -29987,7 +30219,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -30012,7 +30244,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -30088,7 +30320,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -30244,7 +30476,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -30408,7 +30640,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -30893,7 +31125,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -30988,7 +31220,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -31030,7 +31262,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -31085,7 +31317,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -31310,7 +31542,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -31335,7 +31567,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -31467,7 +31699,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -31543,7 +31775,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -31609,7 +31841,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -31684,7 +31916,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -31844,7 +32076,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -32005,7 +32237,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -32048,7 +32280,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -32195,7 +32427,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "500": {
             "description": "Server error"
@@ -32421,7 +32653,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -32530,7 +32762,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "404": {
             "description": "Not found"
@@ -32584,7 +32816,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           }
         },
         "security": [
@@ -32677,7 +32909,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "401": {
             "description": "Not authenticated"
@@ -32717,7 +32949,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "401": {
             "description": "Not authenticated"
@@ -32748,7 +32980,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "401": {
             "description": "Not authenticated"
@@ -32797,7 +33029,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "401": {
             "description": "Not authenticated"
@@ -32928,7 +33160,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "401": {
             "description": "Not authenticated"
@@ -33217,7 +33449,7 @@
         ],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "401": {
             "description": "Not authenticated"
@@ -33248,7 +33480,7 @@
         "parameters": [],
         "responses": {
           "400": {
-            "description": "Bad request — validation failed"
+            "description": "Bad request - validation failed"
           },
           "401": {
             "description": "Not authenticated"
