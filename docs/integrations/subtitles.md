@@ -57,7 +57,7 @@ Profiles are managed under **Settings → Library & Storage → Media Languages*
 3. The default language profile of the item's library.
 4. The instance default profile.
 
-The profile also decides whether missing subtitles count against an item: a requirement is satisfied only when a subtitle row exists **and** its file is present on disk. A row whose file was deleted in the file manager therefore shows as missing again on the next check.
+The profile also decides whether missing subtitles count against an item: a requirement is satisfied only when a subtitle row exists **and** its file is present on disk. A row whose file was deleted in the file manager therefore shows as missing again on the next check. The one exception is [**Count Embedded Subtitles as Present**](#embedded-subtitles), which lets a track inside the video satisfy a requirement too.
 
 ### Per-item choices
 
@@ -111,18 +111,29 @@ Storage rules for the database row:
 
 The library scan runs ffprobe over each file and records the subtitle streams it finds - codec and language - in the file's media info. Those languages are visible on the file card and are used when deciding whether extraction is worth trying.
 
-Two settings under **Settings → Library & Storage → Media Languages** change what happens next:
+Three settings under **Settings → Library & Storage → Media Languages** change what happens next:
 
 | Setting | Effect |
 |---|---|
 | **Use Embedded Text Subtitles** | A full text track (SRT, ASS, WebVTT) in a wanted language is written out as a sidecar instead of being downloaded. It is timed against that exact video, so no sync is needed. |
 | **Read Embedded Image Subtitles (OCR)** | Blu-ray PGS image tracks are read with Tesseract. Roughly a minute per video, and a few characters may be misread. Needs Tesseract and its language data on the server. |
+| **Count Embedded Subtitles as Present** | A track inside the video satisfies a requirement by itself. Nothing is searched, downloaded or extracted for that language. |
 
-Both are off by default. Without them, embedded tracks are recorded but nothing is extracted, and subtitles are searched on providers as usual.
+All are off by default. Without them, embedded tracks are recorded but nothing is extracted, and subtitles are searched on providers as usual. A requirement that only an embedded track would meet then shows as **Embedded only** instead of **Missing** on the movie page, and the *x of y* counter adds how many are embedded.
 
-:::note
-An embedded track does not satisfy a subtitle requirement by itself. Requirement status counts external sidecar files only; extraction is what turns an embedded track into a file that counts.
-:::
+### Extract or count?
+
+- **Extract** when you want a separate file: a player that handles sidecars better, or a subtitle you can edit or re-sync.
+- **Count** when your player already reads the tracks inside the video and you only want Cinephage to stop looking for them. This also covers image tracks, without OCR.
+
+With both on, counting wins: a language the video already carries is not missing, so there is nothing to extract.
+
+A counted track still has to match the requirement's variant and hearing-impaired policy, and commentary tracks never count. Cinephage decides from the track's language, flags and title, without reading the video, so:
+
+- A track without a language tag never counts.
+- A forced track that is neither flagged nor named as forced is taken for a full one. Extraction does not have this problem, because it checks how many lines the track holds.
+- Hearing-impaired and commentary flags are only recorded for files probed after upgrading to a version with this setting. For older files, the track title (for example *English SDH*) is used.
+- When a movie has several files, one per quality, the track must be in every one of them.
 
 ## Automatic and manual search
 
