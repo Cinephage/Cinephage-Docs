@@ -8,7 +8,7 @@ description: The full Cinephage settings tree, group by group, with the toggles 
 Settings is a single area with six top-level entries in the sidebar. Five of them have their own tab
 strip; **Users** is a single page of sections. Opening `/settings` lands on **Library & Storage →
 Libraries**; the group URLs redirect to their first tab (`/settings/system` goes to General,
-`/settings/integrations` to Indexers, `/settings/monitoring` to Storage Maintenance).
+`/settings/integrations` to Indexers, `/settings/monitoring` to Storage Status).
 
 | Group | What it configures | First tab |
 |---|---|---|
@@ -17,7 +17,7 @@ Libraries**; the group URLs redirect to their first tab (`/settings/system` goes
 | Users | Accounts, Plex sign-in, single sign-on, media-server user import | Accounts (single page) |
 | System | API keys, public URL, mail, metadata providers, captcha, backups, the Cinephage gateway, requests | General |
 | Blocklist | Blocked releases, media, keywords and file extensions | Blocked Releases |
-| Monitoring | Storage status, tasks, logs, failure reports, bug reports | Storage Status |
+| Monitoring | Storage status, integration health, tasks, logs, failure reports, bug reports | Storage Status |
 
 Every page in this area is admin-only. Most pages have an explicit Save button (Requests, Captcha,
 Naming, File Management); single-setting controls such as the sidecar toggles, backup settings and
@@ -204,10 +204,21 @@ in Blocked Releases.
 | Tab | Shows |
 |---|---|
 | Storage Status | Capacity per filesystem, resolution and HDR breakdown, insights, with drill-downs into folders, libraries and a Media Explorer that filters titles by technical details |
+| Integrations | Health of every integration in one list, with last check, last error and a test button; see [Integrations](/integrations#all-integrations-on-one-page) |
 | Tasks | Every scheduled and maintenance task, with interval, last run, next run and history |
 | Logs | Live log stream with domain and level filters, retention settings |
 | Reports | Import failures, unmatched imports, rejected releases and renaming failures, with reasons |
 | Report a Bug | Diagnostics bundle for a GitHub issue |
+
+Insights are refreshed shortly after startup and after library scans and media server syncs. Two of them
+point at work you can act on from elsewhere in the app:
+
+- **Missing subtitles** - movies and episodes with a file that lack a subtitle their language profile
+  requires. Unmonitored items are included. Media under a root folder that cannot be reached is
+  skipped, so an unmounted drive does not report the whole library.
+- **Files not matching the naming format** - files whose folder or file name differs from what the
+  saved naming settings would produce. Nothing is renamed on its own; use
+  [Review Rename Plan](/quality/naming#renaming-files-already-on-disk).
 
 The **Tasks** and **Logs** pages are described in [Tasks and logs](/system/tasks-and-logs); **Reports**
 and **Report a Bug** in [Troubleshooting](/system/troubleshooting).

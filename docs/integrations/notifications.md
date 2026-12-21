@@ -41,7 +41,7 @@ A connection subscribes to one or more events, or to **All events**. `test` is n
 | `request_expired` | A pending request passed its expiry |
 | `task_failed` | A scheduled task ends in failure |
 | `download_failed` | A queue item fails in the download client |
-| `health_issue` | An indexer or download client turns unhealthy |
+| `health_issue` | An indexer, download client, media server, subtitle provider or Live TV account turns unhealthy |
 | `low_disk_space` | A root folder drops below the free-space threshold |
 
 Each event carries a title, a body, an optional poster, and a deep link into the app. The link is absolute when an external URL is configured, so a phone notification opens the right page.
@@ -76,6 +76,19 @@ After consecutive failures a connection backs off, so a dead webhook does not co
 A manual **Retry** ignores the backoff window - that is the operator asking whether it is fixed now. A successful delivery clears the failure count and re-enables the connection.
 
 Status in the table follows the same state: **Healthy**, **Failing**, **Backing off** until a timestamp, **Disabled**, or **Not tested**.
+
+## Health issues
+
+`health_issue` is sent once when an integration starts failing. It is not repeated while the problem lasts, and can fire again only after the integration has recovered.
+
+| Integration | What raises it |
+|---|---|
+| Indexer, download client | Its tracked health turns unhealthy |
+| Media server | The connection test that runs before each statistics sync fails |
+| Subtitle provider | Three requests in a row fail; a daily quota being used up does not count |
+| Live TV account | An EPG sync fails; cancelling one does not count |
+
+Disabled media servers are ignored. Usenet servers and notification connections do not raise this event. To see the state of every integration at once, open [Settings → Monitoring → Integrations](/integrations#all-integrations-on-one-page).
 
 ## Low disk space
 

@@ -69,7 +69,7 @@ The score panel on a movie's file compares the file's score with the profile's *
 - **At cutoff** - the file has reached the profile's target score.
 - **Upgrades disabled** - **Allow Upgrades** is off for the profile.
 
-Reaching the target does not stop upgrade searches: as long as **Allow Upgrades** is on, Cinephage keeps looking for releases that beat the current file by at least **Minimum Improvement**. Turning **Allow Upgrades** off is the only way to stop replacements entirely.
+Reaching the target does not stop upgrade searches: as long as **Allow Upgrades** is on, Cinephage keeps looking for releases that beat the current file by at least **Minimum Improvement**. Turning **Allow Upgrades** off is the only way to stop replacements entirely. On a new installation it is off for every built-in profile except **Streamer**, so turn it on if you want better releases to replace your files.
 
 Two scheduled tasks look for better releases for monitored movies that already have a file: **Upgrade Search**, and **Cutoff Unmet Search**, which restricts itself to items whose profile still allows upgrades (the name predates the removal of the hard cutoff). Both are tasks you can disable in **Settings → Monitoring → Tasks**.
 

@@ -108,7 +108,7 @@ Cinephage pulls statistics from every enabled server on a six-hour interval and 
 
 These values feed the storage and playback views and the "unplayed" insight. The sync is read-only against the server; it is not a library import, and it does not create movies or episodes.
 
-The **Sync Servers** button on **Settings → Monitoring → Storage Maintenance** runs the same job immediately. Progress is streamed to the page while it runs.
+The **Sync Servers** button on **Settings → Monitoring → Storage Status** runs the same job immediately. Progress is streamed to the page while it runs.
 
 ## Sign-in with a media server
 
@@ -140,7 +140,7 @@ Linking a Jellyfin account uses Quick Connect: Cinephage shows a short code, the
 | Test fails with 401 or 403 | Key belongs to a different server, or was revoked | Create a new key on that server and re-enter it |
 | Test succeeds, imports do not appear | Path mapping missing or wrong | Compare the logged path with the server's library path |
 | Plex rescans everything on each import | The reported path is outside every library section | Add a mapping that lands inside the Plex section path |
-| Statistics never update | Server disabled, or the sync never ran | Enable the server and run **Sync Servers** on Settings → Monitoring → Storage Maintenance |
+| Statistics never update | Server disabled, or the sync never ran | Enable the server and run **Sync Servers** on Settings → Monitoring → Storage Status |
 
 ## Related
 
