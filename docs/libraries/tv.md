@@ -65,6 +65,30 @@ A series can be **partially monitored**: monitored itself, with only some aired 
 
 Season toggles cascade to their episodes in the same request. Episode toggles are individual, with a selection mode for bulk episode actions (monitor, search, delete).
 
+## Episode numbering
+
+Some shows are numbered differently depending on the source. *Lupin* is three seasons on TMDB (Parts 1 and 2 merged into season 1) but four on IMDb and TVmaze, so a release named for "season 4" would not match TMDB's season 3. A series can keep TMDB as its metadata source while taking its season and episode **numbering** from another source:
+
+| Numbering | Source | Needs |
+|---|---|---|
+| TMDB | Default order, or a TMDB episode group | Nothing |
+| TVmaze | Numbered as released; usually matches IMDb | Nothing |
+| TVDB | Aired (official) order | A TVDB key |
+| IMDb | IMDb's numbering, read through OMDb | An OMDb key |
+
+Change it per series under **Edit → Episode Ordering**. Sources that cannot serve the series are listed but disabled, with the reason (not configured, no match, unreachable). For new series, a TV library has a default under **Episode numbering for new series** in its edit dialog; it falls back to TMDB when the source has no match.
+
+Only the numbering changes. Episodes keep their TMDB title, overview, runtime and artwork, and files, subtitles and history stay attached through a switch.
+
+A numbering is only applied when it lines up with TMDB:
+
+- TMDB's episodes are paired with the source's in order, checked against air dates. If the dates drift apart (more than 3 days on more than 10% of dated pairs), or the source is missing an episode TMDB says has aired, the change is refused and nothing is renumbered. The dialog says why.
+- Episodes TMDB lists that have not aired yet continue the last season, so new announcements still appear.
+- Specials keep TMDB's numbering.
+- On refresh, the current numbering is kept if the source is unreachable, its key was removed, or it is briefly out of step with TMDB. Only a show the source no longer knows at all falls back to TMDB order.
+
+Sources do not always agree with each other: TVDB's aired order splits *Lupin* the same way TMDB does. That is why the choice is per series.
+
 ## The calendar dependency
 
 The [calendar](/libraries/calendar) builds episode entries with a single query that requires **both** flags:

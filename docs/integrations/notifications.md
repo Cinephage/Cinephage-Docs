@@ -1,6 +1,6 @@
 ---
 title: Notifications
-description: Send grab, import, request, health, and disk events to Discord, Telegram, ntfy, Pushover, Gotify, email, or a JSON webhook.
+description: Send grab, import, request, health, and disk events to Discord, Telegram, ntfy, Pushover, Gotify, Notifly, email, or a JSON webhook.
 ---
 
 # Notifications
@@ -17,6 +17,7 @@ Notification connections are outbound only: Cinephage pushes an event to a servi
 | ntfy | HTTP publish | Topic; server URL and access token optional |
 | Pushover | Application API | Application token, user key, priority, optional sound |
 | Gotify | HTTP | Server URL, application token, priority |
+| Notifly | Workflow trigger API | API key, workflow ID, subscriber ID |
 | SMTP | Mail submission | Host, port, encryption, from address, recipients |
 
 SMTP can reuse the mail server configured under **Settings → System → General**: leave the host blank and the connection sends through that server. Otherwise set host, port, and encryption per connection. **None** sends credentials unencrypted and is only appropriate for a relay on your own network.
@@ -129,6 +130,8 @@ If an `Authorization` header is configured, it is sent verbatim, so `Bearer <tok
 **Pushover** - create an application at pushover.net/apps for the token, and use your own user key. Priority is silent, quiet, normal, or high; Pushover's emergency level, which repeats until acknowledged, is not offered.
 
 **Gotify** - server URL plus an application token. Priority is Gotify's integer scale.
+
+**Notifly** - for channels Cinephage has no provider for (SMS, Slack, a phone app). Each notification triggers one Notifly workflow, and the workflow decides which channels deliver it. Enter an API key from your Notifly account, the ID of the workflow to run, and the ID of the subscriber who receives it. Cinephage sends one `POST` to `https://api.notifly.io/v1/events/trigger` carrying the event, title, body, link, poster URL and fields; nothing else is sent. Notifly can answer `201` even when the workflow did not run, so a delivery only counts as successful when the answer says the run was processed. A wrong key or workflow ID therefore shows up in **Send test** and in the delivery log. The generic webhook cannot stand in for this provider: Notifly expects the workflow and recipient inside the request body, and the webhook body has a fixed shape.
 
 ## Test behaviour
 
