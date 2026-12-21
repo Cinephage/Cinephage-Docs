@@ -69,8 +69,8 @@ The page has four sections. TMDB, TheTVDB and OMDb each show **Configured** or *
 | TheTVDB | Optional | Broadcast air time, which TMDB has no field for (without it episodes have a date but no time in the calendar), and the TVDB episode numbering |
 | OMDb | Optional | IMDb episode numbering, for series set to the IMDb ordering |
 
-Both are stored as API keys and can be replaced by typing a new key over the old one. TMDB uses a v3
-key; TheTVDB uses a v4 key. Third is **Anime Metadata Enrichment**, a toggle (on by default) that lets
+All three are stored as API keys and can be replaced by typing a new key over the old one. TMDB uses a
+v3 key; TheTVDB uses a v4 key; OMDb uses a key from omdbapi.com. Fourth is **Anime Metadata Enrichment**, a toggle (on by default) that lets
 AniList and MyAnimeList (via Jikan) add alternate titles and an adult classification to anime titles;
 it needs no account or API key.
 
