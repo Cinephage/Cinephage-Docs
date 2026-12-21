@@ -20,7 +20,7 @@ This is the path for an existing collection that is already organised the way yo
 
 1. Create the library under **Settings → Library & Storage → Libraries**, or use the default one for that media kind.
 2. Add the folder as a root folder and attach it to the library. One root folder belongs to one library.
-3. Start a scan with **Scan Libraries** on **Settings → Monitoring → Storage Maintenance** (per folder from the root folder list), or let the **Library Scan** task in **Settings → Monitoring → Tasks** run it on its schedule.
+3. Start a scan with **Scan Libraries** on **Settings → Monitoring → Storage Status** (per folder from the root folder list), or let the **Library Scan** task in **Settings → Monitoring → Tasks** run it on its schedule.
 
 The scan walks the folder, parses each filename, matches it to TMDB, and writes file rows against the matching movies and series. It also records counters (`episode_count`, `episode_file_count`, season counts) as it goes.
 

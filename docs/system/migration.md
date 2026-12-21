@@ -182,6 +182,25 @@ compatibility; Sonarr has `/api/sonarr/series/{slug}` and `/api/sonarr/ping`.
 Series, on `/api/sonarr/api/v3`, mirrors it with `series`, `series/{id}`, `series/editor`, `series/lookup`, `episode`,
 `episode/monitor`, `languageprofile`, `importlistexclusion/paged`, and the same shared resources.
 
+### What `health` reports
+
+`health` returns one entry per enabled integration that has a problem, from the same data as
+[Settings → Monitoring → Integrations](/integrations#all-integrations-on-one-page): `type` is `error`
+when it is failing and `warning` when it is degraded. An empty list means nothing is wrong. Disabled
+and never-tested integrations are left out.
+
+| Integration | `source` |
+|---|---|
+| Indexer | `IndexerStatusCheck` |
+| Download client | `DownloadClientCheck` |
+| Notification connection | `NotificationStatusCheck` |
+| Media server | `MediaServerCheck` |
+| Usenet server | `UsenetServerCheck` |
+| Subtitle provider | `SubtitleProviderCheck` |
+| Live TV account | `LiveTvAccountCheck` |
+
+The first three are Radarr's own check names; the others are specific to Cinephage.
+
 ### What `system/status` claims
 
 A client that validates a connection reads this first, so it has to look like what the client expects:

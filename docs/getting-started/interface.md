@@ -153,7 +153,8 @@ The same page carries Plex sign-in policy and OIDC single sign-on settings.
 
 | Tab | Contains |
 |---|---|
-| **Storage Maintenance** | Storage dashboard, library scans, media server sync, health insights, media analytics and history retention. |
+| **Storage Status** | Storage dashboard, library scans, media server sync, health insights, media analytics and history retention. |
+| **Integrations** | Health of every integration in one list, with a test button for each. |
 | **Tasks** | Every scheduled job with its last and next run, and manual triggers. |
 | **Logs** | Live log stream and history, filterable by level and domain. |
 | **Reports** | Long-running operational reports. |
