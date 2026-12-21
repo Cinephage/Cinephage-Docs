@@ -125,6 +125,12 @@ Accounts are independent. There is no pool, no round-robin and no load balancing
 - Disabling an account stops its syncs and makes its streams fail with **Account is disabled**
   (including the account id), but leaves its channels and lineup entries in place.
 
+## Streams from your local network
+
+Stream fetches refuse private addresses by default, so a source on your own network - a self-hosted Dispatcharr, Threadfin, xTeVe or HDHomeRun tuner - can sync its playlist and guide but not play. To allow it, tick **Allow local network streams** on the account (Stalker, XStream, M3U and Cinephage IPTV). It is off by default and applies to that account only.
+
+The toggle only opens the private LAN ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`). Loopback, link-local and cloud metadata addresses, multicast, CGNAT and other reserved ranges stay blocked either way. When a stream is blocked because it points at a LAN address, the error names this toggle.
+
 ## Status and failure states
 
 The **Status** column is about the account, not the stream:

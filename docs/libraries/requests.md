@@ -77,6 +77,15 @@ Declining requires a reason. The requester sees it, so "no" without an explanati
 
 Admins can act on many requests at once: select rows, then approve or decline in bulk.
 
+## Choosing a quality profile
+
+By default a request lands on the library's quality profile, or the default one. An admin can let requesters pick instead: under **Settings → System → Requests**, tick the video profiles in **Selectable quality profiles**.
+
+- The request dialog then shows a **Quality profile** select with **Default** plus the allowed profiles, and the picked profile's resolution range and description. With no profile ticked, the select is hidden and nothing changes. Music requests never show it.
+- A non-admin can only send a profile from that list; anything else is refused with `403 profile_not_allowed`. Admins may pick any video profile.
+- The request list shows **Profile: …**, so the approver sees the choice before deciding.
+- Approval adds the movie or series with the picked profile. If that profile was deleted while the request waited, the add falls back to the library or default profile instead of failing. A title already in the library keeps its current profile.
+
 ## Statuses
 
 | Status | Meaning |

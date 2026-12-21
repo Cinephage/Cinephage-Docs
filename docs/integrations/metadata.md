@@ -12,7 +12,9 @@ Cinephage does not scrape. Every title, overview, poster, rating, and release wi
 | Provider | Required | Used for |
 |---|---|---|
 | TMDB | Yes | Movies and TV: identity, titles, overviews, artwork, ratings, genres, collections, release dates, external ids, discover |
-| TVDB | No | One thing only: the broadcast schedule (air time, air days, network) that TMDB does not publish |
+| TVDB | No | The broadcast schedule (air time, air days, network) that TMDB does not publish, and the aired-order [episode numbering](/libraries/tv#episode-numbering) |
+| TVmaze | No | Episode numbering as released; no key required |
+| OMDb | No | IMDb episode numbering, for series set to the IMDb ordering |
 | MusicBrainz | No | Music: artist, release group, release, recording, and track identity |
 | AniList | No | Anime enrichment, behind one toggle |
 | MAL through Jikan | No | Anime enrichment; no key required |
@@ -87,13 +89,24 @@ Deleting the cache directory is safe; it refills on demand.
 
 ## TVDB
 
-TVDB is optional and deliberately narrow. Its only job is the broadcast schedule: air time, air days, and network for a series, because TMDB has no air time field.
+TVDB is optional and deliberately narrow. Its main job is the broadcast schedule: air time, air days, and network for a series, because TMDB has no air time field. It also supplies the aired-order numbering for series set to the TVDB [episode numbering](/libraries/tv#episode-numbering).
 
 1. Create a TVDB v4 API key at thetvdb.com.
 2. Enter it under **Settings → System → Metadata Providers → TVDB**. The form has no PIN field: the
    login call sends a subscriber PIN only if `tvdb_api_pin` is already present in the settings store.
 
 The key is stored as `tvdb_api_key` (and a PIN, when set, as `tvdb_api_pin`), both encrypted. A v4 session token is cached for 12 hours and refreshed well inside its validity. Identity, overviews, and release windows stay TMDB's job - TVDB is never consulted for those.
+
+## OMDb (IMDb numbering)
+
+IMDb has no free API, so IMDb's season and episode numbering is read through OMDb. It is only used for series set to the IMDb [episode numbering](/libraries/tv#episode-numbering).
+
+1. Request a key at omdbapi.com. The free tier allows 1,000 requests a day.
+2. Enter it under **Settings → System → Metadata Providers → OMDb (IMDb numbering)**.
+
+The key is stored encrypted and included in configuration backups. Without it, the IMDb numbering is shown as not configured and cannot be selected.
+
+TVmaze, the other numbering source, needs no key. Its show id is looked up once (by TVDB or IMDb id) and kept on the series.
 
 Without a TVDB key, series have no air time. The calendar falls back to episode air dates from TMDB; reminders and "airs today" ordering lose precision but nothing breaks.
 

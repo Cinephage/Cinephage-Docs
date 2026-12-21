@@ -17,7 +17,7 @@ Libraries**; the group URLs redirect to their first tab (`/settings/system` goes
 | Users | Accounts, Plex sign-in, single sign-on, media-server user import | Accounts (single page) |
 | System | API keys, public URL, mail, metadata providers, captcha, backups, the Cinephage gateway, requests | General |
 | Blocklist | Blocked releases, media, keywords and file extensions | Blocked Releases |
-| Monitoring | Storage status, tasks, logs, failure reports, bug reports | Storage Maintenance |
+| Monitoring | Storage status, tasks, logs, failure reports, bug reports | Storage Status |
 
 Every page in this area is admin-only. Most pages have an explicit Save button (Requests, Captcha,
 Naming, File Management); single-setting controls such as the sidecar toggles, backup settings and
@@ -61,12 +61,13 @@ those routes answer `404` rather than `403`, so a probing client cannot tell the
 
 ### Metadata Providers
 
-The page has three sections. TMDB and TheTVDB each show **Configured** or **Not Configured**:
+The page has four sections. TMDB, TheTVDB and OMDb each show **Configured** or **Not Configured**:
 
 | Provider | Required | What it supplies |
 |---|---|---|
 | TMDB | Yes | Titles, artwork, ratings, cast, release dates, discovery catalogue |
-| TheTVDB | Optional | Broadcast air time, which TMDB has no field for; without it episodes have a date but no time in the calendar |
+| TheTVDB | Optional | Broadcast air time, which TMDB has no field for (without it episodes have a date but no time in the calendar), and the TVDB episode numbering |
+| OMDb | Optional | IMDb episode numbering, for series set to the IMDb ordering |
 
 Both are stored as API keys and can be replaced by typing a new key over the old one. TMDB uses a v3
 key; TheTVDB uses a v4 key. Third is **Anime Metadata Enrichment**, a toggle (on by default) that lets
@@ -128,6 +129,7 @@ Server-wide policy for the request queue.
 | Music quota (limit, window) | unlimited | Album requests |
 | Pending request expiry (days) | 30 | Pending requests are declined automatically when they age out; `0` disables expiry |
 | Re-request cooldown after a decline (days) | 7 | `0` allows immediate re-requesting |
+| Selectable quality profiles | none | Video profiles requesters may pick; with none ticked, requests use the library or default profile. See [Requests](/libraries/requests#choosing-a-quality-profile) |
 
 Quotas set here are defaults for new users; an individual account can override or reset them on its
 user page.
@@ -201,7 +203,7 @@ in Blocked Releases.
 
 | Tab | Shows |
 |---|---|
-| Storage Maintenance | Library health, folder health, storage breakdown, scan history |
+| Storage Status | Capacity per filesystem, resolution and HDR breakdown, insights, with drill-downs into folders, libraries and a Media Explorer that filters titles by technical details |
 | Tasks | Every scheduled and maintenance task, with interval, last run, next run and history |
 | Logs | Live log stream with domain and level filters, retention settings |
 | Reports | Import failures, unmatched imports, rejected releases and renaming failures, with reasons |

@@ -159,13 +159,16 @@ Movies, on `/api/radarr/api/v3`:
 |---|---|---|
 | `movie` | GET, POST, PUT | Adding needs `tmdbId` and a `rootFolderPath` that matches a configured root folder |
 | `movie/{id}` | GET, PUT, DELETE | Monitor toggle, quality profile, delete |
+| `movie/editor` | PUT, DELETE | Bulk edit (monitored, quality profile) and bulk delete |
 | `movie/lookup`, `movie/lookup/tmdb` | GET | Search for a title to add |
 | `qualityprofile`, `customfilter`, `language`, `releaseprofile`, `indexerflag` | GET | Read-only reference data |
 | `rootfolder` | GET | Your configured root folders |
 | `queue`, `queue/details`, `queue/status` | GET | Current downloads |
+| `queue/bulk` | DELETE | Remove several queue items at once, as Decypharr does when cleaning up |
 | `release` | GET, POST | Manual search |
 | `release/push` | POST | Accepts a release from an external indexer grab |
 | `history`, `blocklist`, `wanted/missing`, `wanted/cutoff` | GET | Read-only |
+| `blocklist/bulk` | DELETE | Remove several blocklist entries at once |
 | `calendar` | GET | Release calendar |
 | `command` | GET, POST | See below; `command/{id}` is GET only |
 | `manualimport`, `parse`, `rename`, `diskspace`, `health` | GET | Import and housekeeping |
@@ -176,7 +179,7 @@ Movies, on `/api/radarr/api/v3`:
 Outside the v3 prefix, `/api/radarr/movie/{slug}` (legacy) and `/api/radarr/ping` exist for
 compatibility; Sonarr has `/api/sonarr/series/{slug}` and `/api/sonarr/ping`.
 
-Series, on `/api/sonarr/api/v3`, mirrors it with `series`, `series/{id}`, `series/lookup`, `episode`,
+Series, on `/api/sonarr/api/v3`, mirrors it with `series`, `series/{id}`, `series/editor`, `series/lookup`, `episode`,
 `episode/monitor`, `languageprofile`, `importlistexclusion/paged`, and the same shared resources.
 
 ### What `system/status` claims
