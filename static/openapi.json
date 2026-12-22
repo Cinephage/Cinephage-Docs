@@ -29574,6 +29574,81 @@
         "x-cinephage-arr-compat": false
       }
     },
+    "/api/streaming/session/movie/{tmdbId}/tracks": {
+      "get": {
+        "tags": [
+          "streaming"
+        ],
+        "summary": "Player-facing subtitle list for a streaming session: every protocol gets the",
+        "description": "same JSON shape (id, url, label, language, default/flags), and each url serves WebVTT through the session proxy. DASH and direct streams have no manifest place for subtitle tracks, so this is the one path that works for all of them.",
+        "operationId": "get__api_streaming_session_movie_tmdbId_tracks",
+        "parameters": [
+          {
+            "name": "tmdbId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      },
+      "options": {
+        "tags": [
+          "streaming"
+        ],
+        "summary": "OPTIONS /api/streaming/session/movie/{tmdbId}/tracks",
+        "operationId": "options__api_streaming_session_movie_tmdbId_tracks",
+        "parameters": [
+          {
+            "name": "tmdbId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
     "/api/streaming/session/tv/{tmdbId}/{season}/{episode}": {
       "get": {
         "tags": [
@@ -29784,6 +29859,113 @@
         ],
         "summary": "HEAD /api/streaming/session/tv/{tmdbId}/{season}/{episode}/master.m3u8",
         "operationId": "head__api_streaming_session_tv_tmdbId_season_episode_master_m3u8",
+        "parameters": [
+          {
+            "name": "tmdbId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "season",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "episode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/streaming/session/tv/{tmdbId}/{season}/{episode}/tracks": {
+      "get": {
+        "tags": [
+          "streaming"
+        ],
+        "summary": "Player-facing subtitle list for a streaming episode session; see the movie",
+        "description": "tracks route for the contract.",
+        "operationId": "get__api_streaming_session_tv_tmdbId_season_episode_tracks",
+        "parameters": [
+          {
+            "name": "tmdbId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "season",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "episode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "api_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      },
+      "options": {
+        "tags": [
+          "streaming"
+        ],
+        "summary": "OPTIONS /api/streaming/session/tv/{tmdbId}/{season}/{episode}/tracks",
+        "operationId": "options__api_streaming_session_tv_tmdbId_season_episode_tracks",
         "parameters": [
           {
             "name": "tmdbId",
@@ -31829,6 +32011,78 @@
             }
           }
         }
+      }
+    },
+    "/api/system/diagnostics/integrations": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "List the health of every integration.",
+        "description": "Indexers, download clients, media servers, notification connections, Usenet servers, subtitle providers and Live TV accounts, read from the state each one already records. Nothing is probed. Admin-only.",
+        "operationId": "get__api_system_diagnostics_integrations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/system/diagnostics/integrations/{kind}/{id}/test": {
+      "post": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Test one integration's connection.",
+        "description": "Runs the same test as the integration's own settings page, records the outcome the same way, and times it. A failed test is a 200 with `{ success: false, error }`: the request worked, the integration did not. Admin-only.",
+        "operationId": "post__api_system_diagnostics_integrations_kind_id_test",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad request - validation failed"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
       }
     },
     "/api/system/diagnostics/report": {

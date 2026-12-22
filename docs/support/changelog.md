@@ -11,6 +11,12 @@ GitHub release feed by `npm run docs:sync` (refreshed every 6 hours), so no rele
 edit.
 
 {/* sync:changelog:start */}
+## v0.18.5 - 21 December 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.5)
+
+**Bug Fixes**
+
+- align Renovate config on main with dev ([#807](https://github.com/Cinephage/Cinephage/issues/807))
+
 ## v0.18.4 - 5 December 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.4)
 
 **Bug Fixes**
