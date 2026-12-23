@@ -21,13 +21,13 @@ every release's notes.
 ## Pull requests in flight
 
 {/* sync:open-prs:start */}
-_As of 22 December 2026 there are 0 open pull requests (automated dependency updates excluded). Nothing is open._
+_As of 23 December 2026 there are 0 open pull requests (automated dependency updates excluded). Nothing is open._
 {/* sync:open-prs:end */}
 
 ## Open issues
 
 {/* sync:open-issues:start */}
-_As of 22 December 2026 the tracker had 3 open issues (pull requests and automated dependency updates excluded)._
+_As of 23 December 2026 the tracker had 3 open issues (pull requests and automated dependency updates excluded)._
 
 | Issue | Area | Type | Priority | Status | Subject |
 |---|---|---|---|---|---|
