@@ -161,8 +161,8 @@ Common failures, in the order they usually appear:
    stream was not confirmed. Only Stalker probes a sample stream; XStream, M3U and the two Cinephage
    provider types always report this after a successful test, and the channel list syncs anyway.
 
-A channel that fails to resolve falls back before it gives up: Cinephage tries up to two other
-channels on the same account, then the backup feeds you configured in priority order. The fallback
+A channel that fails to open falls back before it gives up: Cinephage tries the backup feeds you
+configured in priority order, then other listings of the channel on the same account. The fallback
 order is documented in [Channels](/live-tv/channels), because it decides what a viewer sees.
 
 ## Edit and remove

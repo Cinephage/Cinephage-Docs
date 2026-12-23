@@ -96,8 +96,8 @@ Two modes exist for diagnostics:
 | `/api/livetv/stream/<id>?format=hls` | Returns the provider's HLS playlist with segment URLs rewritten through Cinephage. For clients that refresh playlists themselves. |
 | `/api/livetv/stream/<id>?format=ts` | Raw TS passthrough, no reconnection handling. Expect gaps on Stalker portals. |
 
-If the primary feed fails to resolve, Cinephage tries up to two other channels on the same account and
-then your backup sources. See [Channels](/live-tv/channels) for what that order means in practice.
+If the primary feed does not open, Cinephage tries your backup sources and then other listings of the
+same channel on its account. See [Channels](/live-tv/channels) for what that order means in practice.
 
 ## HDHomeRun emulation
 
