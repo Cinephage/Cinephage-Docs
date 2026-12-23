@@ -83,7 +83,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add repos/ static/openapi.json docs/support/releases.md docs/support/changelog.md docs/support/roadmap.md
+          git add repos/ static/openapi.json docs/support/releases.md docs/support/changelog.md docs/support/roadmap.md docs/getting-started/installation/updating.md
           MAIN_SHA=$(git -C repos/cinephage rev-parse --short HEAD)
           DEV_SHA=$(git -C repos/cinephage-dev rev-parse --short HEAD)
           git commit -m "chore: update Cinephage submodules, API reference and release metadata" \
