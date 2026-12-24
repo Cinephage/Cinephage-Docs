@@ -39,7 +39,7 @@ A fresh install has no provider configured. Add the ones whose coverage you want
 | **Requests/min** | Per-provider rate limit; defaults to the provider's own declared default, otherwise 60 (OpenSubtitles 40, Assrt 30) |
 | **API Key**, **Username**, **Password** | Only the fields that provider needs are shown |
 
-Each row shows a health state: **Healthy**, **Throttled** (with the time it resumes), **Unhealthy** after consecutive failures, or **Disabled**. A throttled provider is skipped until its window expires; it is not treated as broken. **Test** performs one search against the provider using the stored credentials.
+Each row shows a health state: **Healthy**, **Throttled** (with the time it resumes), **Unhealthy** after consecutive failures, or **Disabled**. A throttled provider is skipped until its window expires; it is not treated as broken. When it is paused because its key or password was refused, saving a corrected one ends the pause at once. **Test** performs one search against the provider using the stored credentials.
 
 ## Language profiles
 
@@ -84,7 +84,7 @@ Results are scored on a 0–100 scale shared by movies and episodes.
 
 A result below the requirement's minimum score is not downloaded. The default of 70 accepts a good title-and-year match; 100 means only a hash match passes.
 
-When a download fails - a season pack without the episode, an archive that will not open - the next candidate is tried. **Download Attempts per Subtitle** (default 3) caps how many provider downloads one requirement may consume, and the failure is remembered in `subtitle_search_state` so the same dead candidate is not retried on every scan.
+When a download fails - a season pack without the episode, an archive that will not open - the next candidate is tried. **Download Attempts per Subtitle** (default 3) caps how many provider downloads one requirement may consume, and the failure is remembered in `subtitle_search_state` so the same dead candidate is not retried on every scan. A season pack is downloaded once for all the episodes that need it, and an episode it does not hold is remembered for a week.
 
 ## Where subtitles are written
 

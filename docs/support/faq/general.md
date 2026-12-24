@@ -91,7 +91,7 @@ Four sections, three metadata sources.
 
 The TMDB key is the only required one. It is set under **Settings → System → Metadata Providers**, and until it exists Discover, library search and most of the catalogue are unavailable.
 
-Adding a TheTVDB key later does not backfill existing series by itself: run the **Broadcast Times Backfill** task to fetch air times and days for series that are missing them. It is resumable, so running it again after an interruption picks up where it stopped.
+When you add a TheTVDB key later, the daily **Broadcast Times** task fetches air times and days for the series that are missing them, up to 200 series per run. Run it by hand from **Settings → Monitoring → Tasks** if you do not want to wait.
 
 ## How do requests work?
 

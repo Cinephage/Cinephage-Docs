@@ -133,5 +133,5 @@ Live TV has no settings page of its own. The knobs are where the thing they affe
 4. [Export](/live-tv/exports) to your media server and confirm a channel tunes.
 
 A channel that tunes but shows the wrong programme is an EPG matching problem, not a stream problem.
-A channel that plays a different station than you selected is a failover: either a backup source is
-pointing at the wrong feed, or the same-account fallback resolved. See [Channels](/live-tv/channels).
+A channel that plays a different station than you selected has a backup source that points at the wrong
+feed. See [Channels](/live-tv/channels).
