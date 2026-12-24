@@ -101,6 +101,7 @@ Users can link their own Trakt or Plex watchlist under **Profile → Watchlists*
 
 - What was on the watchlist before is counted but not requested, unless they select **Request them too**.
 - Watchlists are read every hour, or at once with **Read it now**.
+- When Trakt or Plex refuses the link, the page says so and Cinephage tries again once a day. Link the account again, or select **Read it now**, to go on at once.
 - When a request limit is reached, the other titles wait until there is room.
 - Unlinking keeps the requests already made.
 

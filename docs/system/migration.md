@@ -65,16 +65,20 @@ from hardlinks becomes two copies of everything.
 1. Enter the address and the API key, and select **See what can be imported**. The app is only read, and
    neither is kept.
 2. **Root folders**: tick those to take over. If Cinephage sees a folder under another path, change it here.
+   A folder that holds none of the files the old app has is reported and not added.
 3. **Quality profiles**: tick those to take over. The order of the qualities becomes points, so the same
    release wins as before. Under each one, the custom formats that will be left out are listed with the
    reason. A profile of the same name that exists already is left as it is, and the titles use it.
-4. **Download clients**: type their password or API key again.
+4. **Download clients**: tick them once the old app has nothing left to download, and type their password or
+   API key again. Cinephage uses the same category, and takes finished downloads it did not start off the
+   list of the client: the old app could no longer import them.
 5. Leave **Add titles** ticked to add the titles in those folders, with their folder, profile and
    monitoring.
 
-Files stay where they are and nothing is downloaded during the import. It goes on when you leave the page,
-and ends with a report of what was added and what could not be. Running it again adds what is new and
-changes nothing that is there.
+Files stay where they are and nothing is downloaded during the import. Searches for missing titles wait until
+the files are matched. The import goes on when you leave the page, and ends with a report of what was added
+and what could not be: a title that should have files but whose folder is not there is listed, not added.
+Running it again adds what is new and changes nothing that is there.
 
 ### 4. Check libraries and quality profiles
 
