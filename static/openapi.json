@@ -2946,6 +2946,14 @@
                     "format": "date-time",
                     "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                   },
+                  "minimumRatio": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "minimumSeedTime": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
                   "commentsUrl": {
                     "type": "string"
                   },
@@ -10823,6 +10831,40 @@
         "x-cinephage-arr-compat": false
       }
     },
+    "/api/livetv/lineup/{id}/backups/suggestions": {
+      "get": {
+        "tags": [
+          "livetv/lineup"
+        ],
+        "summary": "Channels of the same name that could take over when this one does not play",
+        "operationId": "get__api_livetv_lineup_id_backups_suggestions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
     "/api/livetv/lineup/bulk-category": {
       "post": {
         "tags": [
@@ -11996,6 +12038,9 @@
           "413": {
             "description": "Payload too large"
           },
+          "499": {
+            "description": "Response"
+          },
           "502": {
             "description": "Upstream fetch failed"
           },
@@ -12091,6 +12136,104 @@
           },
           {
             "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/livetv/stream/{lineupId}/index.m3u8": {
+      "get": {
+        "tags": [
+          "livetv/stream"
+        ],
+        "summary": "HLS playlist of a channel, at an address that ends in .m3u8",
+        "operationId": "get__api_livetv_stream_lineupId_index_m3u8",
+        "parameters": [
+          {
+            "name": "lineupId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      },
+      "head": {
+        "tags": [
+          "livetv/stream"
+        ],
+        "summary": "Whether the channel answers, without its playlist",
+        "operationId": "head__api_livetv_stream_lineupId_index_m3u8",
+        "parameters": [
+          {
+            "name": "lineupId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      },
+      "options": {
+        "tags": [
+          "livetv/stream"
+        ],
+        "summary": "Cross-origin preflight for the playlist",
+        "operationId": "options__api_livetv_stream_lineupId_index_m3u8",
+        "parameters": [
+          {
+            "name": "lineupId",
             "in": "path",
             "required": true,
             "schema": {
@@ -24104,6 +24247,8 @@
                     "type": "string",
                     "enum": [
                       "auto",
+                      "nvenc",
+                      "vaapi",
                       "off"
                     ]
                   },
@@ -24112,6 +24257,28 @@
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 7
+                  },
+                  "transcodeVaapiDevice": {
+                    "default": "",
+                    "type": "string",
+                    "pattern": "^(\\/dev\\/dri\\/renderD\\d{3})?$"
+                  },
+                  "transcodeHardwareDecode": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "transcodeHardwareTonemap": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "transcodeQuality": {
+                    "default": "balanced",
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "balanced",
+                      "high"
+                    ]
                   },
                   "adaptiveBitrate": {
                     "default": "auto",
@@ -24154,6 +24321,31 @@
             }
           }
         }
+      }
+    },
+    "/api/settings/playback/graphics-cards": {
+      "get": {
+        "tags": [
+          "settings/playback"
+        ],
+        "summary": "Graphics cards of the server, and the one that converts video with the saved settings",
+        "operationId": "get__api_settings_playback_graphics_cards",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
       }
     },
     "/api/settings/request-settings": {
