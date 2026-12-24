@@ -59,8 +59,8 @@ Node.js 22.17+, and a media directory.
 
 ## If you already run the old stack
 
-Cinephage does not import another application's database, and it does not need to: the two things that
-matter are the metadata and the files, and both can be re-established.
+**Settings → System → Radarr / Sonarr** reads a running Radarr or Sonarr and takes over its folders,
+quality profiles, download clients and titles. What it does not cover can be re-established:
 
 - Existing media files are catalogued by pointing a root folder at the library and running a scan. See
   [Import existing files](/libraries/import-existing).

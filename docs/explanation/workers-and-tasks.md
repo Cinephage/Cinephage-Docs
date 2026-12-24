@@ -31,6 +31,9 @@ Tasks decide *when* something runs. Workers bound *how much* runs at once.
 | `library-reconcile` | Library Reconciliation | 6 h | yes |
 | `request-sweep` | Request Sweep | 1 h | yes |
 | `music-stream-match` | Match Streamed Music | 24 h | yes |
+| `recycle-bin-cleanup` | Recycle Bin Cleanup | 24 h | yes |
+| `watchlist-sync` | Watchlist Sync | 1 h | yes |
+| `library-cleanup` | Library Cleanup | 24 h | yes |
 | `historyCleanup` | History Cleanup | 24 h | no |
 | `dbBackup` | Database Backup | 24 h | no |
 | `metadata-refresh` | Metadata Refresh | 24 h | yes (floor of 24 h) |

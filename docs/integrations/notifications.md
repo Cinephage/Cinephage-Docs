@@ -5,7 +5,7 @@ description: Send grab, import, request, health, and disk events to Discord, Tel
 
 # Notifications
 
-Notification connections are outbound only: Cinephage pushes an event to a service you already use. Connections are shared by everyone on the instance, so one Discord channel can serve the whole household, or each person can add their own ntfy topic.
+Notification connections are outbound only: Cinephage pushes an event to a service you already use. The connections on this page belong to the instance and are managed by admins, so one Discord channel can serve the whole household. Each user can also have [personal connections](#personal-connections).
 
 ## Supported providers
 
@@ -39,7 +39,11 @@ A connection subscribes to one or more events, or to **All events**. `test` is n
 | `request_available` | A requested title becomes available in the library |
 | `request_failed` | A request could not be fulfilled |
 | `request_expired` | A pending request passed its expiry |
-| `task_failed` | A scheduled task ends in failure |
+| `report_opened` | Somebody reports a problem with a title |
+| `report_closed` | A reported problem is answered |
+| `cleanup_scheduled` | A [cleanup rule](/libraries/cleanup) is about to delete titles |
+| `cleanup_deleted` | A cleanup rule deleted titles |
+| `task_failed` | A scheduled task ends in failure, or a [Live TV recording](/live-tv/recordings) fails |
 | `download_failed` | A queue item fails in the download client |
 | `health_issue` | An indexer, download client, media server, subtitle provider or Live TV account turns unhealthy |
 | `low_disk_space` | A root folder drops below the free-space threshold |
@@ -56,6 +60,12 @@ Each event carries a title, a body, an optional poster, and a deep link into the
 Saving stores the configuration with secrets encrypted at rest. The API returns which secret fields are set, never their values. On edit, an empty secret field means "keep the stored value" - clearing a token requires deleting the connection.
 
 Disabled connections stay in the table and keep their history, but receive nothing.
+
+## Personal connections
+
+Under **Profile → My notifications**, any user can add a Discord, Telegram, Pushover, ntfy or Gotify connection of their own. It only gets what is about their own requests and reports, never those of others, and admins do not see it in their list.
+
+These connections can only send to public addresses, or to a server that one of the instance's own connections uses already. That way a user account cannot be used to reach your local network. To let people use an ntfy or Gotify server on your network, add a connection to it here first.
 
 ## Delivery, retries, and backoff
 

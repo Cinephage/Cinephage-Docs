@@ -7,15 +7,16 @@ description: Connect IPTV accounts, build a numbered channel lineup, match EPG d
 
 Live TV connects IPTV sources you already have access to and turns them into one channel lineup your
 media server can consume. It is the only part of Cinephage that works on streams instead of files:
-nothing here is downloaded, imported, renamed or stored in a library.
+nothing here is imported, renamed or stored in a library.
 
-The module has four moving parts, and each has its own page:
+The module has five moving parts, and each has its own page:
 
 | Part | What it holds | Page |
 |---|---|---|
 | Accounts | Provider credentials, channel sync, stream limits | [Accounts](/live-tv/accounts) |
 | Channels | The numbered lineup you curate, with names, numbers, categories, logos and backups | [Channels](/live-tv/channels) |
 | EPG | Guide data pulled from providers and XMLTV, matched to your channels | [EPG](/live-tv/epg) |
+| Recordings | Programmes to record, and the files that were recorded | [Recordings](/live-tv/recordings) |
 | Exports | M3U and XMLTV URLs, and the HDHomeRun tuner address for Plex | [Exports](/live-tv/exports) |
 
 ## What Live TV does
@@ -35,12 +36,13 @@ The module has four moving parts, and each has its own page:
 That last step is why a provider's HLS playlist works in a media server that only speaks MPEG-TS:
 the media server never sees the provider.
 
-## The three screens
+## The four screens
 
-Live TV sits in the sidebar as a group with three entries, all administrator-only:
+Live TV sits in the sidebar as a group with four entries, all administrator-only:
 
 - **Channels** (`/livetv/channels`) is the lineup itself: order, numbers, categories, exports.
 - **EPG** (`/livetv/epg`) has three tabs - Status, Coverage and Guide.
+- **Recordings** (`/livetv/recordings`) lists what will be, is being and was recorded.
 - **Accounts** (`/livetv/accounts`) is where providers are added, tested and synced.
 
 :::note
@@ -80,8 +82,8 @@ and no catch-up playback is wired up. Streams are live only.
 - **Not a VOD client.** Portal and Xtream catalogues also carry films and series; Cinephage syncs the
   live stream list only.
 - **Not a player.** The Channels screen shows what is on now and next; it does not play video.
-- **Not a recorder.** There is no DVR, no scheduled recording and no timeshift buffer. Plex's own DVR can schedule
-  recordings against the tuner, but the files land in Plex, not here.
+- **Not a timeshift buffer.** Cinephage [records](/live-tv/recordings) what you plan, but a live channel cannot be
+  paused or rewound. Plex's own DVR can also schedule recordings against the tuner; those files land in Plex.
 - **Not a channel merger.** Two accounts carrying the same channel produce two channel rows. You pick
   one for the lineup and can attach the other as a backup feed, which is covered in
   [Channels](/live-tv/channels).
@@ -108,6 +110,7 @@ Live TV has no settings page of its own. The knobs are where the thing they affe
 | Provider credentials, EPG URL, stream limit, enabled | **Accounts**, per account |
 | Channel number, name, logo, category, EPG ID, backups | **Channels**, per lineup row |
 | Guide refresh interval and retention | **EPG → Status → EPG Settings** |
+| Recording folder, minutes before and after | **Recordings → Recording settings** |
 | Export base address | **Settings → System → Cinephage** (Cinephage server address), then **External URL** under **Settings → System → General**, then trusted proxy headers, then the request host |
 | Media Streaming API Key (what the export URLs carry) | **Settings → System → General** |
 
