@@ -60,6 +60,22 @@ requests per 15 minutes** per client address and endpoint, stored in the databas
 not clear the counter. The page reports "Too many attempts. Please wait a few
 minutes and try again." Sign-out is deliberately excluded from the limiter.
 
+### Two-factor sign-in
+
+Anyone with a password can protect it with a code from an authenticator app (Aegis, 2FAS, Google Authenticator, a password manager) under **Profile → Two-factor sign-in**.
+
+1. Select **Turn on two-factor** and enter your password.
+2. Scan the QR code, or type the key into the app.
+3. Enter the 6-digit code the app shows. Two-factor is only on once a code was right.
+4. Keep the ten recovery codes somewhere safe. Each one signs you in once without the app, and they are not shown again. **New recovery codes** replaces them.
+
+From then on the login page asks for a code after the password. A browser can be trusted for 30 days. Too many wrong codes lock the check for 15 minutes.
+
+- The code is only asked after a **password**. Signing in through Plex, Jellyfin, Emby or single sign-on relies on that provider's own two-factor.
+- API keys are not affected.
+- For someone who lost both their phone and their recovery codes, an admin turns it off from that user's page under **Settings → Users**. The person signs in with the password alone and can turn it on again.
+- An admin who is locked out runs `reset-admin-password.js` on the server, which also turns it off. See [I forgot my password](/support/faq/troubleshooting#i-forgot-my-password-how-do-i-get-back-in).
+
 ### Single sign-on
 
 Under **Settings → Users**. Required to enable are the issuer URL and client ID; the client secret is

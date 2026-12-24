@@ -99,6 +99,15 @@ The key is stored as `tvdb_api_key` (and a PIN, when set, as `tvdb_api_pin`), bo
 
 Without a TVDB key, series have no air time. The calendar falls back to episode air dates from TMDB; reminders and "airs today" ordering lose precision but nothing breaks.
 
+## Trakt
+
+Trakt is optional. It supplies lists, not metadata: public lists for [smart lists](/libraries/smart-lists), and the watchlists users link to turn into [requests](/libraries/requests#watchlists).
+
+1. Create an application on Trakt, with the redirect address shown under **Settings → System → Metadata Providers → Trakt**.
+2. Copy its client ID and client secret there. Public lists only need the client ID.
+
+The secret is stored encrypted.
+
 ## OMDb (IMDb numbering)
 
 IMDb has no free API, so IMDb's season and episode numbering is read through OMDb. It is only used for series set to the IMDb [episode numbering](/libraries/tv#episode-numbering).

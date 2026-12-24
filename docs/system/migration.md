@@ -13,9 +13,10 @@ start:
 2. **Coexist.** Cinephage runs alongside them, and satellite tools that speak the arr API talk to
    Cinephage through the compatibility layer instead.
 
-There is no third option: Cinephage does not import a Radarr or Sonarr backup file.
+For the first, **Settings → System → Radarr / Sonarr** does most of the work, from the running apps. It
+does not read a backup file, so import before you switch them off.
 
-## What does not carry over
+## What carries over
 
 Being explicit about this saves a wasted afternoon:
 
@@ -25,10 +26,12 @@ Being explicit about this saves a wasted afternoon:
 | Hardlinks shared with your download folders | Yes, if the container paths are identical |
 | Titles, years, TMDB IDs from folder names | Yes, read during the library scan |
 | `.nfo` and artwork sidecars | Yes, but Cinephage regenerates rather than reads them |
-| Root folders | No - re-add them |
-| Download clients | No - re-enter them |
+| Root folders | Yes, with the import |
+| Titles with their folder, quality profile and monitoring | Yes, with the import |
+| Quality profiles with the custom formats they score | Yes, with the import. Formats Cinephage cannot express are listed and left out |
+| Download clients | Yes, with the import, but you type their passwords again: the apps do not give them away |
 | Indexers | No - re-enter them (Cardigann-format YAML definitions are supported) |
-| Quality profiles, custom formats, delay profiles | No - recreate them; the defaults follow the usual TRaSH conventions |
+| Delay profiles, naming formats, tags, size limits | No - recreate them |
 | Blocklist, history, queue | No |
 | Radarr/Sonarr database, backup zip, API keys | No - nothing reads them |
 
@@ -41,13 +44,10 @@ nothing: Cinephage's own backup needs a passphrase that an automated command can
 
 From the outgoing apps, write down:
 
-- Every root folder path, exactly as the container sees it.
-- Each quality profile name, and which custom formats score what.
-- Download client settings, including the category/label each one uses.
+- The address and API key of Radarr and of Sonarr (**Settings → General** there).
+- The passwords or API keys of the download clients.
 - Indexers, with their API keys and any per-indexer limits.
 - Naming formats, if you did not use the defaults.
-
-You will re-enter all of this. Having it written down beats switching between two UIs.
 
 ### 2. Install Cinephage with the same path mapping
 
@@ -58,24 +58,40 @@ everything. Mount downloads and media at the **same container paths** the old ap
 If the paths differ, every import becomes a full copy across filesystems, and an existing library built
 from hardlinks becomes two copies of everything.
 
-### 3. Add root folders and libraries
+### 3. Import from Radarr and Sonarr
 
-**Settings → Library & Storage → Root Folders**, then **Libraries**. Point each library at the folders
-that already hold your media. Cinephage writes into these folders; it does not move anything during
-setup.
+**Settings → System → Radarr / Sonarr**, one app at a time.
 
-### 4. Recreate quality profiles
+1. Enter the address and the API key, and select **See what can be imported**. The app is only read, and
+   neither is kept.
+2. **Root folders**: tick those to take over. If Cinephage sees a folder under another path, change it here.
+   A folder that holds none of the files the old app has is reported and not added.
+3. **Quality profiles**: tick those to take over. The order of the qualities becomes points, so the same
+   release wins as before. Under each one, the custom formats that will be left out are listed with the
+   reason. A profile of the same name that exists already is left as it is, and the titles use it.
+4. **Download clients**: tick them once the old app has nothing left to download, and type their password or
+   API key again. Cinephage uses the same category, and takes finished downloads it did not start off the
+   list of the client: the old app could no longer import them.
+5. Leave **Add titles** ticked to add the titles in those folders, with their folder, profile and
+   monitoring.
 
-**Settings → Library & Storage → Quality Settings**. Profiles and custom formats are independent of
-the outgoing app's, so this is manual work: recreate the formats you actually care about (resolution,
-source, HDR, audio, release group) and the profiles that score them. Name the default profile something
-obvious, because every add form defaults to it.
+Files stay where they are and nothing is downloaded during the import. Searches for missing titles wait until
+the files are matched. The import goes on when you leave the page, and ends with a report of what was added
+and what could not be: a title that should have files but whose folder is not there is listed, not added.
+Running it again adds what is new and changes nothing that is there.
 
-### 5. Add download clients and indexers
+### 4. Check libraries and quality profiles
 
-**Settings → Integrations → Download Clients** and **Indexers**. Use the same category/label the old app
-used if your download client sorts by category - otherwise in-flight torrents stay in the old category
-and Cinephage will not see them until they finish.
+**Settings → Library & Storage → Libraries** should list each folder, and **Quality Settings** the
+profiles. Compare the scores of the profiles you rely on, above all when custom formats were left out.
+
+### 5. Add indexers
+
+**Settings → Integrations → Indexers**. They are not part of the import: the old apps usually get them
+from Prowlarr or Jackett, which Cinephage can [sync](/integrations/indexers) too.
+
+If your download client sorts by category, use the same category/label the old app used - otherwise
+in-flight torrents stay in the old category and Cinephage will not see them until they finish.
 
 Indexer definitions are Cardigann-derived YAML, and the ones shipped with the app are adapted from the
 Prowlarr/Jackett community definitions rather than copied from them - a definition you wrote for Prowlarr
@@ -88,6 +104,8 @@ directory that Cinephage already loads: `/config/data/indexers/definitions/custo
 
 **Settings → Monitoring → Tasks → Library Scan**, or wait for the scheduled scan. What happens:
 
+- Files in the folder of a title that is already in the library, such as an imported one, are matched to
+  that title first.
 - Each root folder is walked, files are parsed for title, year and identifiers.
 - A folder name containing `{tmdb-12345}` or `{tvdb-12345}` matches that ID directly, with no fuzzy
   search. If you renamed folders in the old app with IDs in them, this is exact.

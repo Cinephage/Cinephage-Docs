@@ -23,7 +23,7 @@ for an administrator:
 | **Activity** | `/activity` | Download queue, import history, past searches and unmatched downloads in one place. |
 | **Calendar** | `/calendar` | Upcoming movie releases and TV episodes, from what you monitor. |
 | **Requests** | `/requests` | The shared request queue; administrators approve or decline. |
-| **Live TV** | `/livetv/...` | **Channels**, **EPG** and **Accounts** for IPTV. |
+| **Live TV** | `/livetv/...` | **Channels**, **EPG**, **Recordings** and **Accounts** for IPTV. |
 | **Smart Lists** | `/smartlists` | Saved catalogue filters that refresh themselves. |
 | **Settings** | `/settings/...` | **Library & Storage**, **Integrations**, **Users**, **System**, **Blocklist**, **Monitoring**. |
 
@@ -97,12 +97,13 @@ themselves, show a live preview, and can add new matches to the library automati
 
 ## Live TV
 
-Three pages, in the order you set them up:
+Four pages, in the order you set them up:
 
 - **Accounts** - IPTV portals and playlist accounts, with channel counts, expiry and EPG status.
 - **Channels** - the curated, numbered lineup: categories, logos, enable/disable, ordering, and the
   M3U/XMLTV endpoints for players.
 - **EPG** - guide data sources and matching to your lineup.
+- **Recordings** - what will be, is being and was [recorded](/live-tv/recordings).
 
 The full workflow, including the HDHomeRun endpoint for Plex, is in [Live TV](/live-tv).
 
@@ -118,6 +119,7 @@ top; **Users** is a single page. The tab labels below are the ones in the UI.
 | **Libraries** | Create, edit and delete libraries; attach root folders; per-library defaults; scan settings; disk usage. |
 | **Root Folders** | Add and edit root folders per media type, mark defaults, read-only and symlink options. |
 | **File Management** | Import method (Move, Copy, Symlink with a hardlink preference), import grace, minimum free space, empty-folder cleanup, recycle bin, extra files, metadata sidecars, file permissions and default import folder. |
+| **Cleanup** | [Rules](/libraries/cleanup) that delete what was watched. None by default. |
 | **Naming** | Folder and file formats per media type, colon replacement, media-server ID format, renaming preview. |
 | **Quality Settings** | Quality profiles, custom formats, scoring, delay profiles, size limits. |
 | **Media Languages** | Language profiles for audio and subtitles, metadata language and region, and global subtitle handling. |
@@ -139,11 +141,12 @@ The same page carries Plex sign-in policy and OIDC single sign-on settings.
 | Tab | Contains |
 |---|---|
 | **General** | API keys, External URL and Radarr / Sonarr compatibility. |
-| **Metadata Providers** | TMDB API key, TheTVDB and Anime Metadata Enrichment. |
+| **Metadata Providers** | TMDB API key, TheTVDB, Trakt and Anime Metadata Enrichment. |
 | **Captcha Solver** | The embedded browser used for Cloudflare and DDoS-Guard challenges, including concurrency. |
 | **Backup & Restore** | Scheduled database backups, manual backup, restore, configuration export. |
 | **Cinephage** | Cinephage Network: the install key for the hosted streaming gateway, and module toggles. |
-| **Requests** | Requests enabled, auto-approval per media type, default quotas, request lifetime and cooldown. |
+| **Requests** | Requests enabled, auto-approval per media type, default quotas, request lifetime and cooldown, and the quality profiles and resolutions people can choose from. |
+| **Radarr / Sonarr** | [Import](/system/migration) of folders, quality profiles, download clients and titles from either app. |
 
 ### Blocklist
 
@@ -164,7 +167,18 @@ The same page carries Plex sign-in policy and OIDC single sign-on settings.
 
 `/profile` is your own account, reachable from the username in the sidebar: display name and avatar,
 interface language, sidebar username toggle, linked media-server accounts, single sign-on linking,
-password change, active sessions with revoke, and account deletion.
+password change, [two-factor sign-in](/system/users-and-auth#two-factor-sign-in), your own
+[notifications](/integrations/notifications#personal-connections) and
+[watchlists](/libraries/requests#watchlists), active sessions with revoke, and account deletion.
+
+## Install it as an app
+
+Cinephage can be added to a phone, tablet or computer as an app, with its own icon and window. Use
+**Install app** or **Add to Home screen** in the browser's menu, or **Share → Add to Home Screen** in
+Safari.
+
+Android and desktop browsers only offer this over HTTPS, so it needs a [reverse
+proxy](/getting-started/installation/docker#reverse-proxy) with a certificate. The app needs the server: nothing is kept for offline use.
 
 Next: [Requirements](/getting-started/requirements) if you have not installed yet, or
 [Libraries](/libraries) to start using it.

@@ -45,6 +45,9 @@ Cleanup** and **Database Backup**, which are system tasks with fixed intervals.
 | Library Reconciliation | `library-reconcile` | 6 h | 1 h | Reconciles library ↔ root folder assignments, heals drift |
 | Request Sweep | `request-sweep` | 1 h | 1 h | Expires stale pending requests, re-checks request availability |
 | Match Streamed Music | `music-stream-match` | 24 h | 1 h | Remembers a provider upload per streamed track |
+| Recycle Bin Cleanup | `recycle-bin-cleanup` | 24 h | 1 h | Deletes what was in the [recycle bin](/quality/file-management#folder-cleanup-and-the-recycle-bin) longer than its retention. Nothing while that is 0 |
+| Watchlist Sync | `watchlist-sync` | 1 h | 1 h | Requests what users add to their linked [watchlists](/libraries/requests#watchlists) |
+| Library Cleanup | `library-cleanup` | 24 h | 1 h | Announces and deletes what the [cleanup rules](/libraries/cleanup) match. Nothing until a rule is turned on |
 | History Cleanup | `historyCleanup` | 24 h | 1 h (fixed) | Purges history older than the retention setting |
 | Database Backup | `dbBackup` | 24 h | 1 h (fixed) | Writes a daily database backup |
 | Metadata Refresh | `metadata-refresh` | 24 h | 24 h | Refreshes TMDB metadata for the whole library |

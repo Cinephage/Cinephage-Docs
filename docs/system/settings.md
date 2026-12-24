@@ -61,16 +61,18 @@ those routes answer `404` rather than `403`, so a probing client cannot tell the
 
 ### Metadata Providers
 
-The page has four sections. TMDB, TheTVDB and OMDb each show **Configured** or **Not Configured**:
+The page has five sections. TMDB, TheTVDB, OMDb and Trakt each show **Configured** or **Not Configured**:
 
 | Provider | Required | What it supplies |
 |---|---|---|
 | TMDB | Yes | Titles, artwork, ratings, cast, release dates, discovery catalogue |
 | TheTVDB | Optional | Broadcast air time, which TMDB has no field for (without it episodes have a date but no time in the calendar), and the TVDB episode numbering |
 | OMDb | Optional | IMDb episode numbering, for series set to the IMDb ordering |
+| Trakt | Optional | Public Trakt lists for [smart lists](/libraries/smart-lists), and users' own Trakt [watchlists](/libraries/requests#watchlists) |
 
-All three are stored as API keys and can be replaced by typing a new key over the old one. TMDB uses a
-v3 key; TheTVDB uses a v4 key; OMDb uses a key from omdbapi.com. Fourth is **Anime Metadata Enrichment**, a toggle (on by default) that lets
+The first three are stored as API keys and can be replaced by typing a new key over the old one. TMDB uses a
+v3 key; TheTVDB uses a v4 key; OMDb uses a key from omdbapi.com. Trakt takes the client ID and secret of an
+application you create there; the page shows the redirect address to give it. Fifth is **Anime Metadata Enrichment**, a toggle (on by default) that lets
 AniList and MyAnimeList (via Jikan) add alternate titles and an adult classification to anime titles;
 it needs no account or API key.
 
@@ -130,9 +132,15 @@ Server-wide policy for the request queue.
 | Pending request expiry (days) | 30 | Pending requests are declined automatically when they age out; `0` disables expiry |
 | Re-request cooldown after a decline (days) | 7 | `0` allows immediate re-requesting |
 | Selectable quality profiles | none | Video profiles requesters may pick; with none ticked, requests use the library or default profile. See [Requests](/libraries/requests#choosing-a-quality-profile) |
+| Selectable resolutions | none | Resolutions requesters may limit a movie or series to; with none ticked, the quality profile decides. See [Requests](/libraries/requests#choosing-a-resolution) |
 
 Quotas set here are defaults for new users; an individual account can override or reset them on its
 user page.
+
+### Radarr / Sonarr
+
+Takes over the folders, quality profiles, download clients and titles of a running Radarr or Sonarr. See
+[Migration](/system/migration#3-import-from-radarr-and-sonarr).
 
 ## Settings → Library & Storage
 
@@ -141,6 +149,7 @@ user page.
 | Libraries | One library per media kind, each attaching root folders; plus global **Scan Settings** |
 | Root Folders | The disk locations libraries read and write, their read-only flag and per-folder options |
 | File Management | Transfer mode, import grace period, minimum free space, folder cleanup, recycle bin, extra files, sidecars, permissions |
+| Cleanup | [Rules](/libraries/cleanup) that delete what was watched, or what nobody plays. None by default |
 | Naming | Folder and file formats per media type, setup presets, rename plan review |
 | Quality Settings | Quality profiles, custom formats, delay profiles |
 | Media Languages | Language profiles and their audio/subtitle requirements, metadata localization, and subtitle handling |
