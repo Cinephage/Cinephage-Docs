@@ -133,6 +133,7 @@ Server-wide policy for the request queue.
 | Re-request cooldown after a decline (days) | 7 | `0` allows immediate re-requesting |
 | Selectable quality profiles | none | Video profiles requesters may pick; with none ticked, requests use the library or default profile. See [Requests](/libraries/requests#choosing-a-quality-profile) |
 | Selectable resolutions | none | Resolutions requesters may limit a movie or series to; with none ticked, the quality profile decides. See [Requests](/libraries/requests#choosing-a-resolution) |
+| Highest resolution | no ceiling | Nothing above it is downloaded for a user's request, whatever the quality profile allows. See [Requests](/libraries/requests#setting-a-highest-resolution) |
 
 Quotas set here are defaults for new users; an individual account can override or reset them on its
 user page.
