@@ -64,9 +64,12 @@ when they are on different disks. The programs see them in one place, whatever t
 
 Anything else, such as music, goes in the main folder the installer proposes.
 
-Choose this only when you need it. With one main folder, a finished download appears in the library at
-once and takes its space once, even while it is still seeding. Between separate folders it is copied,
-even when they are on the same disk.
+:::warning
+Between separate folders each download is **copied**, even when they are on the same disk. It takes longer,
+and twice the space for as long as the download is kept, for example while it is seeding. With one main
+folder it appears in the library at once and takes its space once. Choose separate folders only when you
+need them.
+:::
 
 ## What it creates
 
@@ -104,5 +107,5 @@ curl -fsSL https://raw.githubusercontent.com/Cinephage/Cinephage/main/install.sh
 | `CINEPHAGE_SERVER` | `jellyfin`, `plex`, `emby`, `none` |
 | `CINEPHAGE_YES` | `1` accepts the summary, and installing Docker if it is missing |
 | `CINEPHAGE_DIR` | Install folder |
-| `CINEPHAGE_LANG` | `en`, `fr`, `de`, `es`, `ru`. By default the installer speaks the language of the system. On Linux and macOS it asks when the system has none, as on many servers. |
+| `CINEPHAGE_LANG` | `en`, `fr`, `de`, `es`, `ru`. On Windows the installer speaks the language of the system. On Linux, macOS and Proxmox it asks for it the first time. |
 | `CINEPHAGE_IMAGE` | Another Cinephage image, for example a pinned version |

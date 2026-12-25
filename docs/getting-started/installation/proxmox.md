@@ -6,8 +6,8 @@ description: Install Cinephage, a download client and a media server in one LXC 
 # Proxmox
 
 The [one-command](/getting-started/installation/one-command) installer recognizes a Proxmox server. It asks
-the same three questions, then creates one LXC container and installs everything in it without Docker.
-Cinephage is built there from its sources.
+for your language and the same three questions, then creates one LXC container and installs everything in it
+without Docker. Cinephage is built there from its sources.
 
 You need Proxmox VE 8.4 or newer, 20 GB of storage for the container, and 4 GB of memory while it builds.
 
@@ -22,13 +22,15 @@ curl -fsSL https://raw.githubusercontent.com/Cinephage/Cinephage/main/install.sh
 It takes a few minutes. At the end it shows the address of Cinephage and the login of the programs it
 installed.
 
+If it stops before the end, for example after a power cut, run the same line again: it goes on from where it was.
+
 ## Where the library goes
 
 | Choice | Use it when |
 |---|---|
 | A new virtual disk | Your library starts empty. Proxmox makes the disk; the container sees it as `/data`. |
 | A folder of this server | You already have movies or series, or a large disk mounted on the server. |
-| Separate folders | Movies, series and downloads are on different disks. See [Separate folders](/getting-started/installation/one-command#separate-folders). |
+| Separate folders | Movies, series and downloads are on different disks. Each download is then copied, and takes twice the space while it is kept. See [Separate folders](/getting-started/installation/one-command#separate-folders). |
 
 Folders of the server are mounted in the container (bind mounts, `mp0` and following in its settings),
 with the disks mounted inside them.
