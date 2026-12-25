@@ -15,6 +15,7 @@ const sidebars: SidebarsConfig = {
 				'getting-started/requirements',
 				'getting-started/installation/one-command',
 				'getting-started/installation/docker',
+				'getting-started/installation/proxmox',
 				'getting-started/installation/unraid',
 				'getting-started/installation/synology',
 				'getting-started/installation/bare-metal',
