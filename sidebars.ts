@@ -13,6 +13,7 @@ const sidebars: SidebarsConfig = {
 			link: { type: 'doc', id: 'getting-started/index' },
 			items: [
 				'getting-started/requirements',
+				'getting-started/installation/one-command',
 				'getting-started/installation/docker',
 				'getting-started/installation/bare-metal',
 				'getting-started/first-run',

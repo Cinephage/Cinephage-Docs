@@ -27,11 +27,12 @@ dashboard and Settings.
 
 | Method | Use it when | Page |
 |---|---|---|
+| One command | You want everything installed and connected for you, without editing a file | [One command](/getting-started/installation/one-command) |
 | Docker | You want the supported default: one container, all runtime dependencies included | [Docker](/getting-started/installation/docker) |
 | Bare metal | You already run Node.js services on the host, or want the app outside a container | [Bare metal](/getting-started/installation/bare-metal) |
 
-Both methods run the same application and read the same environment variables. Docker is the
-recommended path: the image ships `ffmpeg`, `ffprobe` and OCR tooling, and provisions the headless
+All of them run the same application and read the same environment variables. The one-command
+installer uses Docker too. Docker is the recommended path: the image ships `ffmpeg`, `ffprobe` and OCR tooling, and provisions the headless
 browser used for Cloudflare challenges on first boot - all of which you would otherwise install
 yourself.
 
@@ -42,7 +43,7 @@ Node.js 22.17+, and a media directory.
 
 1. **Check the requirements.** [Requirements](/getting-started/requirements) lists the runtime,
    the optional tools, the media folder layout and the clients that work with the app.
-2. **Install it.** Follow [Docker](/getting-started/installation/docker) or
+2. **Install it.** Follow [One command](/getting-started/installation/one-command), [Docker](/getting-started/installation/docker) or
    [Bare metal](/getting-started/installation/bare-metal). Start the app and open
    `http://<host>:3000`.
 3. **Complete the setup wizard.** On a fresh install every request is redirected to `/setup`, where
