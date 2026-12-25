@@ -87,8 +87,20 @@ end.
 
 ## Update
 
-Run the same line again. It downloads the current versions, restarts the programs and keeps your
-settings.
+Run the same line again. It downloads the current versions, restarts what changed and keeps your
+settings. It is also what to do when an install stopped before its end.
+
+## If you deleted the install folder
+
+Your accounts and settings can still be there. Run the same line again: the installer finds them and asks
+what to do.
+
+- **Use them again** brings the install back as it was, with the same passwords.
+- **Start from scratch** erases the accounts and settings, after a confirmation. Your movies and series
+  stay.
+
+On Linux the settings are in the install folder itself, in `config`. If you deleted that too, only
+starting from scratch is left.
 
 ## Install without questions
 
