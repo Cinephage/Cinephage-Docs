@@ -117,7 +117,7 @@ A delay profile holds a release back so a better one can arrive first. It is app
 
 A delayed release is written to `pending_releases` with a `process_at` time and the movie or episodes it is for. All acceptable releases wait side by side; `addToPending()` updates the row of one that is found again. The `pendingRelease` task, which runs every fifteen minutes, starts from the rows whose `process_at` has passed and grabs the highest-scoring row for the same movie or episodes, due or not, through the normal pipeline with the delay stage skipped. The rows that the grab covers are marked `superseded`: a season pack covers those of its episodes, an episode does not cover the pack. For a movie that is wanted in several qualities, each quality has its own wait.
 
-A row is marked `expired` when its movie or series is gone, a movie is no longer monitored, a file came in during the wait, or the pipeline rejects the release. Only a grab that could not start a download blocklists the release, for 24 hours. Rows older than 72 hours are cleaned up.
+A row is marked `expired` when its movie or series is gone, a movie is no longer monitored, a file came in during the wait, or the pipeline rejects the release. It stays pending while its download client does not answer, or while an episode of its pack is being downloaded. Only a grab that fails although the client answers blocklists the release, for 24 hours. Rows older than 72 hours are cleaned up.
 
 If no delay profile is assigned to the movie or series - or the assigned one has been deleted or disabled - the first enabled delay profile (lowest `sort_order`) is used. If none is enabled, no delay applies.
 

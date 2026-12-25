@@ -85,9 +85,12 @@ during the wait. The same goes for a release that is turned down at this point, 
 the item is downloading already. That is not held against the release, which a later search may pick
 again. An item that had a file from the start is fine: the release that waits is an upgrade for it.
 
-Only when a download could not be started is the release blocklisted, for 24 hours - a short expiry,
-because a failure at this point is usually transient. The next best release has its turn in the next
-run.
+A release goes on waiting while its download client does not answer, and a season pack while one of its
+episodes is being downloaded. Neither is held against it: it is tried again in the next run.
+
+When the client answers but the download could not be started, the release is blocklisted for 24
+hours - a short expiry, because a failure at this point is usually transient. The next best release has
+its turn in the next run.
 
 Pending entries older than 72 hours are expired and cleaned up, so an abandoned queue does not grow
 without bound.
