@@ -34,7 +34,7 @@ On a NAS, follow the page of your system instead: [Unraid](/getting-started/inst
 
 | Question | Good to know |
 |---|---|
-| Where to keep movies and series | One main folder, on a drive with plenty of room. Movies, series and downloads each get a folder inside it. If you already have `D:\Media\Movies` and `D:\Media\TV`, choose `D:\Media`, not one of the two: nothing in it is moved. On Windows it must be on a drive of the computer, because Docker Desktop cannot use a network drive. |
+| Where to keep movies and series | Usually one main folder, on a drive with plenty of room. Movies, series and downloads each get a folder inside it. If you already have `D:\Media\Movies` and `D:\Media\TV`, choose `D:\Media`, not one of the two: nothing in it is moved. On Windows it must be on a drive of the computer, because Docker Desktop cannot use a network drive. Folders on several disks: see [Separate folders](#separate-folders). |
 | Which program downloads | qBittorrent, Transmission or Deluge for torrents, SABnzbd or NZBGet for Usenet, or none. |
 | Which program plays your library | Jellyfin, Plex, Emby, or none. Jellyfin is set up for you. Plex and Emby need a few steps of their own, in their own page. |
 
@@ -50,6 +50,23 @@ Then the installer shows a summary and asks what to do:
 When it is done, your browser opens and [First run](/getting-started/first-run) takes over. The
 installer also shows the login of the programs it installed. It is the same for all of them, and is
 kept in the `.env` file described below.
+
+## Separate folders
+
+The first question also accepts one folder for movies, one for series and one for downloads, for example
+when they are on different disks. The programs see them in one place, whatever their real path:
+
+| Your folder | In Cinephage and the media server |
+|---|---|
+| Movies | `/data/movies` |
+| Series | `/data/tv` |
+| Downloads | `/data/downloads` |
+
+Anything else, such as music, goes in the main folder the installer proposes.
+
+Choose this only when you need it. With one main folder, a finished download appears in the library at
+once and takes its space once, even while it is still seeding. Between separate folders it is copied,
+even when they are on the same disk.
 
 ## What it creates
 
@@ -82,6 +99,7 @@ curl -fsSL https://raw.githubusercontent.com/Cinephage/Cinephage/main/install.sh
 | Variable | Values |
 |---|---|
 | `CINEPHAGE_MEDIA` | Folder for movies and series |
+| `CINEPHAGE_MOVIES`, `CINEPHAGE_TV`, `CINEPHAGE_DOWNLOADS` | [Separate folders](#separate-folders) for movies, series and downloads |
 | `CINEPHAGE_CLIENT` | `qbittorrent`, `transmission`, `deluge`, `sabnzbd`, `nzbget`, `none` |
 | `CINEPHAGE_SERVER` | `jellyfin`, `plex`, `emby`, `none` |
 | `CINEPHAGE_YES` | `1` accepts the summary, and installing Docker if it is missing |

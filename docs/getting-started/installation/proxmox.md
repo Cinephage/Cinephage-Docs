@@ -28,6 +28,10 @@ installed.
 |---|---|
 | A new virtual disk | Your library starts empty. Proxmox makes the disk; the container sees it as `/data`. |
 | A folder of this server | You already have movies or series, or a large disk mounted on the server. |
+| Separate folders | Movies, series and downloads are on different disks. See [Separate folders](/getting-started/installation/one-command#separate-folders). |
+
+Folders of the server are mounted in the container (bind mounts, `mp0` and following in its settings),
+with the disks mounted inside them.
 
 The programs need to write in that folder, and a container has its own users. The installer looks at the
 owner of the folder:
@@ -38,7 +42,8 @@ owner of the folder:
 - **It belongs to a user of the server or of another container**: nothing changes. The programs run as
   that user.
 
-Folders of the system, such as `/mnt` or `/srv` themselves, are refused: choose one inside.
+Separate folders that already belong to someone must have the same owner, because the programs run as one
+user. Folders of the system, such as `/mnt` or `/srv` themselves, are refused: choose one inside.
 
 ## What it creates
 
