@@ -109,7 +109,7 @@ Smart lists are stored filters, not stored titles. Nothing is added to a library
 
 ## Request
 
-A request is a row in `requests`: a title a non-admin user asked for, with a status, an optional season or episode scope, and a link to the library row created on approval. `user_request_settings` holds quotas and approval policy.
+A request is a row in `requests`: a title a non-admin user asked for, with a status, an optional season or episode scope, and a link to the library row created on approval. `user_request_settings` holds quotas, approval policy and quality limits per user.
 
 Requests are a separate workflow from monitoring. Approval is what creates or re-monitors the library item; the request then tracks whether that item became available. See [Requests](/libraries/requests).
 

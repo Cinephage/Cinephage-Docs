@@ -95,6 +95,21 @@ By default a request lands on the library's quality profile, or the default one.
 - Admins can always pick any resolution. Anybody else gets `403 resolution_not_allowed` for one that is not ticked.
 - The pick is applied on approval. A title that is in the library already keeps its own setting, which an admin can change in its edit dialog.
 
+### Setting a highest resolution
+
+**Highest resolution**, in the same settings, is a ceiling: nothing above it is downloaded for a movie or series that a user requests, whatever the quality profile allows.
+
+- Resolutions above the ceiling, and quality profiles that only take such resolutions, are no longer offered in the request dialog. The dialog and the request list show **Up to …**.
+- A request keeps the ceiling that applied when it was made. Approval puts it on the title, where it also holds for later upgrades. An admin can change or lift it in the title's edit dialog.
+- A title that is in the library already keeps its own setting.
+- Requests made by admins have no ceiling, and a release that an admin grabs by hand can go above it.
+- Releases whose name gives no resolution are not held back.
+- If the default quality profile starts above the ceiling, the settings show a warning: requests that use it would never download anything.
+
+### Different limits per user
+
+The page of a user, under **Settings → Users**, has the same three settings: selectable quality profiles, selectable resolutions and highest resolution. Each follows the global one until it is changed there. An own list with nothing ticked offers that user no choice, and **No ceiling** lifts the global ceiling for them.
+
 ## Watchlists
 
 Users can link their own Trakt or Plex watchlist under **Profile → Watchlists**. Each title they add to it from then on becomes a request of theirs, with the same limits, approval and duplicate rules as one made by hand.
@@ -178,12 +193,13 @@ The global settings live under **Settings → System → Requests**:
 | Auto-approve music requests | Off | |
 | Selectable quality profiles | None | Profiles requesters may pick |
 | Selectable resolutions | None | Resolutions requesters may limit a movie or series to |
+| Highest resolution | No ceiling | Nothing above it is downloaded for users' requests |
 | Default quotas for new users: movie / series / music | Unlimited | Limit plus window in days, applied to accounts that have no per-user override |
 | Count series quota in | Episodes | Or seasons |
 | Pending request expiry | 30 days | `0` disables |
 | Re-request cooldown after a decline | 7 days | `0` allows immediate |
 
-Per-user overrides - auto-approval, disabled requesting, quota overrides - are on the user's own settings page.
+Per-user overrides - auto-approval, disabled requesting, quota, quality profile and resolution overrides - are on the user's own settings page.
 
 ## What requests do not do
 
