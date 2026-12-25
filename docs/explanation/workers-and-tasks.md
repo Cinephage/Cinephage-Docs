@@ -37,6 +37,7 @@ Tasks decide *when* something runs. Workers bound *how much* runs at once.
 | `historyCleanup` | History Cleanup | 24 h | no |
 | `dbBackup` | Database Backup | 24 h | no |
 | `metadata-refresh` | Metadata Refresh | 24 h | yes (floor of 24 h) |
+| `series-airtime-backfill` | Broadcast Times | 24 h | yes |
 
 The two intervals that cannot be edited, and the one with a floor, have a reason: a full metadata refresh fetches TMDB data per episode across the whole library, so 24 hours is a floor rather than a suggestion; history cleanup and database backup are cheap and safe at a fixed cadence.
 
@@ -55,10 +56,9 @@ Manual tasks have no interval and no enable state. They appear on the same page 
 | `fix-media-permissions` | Fix Media File Permissions |
 | `original-language-backfill` | Original Language Backfill |
 | `release-event-backfill` | Release Events Backfill |
-| `series-airtime-backfill` | Broadcast Times Backfill |
 | `rotate-credentials` | Rotate Credential Encryption |
 
-The backfill tasks are resumable by design: they record progress and pick up where the last run stopped, so cancelling one is safe.
+The backfill tasks only look at titles that still lack the data, so cancelling one is safe: the next run goes on with the others. Release Events Backfill and Broadcast Times take a limited number of titles per run, in random order, so that titles without any data to find do not keep the others out.
 
 ## How scheduling works
 

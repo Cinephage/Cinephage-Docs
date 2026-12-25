@@ -105,25 +105,23 @@ it, and many providers ship none.
 A channel can have several feed sources. The primary is the one you added; backups come from any
 enabled synced account, including a different provider.
 
-In the edit dialog, **Add Backup** opens the channel browser in backup mode. Add feeds, then
-**Move Up** / **Move Down** to set the order and **Remove** to drop one. Backups are tried in
-priority order after the primary.
+The edit dialog suggests up to five channels with the same name, whatever their picture size: click
+**Add** next to one to use it. A channel known to be from another country is left out. For any other
+feed, **Add Backup** opens the channel browser in backup mode. **Move Up** / **Move Down** set the
+order and **Remove** drops one.
 
 Order of attempts when you tune a channel:
 
 1. The primary channel on its own account.
-2. Up to two other channels from the same account, which Cinephage tries before crossing accounts.
-3. Your backup sources, in the priority you set.
+2. Your backup sources, in the priority you set.
+3. Up to two other listings of the same channel on its own account, such as its SD version.
 
-:::warning
-Step 2 is a same-account probe, not a channel match. If the primary fails and one of those two
-channels resolves, the player receives that channel's stream - a different channel. Configure a
-backup source for any channel you care about, and prefer backups over relying on that fallback.
-:::
+A source is given up when it answers with an error, or when it does not answer within 6 seconds
+while the channel has backups (15 seconds when it has none). Viewers then stay on the source that
+plays: Cinephage goes back to the primary once nobody has watched the channel for a minute.
 
-A backup does not have to be the same channel: pointing a channel at a second provider's feed of the
-same broadcast is the normal use. There is no automatic duplicate detection - two accounts carrying
-the same channel stay two channels, and the lineup entry is where you join them.
+Suggestions are never applied on their own. Two accounts carrying the same channel stay two
+channels, and the lineup entry is where you join them.
 
 ## Bulk actions
 

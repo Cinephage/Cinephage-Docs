@@ -75,6 +75,10 @@ The Audio Language condition accepts the parser's pseudo-codes: **Multi** matche
 name carries a multi-audio marker, **Original** matches an original-audio marker. Base tags fall
 back, so `en` matches a release tagged `eng`.
 
+French releases: `VFF`, `VFQ`, `VF2`, `VOF`, `TRUEFRENCH` and the like are read as French audio.
+`VOSTFR` and `SUBFRENCH` mean the original audio with French subtitles, so they match **Original** and not
+French. The audio languages of a language profile read the tags the same way.
+
 ## How conditions combine
 
 The logic is deliberately small:

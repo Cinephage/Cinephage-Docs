@@ -96,8 +96,8 @@ Two modes exist for diagnostics:
 | `/api/livetv/stream/<id>?format=hls` | Returns the provider's HLS playlist with segment URLs rewritten through Cinephage. For clients that refresh playlists themselves. |
 | `/api/livetv/stream/<id>?format=ts` | Raw TS passthrough, no reconnection handling. Expect gaps on Stalker portals. |
 
-If the primary feed fails to resolve, Cinephage tries up to two other channels on the same account and
-then your backup sources. See [Channels](/live-tv/channels) for what that order means in practice.
+If the primary feed does not open, Cinephage tries your backup sources and then other listings of the
+same channel on its account. See [Channels](/live-tv/channels) for what that order means in practice.
 
 ## HDHomeRun emulation
 
@@ -166,7 +166,7 @@ top of the file. Copy the URL rather than the file where you can.
 | Export menu has no tuner address | No Media Streaming API Key yet; create one under **Settings → System → General**. |
 | Playlist downloads but is empty | The lineup is empty - the playlist is generated from lineup rows, not from accounts. |
 | Playlist lists channels, every one fails | The account's stream URLs are dead or the account is disabled. Test the account. |
-| A channel plays a different station | The primary feed failed and a same-account fallback resolved, or a backup is misconfigured. Check the edit dialog's backup order. |
+| A channel plays a different station | The primary feed failed and a backup source points at the wrong feed. Check the backups in the edit dialog. |
 | Tuner found by Plex, no channels | `/lineup.json` returned 401: the tuner address has the wrong key. |
 | Guide loads, Plex shows no data | The XMLTV URL was not refreshed in Plex after a lineup change. |
 | Channels in the guide are offset by one | Stale `tvg-id` values after a provider reshuffle. Re-check the EPG ID in [EPG](/live-tv/epg). |

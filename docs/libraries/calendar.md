@@ -55,7 +55,7 @@ When the conversion lands on a different calendar day than the network's date, t
 
 That marker exists because the grid groups episodes by their air *date*, which is the network's date. A 22:00 ET broadcast is 03:00 the next morning in London, and showing "03:00" under the previous day without a marker reads as a bug.
 
-Broadcast times only exist if you configured a TheTVDB API key under **Settings → System → Metadata Providers**. TMDB has no air time. Without the key, episodes still appear on their air date, without a clock. The backfill task fills `air_time` for series that have a TVDB id and no time yet, in batches, so a large library picks times up over several runs.
+Broadcast times only exist if you configured a TheTVDB API key under **Settings → System → Metadata Providers**. TMDB has no air time. Without the key, episodes still appear on their air date, without a clock. The **Broadcast Times** task fetches them every day for series that have a TVDB id and no time yet, up to 200 series per run, so a large library picks times up over several days. Run it by hand from **Settings → Monitoring → Tasks** to go faster.
 
 ## Preferences
 

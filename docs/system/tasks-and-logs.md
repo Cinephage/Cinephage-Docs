@@ -48,9 +48,10 @@ Cleanup** and **Database Backup**, which are system tasks with fixed intervals.
 | Recycle Bin Cleanup | `recycle-bin-cleanup` | 24 h | 1 h | Deletes what was in the [recycle bin](/quality/file-management#folder-cleanup-and-the-recycle-bin) longer than its retention. Nothing while that is 0 |
 | Watchlist Sync | `watchlist-sync` | 1 h | 1 h | Requests what users add to their linked [watchlists](/libraries/requests#watchlists) |
 | Library Cleanup | `library-cleanup` | 24 h | 1 h | Announces and deletes what the [cleanup rules](/libraries/cleanup) match. Nothing until a rule is turned on |
-| History Cleanup | `historyCleanup` | 24 h | 1 h (fixed) | Purges history older than the retention setting |
+| History Cleanup | `historyCleanup` | 24 h | 1 h (fixed) | Purges history older than the retention setting, and with it old import failures, rejected releases and renaming failures from **Reports** |
 | Database Backup | `dbBackup` | 24 h | 1 h (fixed) | Writes a daily database backup |
 | Metadata Refresh | `metadata-refresh` | 24 h | 24 h | Refreshes TMDB metadata for the whole library |
+| Broadcast Times | `series-airtime-backfill` | 24 h | 1 h | Fetches air times and days from TheTVDB for series missing them, up to 200 series per run. Nothing without a TheTVDB key |
 
 Turning a task off stops it running on schedule; it can still be started by hand.
 
@@ -68,12 +69,10 @@ own timer from the scan interval in **Settings → Library & Storage → Librari
 | Fix Media File Permissions | Repairs files left `0700`/`0600` by a restrictive umask |
 | Original Language Backfill | Fills missing original-language values from TMDB; safe to re-run |
 | Release Events Backfill | Populates per-region release events for movies that have none; resumable |
-| Broadcast Times Backfill | Fetches air times and days from TheTVDB for series missing them; resumable |
 | Rotate Credential Encryption | Re-encrypts stored credentials under the current master key |
 
-The backfill tasks are written to resume: each run picks up where the previous one stopped, and
-cancelling mid-way is safe. Run them after a large import, after adding a TheTVDB key, or after
-migrating from another app.
+The backfill tasks only look at titles that still lack the data, so cancelling mid-way is safe and the
+next run goes on with the others. Run them after a large import or after migrating from another app.
 
 ## Task states
 

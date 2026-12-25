@@ -26,7 +26,7 @@ The add dialog offers these settings:
 | Auto-download subtitles | Whether imported files get subtitle searches |
 | Language Profile | Audio and subtitle requirements for this title; blank inherits the library or instance default |
 | Desired Qualities | Pick two or more resolutions (`2160p`, `1080p`, `720p`, `480p`) to keep multiple quality versions of the movie. Fewer than two keeps the single-best behaviour |
-| Add entire collection | Present when the film belongs to a TMDB collection with titles you do not own; adds the rest of the collection in the same pass |
+| Add entire collection | Present when the film belongs to a TMDB collection with titles you do not own; adds the rest of the collection in the same pass, with the same desired qualities, language profile and subtitle requirements |
 
 The dialog has a second submit button, **Add + Manual Search**, that adds the title **without** searching so you can pick a release yourself from the detail page. It is hidden when **Add entire collection** is ticked.
 

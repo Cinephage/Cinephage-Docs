@@ -132,6 +132,10 @@ file's known resolution is an upgrade. If the resolution is unknown too, the fil
 A refused candidate shows "Existing file name does not identify a release - only a higher resolution
 counts as an upgrade". Streaming `.strm` files keep their own rules.
 
+When only the release group is missing, as in `Movie (2020) Bluray-1080p.mkv`, scores are compared as
+usual, but the candidate gets no points for its own group: the file may well come from the same one. A
+better resolution, source or audio still counts.
+
 ### Equal scores and missing data
 
 Note the strict comparison. With Minimum Improvement at 0, a candidate that scores exactly the same

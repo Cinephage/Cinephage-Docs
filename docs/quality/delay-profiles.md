@@ -68,19 +68,29 @@ quality, publish date and a process time.
 - The delay is measured **from the release's publish date**, not from when Cinephage found it. A
   release published three hours ago with a four-hour delay waits one hour. This matches how Radarr
   and Sonarr behave, and it means a backlog search does not restart the clock on old releases.
-- A newer candidate for the same item with a **higher score supersedes** the pending one. The older
-  entry is marked superseded and will not be grabbed. A candidate that scores no higher does not
-  supersede it - it is still added as its own pending entry, so the better one stays, but a
-  lower-scoring entry whose process time arrives first can still be grabbed; entries ready in the
-  same run are processed best score first, and once the item has a file the remaining entries
-  expire.
+- Every acceptable release for the item waits, each as its own entry. A release that a later search
+  finds again keeps its place: only its score and download link are brought up to date.
+- The wait ends when the **first** of them is due. Cinephage then takes the **best one that waits**,
+  also when its own time has not come yet: the delay was there to let it appear. The others are
+  marked superseded.
+- A season pack waits for the whole season. When it is grabbed, the entries of the single episodes
+  that it brings are superseded with it. An episode that is grabbed on its own leaves the pack
+  waiting for the rest of the season.
 - Entries have one of four statuses: **pending**, **superseded**, **grabbed**, **expired**.
 
-The **Pending Release Processing** task runs every 15 minutes by default. For each entry whose
-process time has passed, it checks that the item still exists, still has no file for the target (and,
-for a movie, is still monitored), and that the release has not been blocklisted since. Only then
-does it grab. If the grab fails, the release is blocklisted for 24 hours - a short expiry, because a
-failure at this point is usually transient - and the pending entry expires.
+The **Pending Release Processing** task runs every 15 minutes by default. Before it grabs, the release
+goes through the same checks as any other, except for the delay. When nothing needs to be grabbed any
+more, the entry expires: the item was deleted, a movie is no longer monitored, or a file came in
+during the wait. The same goes for a release that is turned down at this point, for instance because
+the item is downloading already. That is not held against the release, which a later search may pick
+again. An item that had a file from the start is fine: the release that waits is an upgrade for it.
+
+A release goes on waiting while its download client does not answer, and a season pack while one of its
+episodes is being downloaded. Neither is held against it: it is tried again in the next run.
+
+When the client answers but the download could not be started, the release is blocklisted for 24
+hours - a short expiry, because a failure at this point is usually transient. The next best release has
+its turn in the next run.
 
 Pending entries older than 72 hours are expired and cleaned up, so an abandoned queue does not grow
 without bound.
@@ -106,8 +116,10 @@ A profile named **Usenet first** with usenet delay 0, torrent delay 120, preferr
 - Twenty minutes later a 1080p usenet release scoring 600 arrives. The preferred protocol bypasses
   the delay, so it is grabbed now - even though it scores lower. Preference beats score here, which
   is the point of the setting.
-- Had the second release also been a torrent, it would not have replaced the pending one: 600 is not
-  an improvement over 640.
+- Had the second release also been a torrent, it would have waited too, and lost: when the first
+  one is due, 640 beats 600.
+- A torrent scoring 700 that comes ten minutes before the first one is due is the one that gets
+  grabbed, at that moment. It does not wait for two hours of its own.
 
 ## Delay and the rest of the pipeline
 
