@@ -29,6 +29,8 @@ dashboard and Settings.
 |---|---|---|
 | One command | You want everything installed and connected for you, without editing a file | [One command](/getting-started/installation/one-command) |
 | Docker | You want the supported default: one container, all runtime dependencies included | [Docker](/getting-started/installation/docker) |
+| Unraid | You have an Unraid server: it is in Community Applications | [Unraid](/getting-started/installation/unraid) |
+| Synology | You have a Synology NAS: it runs as a Container Manager project | [Synology](/getting-started/installation/synology) |
 | Bare metal | You already run Node.js services on the host, or want the app outside a container | [Bare metal](/getting-started/installation/bare-metal) |
 
 All of them run the same application and read the same environment variables. The one-command

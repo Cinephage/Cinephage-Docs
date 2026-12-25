@@ -26,6 +26,9 @@ Cinephage runs inside Docker. If Docker is missing, the installer offers to inst
 Linux; on macOS it gives you the link to Docker Desktop. After installing Docker Desktop, Windows may
 need a restart: run the same line again afterwards.
 
+On a NAS, follow the page of your system instead: [Unraid](/getting-started/installation/unraid) or
+[Synology](/getting-started/installation/synology).
+
 ## The three questions
 
 | Question | Good to know |
