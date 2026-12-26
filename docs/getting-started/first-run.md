@@ -60,10 +60,10 @@ you finish.
 | **Downloads** | Connects your download client. With the [one-command installer](/getting-started/installation/one-command) there is nothing to fill in. |
 | **Watching** | Connects Jellyfin, Plex or Emby. A Jellyfin that came with the installer is set up completely: account, libraries and connection. |
 | **Details** | Checks your TMDB key and saves it. |
-| **Check** | Tries everything and says what still needs attention, with a button to fix it. It also reports a download folder that Cinephage cannot see. |
+| **Check** | Tries everything and says what still needs attention, with a button to fix it. It also reports a download folder that Cinephage cannot see. Last, it asks whether this install may be [counted anonymously](/support/faq/general#what-is-the-anonymous-install-count). |
 
 You can open it again at any time at `/setup/assistant`. Installs older than the assistant are not
-asked to go through it.
+asked to go through it; they get the question about the anonymous count on the dashboard.
 
 ## Configure the app by hand
 

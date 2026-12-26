@@ -140,7 +140,7 @@ The same page carries Plex sign-in policy and OIDC single sign-on settings.
 
 | Tab | Contains |
 |---|---|
-| **General** | API keys, External URL and Radarr / Sonarr compatibility. |
+| **General** | API keys, External URL, mail server, Radarr / Sonarr compatibility and the anonymous install count. |
 | **Metadata Providers** | TMDB API key, TheTVDB, Trakt and Anime Metadata Enrichment. |
 | **Captcha Solver** | The embedded browser used for Cloudflare and DDoS-Guard challenges, including concurrency. |
 | **Backup & Restore** | Scheduled database backups, manual backup, restore, configuration export. |
