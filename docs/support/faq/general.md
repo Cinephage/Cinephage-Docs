@@ -116,12 +116,33 @@ Playback is separate: a `.strm` file holds a URL and nothing else, so a media se
 
 ## What does the app send out?
 
-Three kinds of traffic leave the box, all of them from features you configure:
+Four kinds of traffic leave the box, from features you configure or agreed to:
 
 - Metadata requests to TMDB (and MusicBrainz for music), which carry the search terms and IDs being resolved.
 - Indexer and download client requests, straight to the hosts you added.
 - Gateway requests when the Cinephage Network is enabled, which include the version, commit and install key so the gateway can attribute and rate-limit the install.
+- The [anonymous install count](#what-is-the-anonymous-install-count), only if an administrator said yes to it.
 
-There is no analytics service. The bug report page builds a report on demand from your own logs; nothing is uploaded until you paste it into an issue.
+There is no other analytics. The bug report page builds a report on demand from your own logs; nothing is uploaded until you paste it into an issue.
+
+## What is the anonymous install count?
+
+A way to know roughly how many people run Cinephage, and which versions are still in use. It is off until an administrator says yes, either at the end of the setup assistant or on the dashboard. Refusing changes nothing else in the app.
+
+Once a week, the app sends this to `api.cinephage.net`, and nothing more:
+
+```json
+{ "version": "0.19.0", "install": "docker", "age": "1-6m" }
+```
+
+| Field | Possible values |
+|---|---|
+| `version` | The release that is running, or `dev` for any other build |
+| `install` | `docker`, `unraid`, `proxmox` or `other` |
+| `age` | Time since the first account was created: `0-1w`, `1-4w`, `1-6m` or `6m+` |
+
+There is no identifier, so two messages from the same install cannot be linked. The app remembers on its own that it was counted this week. The server adds one to a weekly total and keeps only those totals. As with any web request, your IP address reaches Cloudflare, which hosts the counter; it is not stored with the count.
+
+Change your mind at any time under **Settings → System → General → Anonymous install count**, which also shows the exact message and the date of the last one.
 
 Where to go next: [Installation questions](/support/faq/installation) for the container and update side, and [Users and auth](/system/users-and-auth) for the account model in detail.
