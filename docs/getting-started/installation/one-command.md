@@ -26,6 +26,7 @@ Cinephage runs inside Docker. If Docker is missing, the installer offers to inst
 Linux; on macOS it gives you the link to Docker Desktop. After installing Docker Desktop, Windows may
 need a restart: run the same line again afterwards.
 
+On **Proxmox**, the same line works in another way: see [Proxmox](/getting-started/installation/proxmox).
 On a NAS, follow the page of your system instead: [Unraid](/getting-started/installation/unraid) or
 [Synology](/getting-started/installation/synology).
 
@@ -33,7 +34,7 @@ On a NAS, follow the page of your system instead: [Unraid](/getting-started/inst
 
 | Question | Good to know |
 |---|---|
-| Where to keep movies and series | One main folder, on a drive with plenty of room. Movies, series and downloads each get a folder inside it. If you already have `D:\Media\Movies` and `D:\Media\TV`, choose `D:\Media`, not one of the two: nothing in it is moved. On Windows it must be on a drive of the computer, because Docker Desktop cannot use a network drive. |
+| Where to keep movies and series | Usually one main folder, on a drive with plenty of room. Movies, series and downloads each get a folder inside it. If you already have `D:\Media\Movies` and `D:\Media\TV`, choose `D:\Media`, not one of the two: nothing in it is moved. On Windows it must be on a drive of the computer, because Docker Desktop cannot use a network drive. Folders on several disks: see [Separate folders](#separate-folders). |
 | Which program downloads | qBittorrent, Transmission or Deluge for torrents, SABnzbd or NZBGet for Usenet, or none. |
 | Which program plays your library | Jellyfin, Plex, Emby, or none. Jellyfin is set up for you. Plex and Emby need a few steps of their own, in their own page. |
 
@@ -49,6 +50,26 @@ Then the installer shows a summary and asks what to do:
 When it is done, your browser opens and [First run](/getting-started/first-run) takes over. The
 installer also shows the login of the programs it installed. It is the same for all of them, and is
 kept in the `.env` file described below.
+
+## Separate folders
+
+The first question also accepts one folder for movies, one for series and one for downloads, for example
+when they are on different disks. The programs see them in one place, whatever their real path:
+
+| Your folder | In Cinephage and the media server |
+|---|---|
+| Movies | `/data/movies` |
+| Series | `/data/tv` |
+| Downloads | `/data/downloads` |
+
+Anything else, such as music, goes in the main folder the installer proposes.
+
+:::warning
+Between separate folders each download is **copied**, even when they are on the same disk. It takes longer,
+and twice the space for as long as the download is kept, for example while it is seeding. With one main
+folder it appears in the library at once and takes its space once. Choose separate folders only when you
+need them.
+:::
 
 ## What it creates
 
@@ -66,8 +87,20 @@ end.
 
 ## Update
 
-Run the same line again. It downloads the current versions, restarts the programs and keeps your
-settings.
+Run the same line again. It downloads the current versions, restarts what changed and keeps your
+settings. It is also what to do when an install stopped before its end.
+
+## If you deleted the install folder
+
+Your accounts and settings can still be there. Run the same line again: the installer finds them and asks
+what to do.
+
+- **Use them again** brings the install back as it was, with the same passwords.
+- **Start from scratch** erases the accounts and settings, after a confirmation. Your movies and series
+  stay.
+
+On Linux the settings are in the install folder itself, in `config`. If you deleted that too, only
+starting from scratch is left.
 
 ## Install without questions
 
@@ -81,9 +114,10 @@ curl -fsSL https://raw.githubusercontent.com/Cinephage/Cinephage/main/install.sh
 | Variable | Values |
 |---|---|
 | `CINEPHAGE_MEDIA` | Folder for movies and series |
+| `CINEPHAGE_MOVIES`, `CINEPHAGE_TV`, `CINEPHAGE_DOWNLOADS` | [Separate folders](#separate-folders) for movies, series and downloads |
 | `CINEPHAGE_CLIENT` | `qbittorrent`, `transmission`, `deluge`, `sabnzbd`, `nzbget`, `none` |
 | `CINEPHAGE_SERVER` | `jellyfin`, `plex`, `emby`, `none` |
 | `CINEPHAGE_YES` | `1` accepts the summary, and installing Docker if it is missing |
 | `CINEPHAGE_DIR` | Install folder |
-| `CINEPHAGE_LANG` | `en`, `fr`, `de`, `es`, `ru`. By default the installer speaks the language of the system. On Linux and macOS it asks when the system has none, as on many servers. |
+| `CINEPHAGE_LANG` | `en`, `fr`, `de`, `es`, `ru`. On Windows the installer speaks the language of the system. On Linux, macOS and Proxmox it asks for it the first time. |
 | `CINEPHAGE_IMAGE` | Another Cinephage image, for example a pinned version |
