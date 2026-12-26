@@ -62,8 +62,8 @@ services:
 5. Open `http://<host>:3000`. On a fresh install you are redirected to the setup wizard.
 
 The first boot is not instant. The entrypoint creates the config tree, copies the bundled indexer
-definitions and external-list presets into it, and downloads the captcha browser (several hundred MB)
-before starting the app. Watch the log for `Starting Cinephage...`. Restarts skip the download once
+definitions and external-list presets into it, then starts the app. The captcha browser (several
+hundred MB) is downloaded in the background once the app runs. Restarts skip the download once
 the browser build pinned by that release is installed in `/config/cache`; an image update that pins a
 newer build downloads again.
 
