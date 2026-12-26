@@ -3,7 +3,7 @@ name: Update Submodules And API Docs
 on:
   schedule:
     # Every 6 hours
-    - cron: '0 */6 * * *'
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,12 +14,12 @@ jobs:
     name: Sync source and regenerate the API reference
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           # The OpenAPI generator runs with the app toolchain (its .nvmrc is 26);
           # a pinned older Node fails `npm ci` inside the app submodule.
