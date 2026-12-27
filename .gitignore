@@ -44,7 +44,13 @@ npm-debug.log*
 .windsurf/
 .bolt/
 .v0/
+# Shared agent rules are in AGENTS.md and CLAUDE.md; personal ones stay local
 CLAUDE.md
+!/CLAUDE.md
+AGENTS.md
+!/AGENTS.md
+CLAUDE.local.md
+AGENTS.override.md
 .cursorrules
 .cursorignore
 
