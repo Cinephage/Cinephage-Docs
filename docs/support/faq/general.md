@@ -124,9 +124,9 @@ Three kinds of traffic leave the box, all of them from features you configure:
 
 There is one optional weekly telemetry report, off by default. If an administrator turns on
 **Telemetry** under Settings → System → General, Cinephage sends the app version, install type,
-platform, install age, host OS and hardware summary, a random installation ID and booleans showing
-which connected services are in use. The exact report is shown in settings before you turn it on, and
-nothing is sent until then. See [Telemetry](/system/telemetry).
+platform, install age, host OS and hardware summary, runtime and playback settings, a random
+installation ID and the service kinds and features in use. The exact report is shown in settings
+before you turn it on, and nothing is sent until then. See [Telemetry](/system/telemetry).
 
 The bug report page builds a report on demand from your own logs; nothing is uploaded until you
 paste it into an issue.

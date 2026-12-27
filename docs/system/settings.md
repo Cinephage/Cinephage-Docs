@@ -60,9 +60,9 @@ those routes answer `404` rather than `403`, so a probing client cannot tell the
 [Migration](/system/migration) for what the layer does and does not cover.
 
 **Telemetry** is off by default. Turning it on sends one weekly report with the app version, install
-type, platform, install age, host OS and hardware summary, a random installation ID and booleans for
-the connected services in use. The section shows the exact report and can be turned off at any time.
-See [Telemetry](/system/telemetry) for every field.
+type, platform, install age, host OS and hardware summary, runtime and playback settings, a random
+installation ID and the service kinds and features in use. The section shows the exact report and
+can be turned off at any time. See [Telemetry](/system/telemetry) for every field.
 
 ### Metadata Providers
 

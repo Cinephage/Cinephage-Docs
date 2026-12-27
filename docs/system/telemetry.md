@@ -31,16 +31,28 @@ and after you turn it on.
 | `system.cpu_model` | First CPU model string, capped at 80 characters |
 | `system.cores` | Logical CPUs available to the process |
 | `system.memory_gb` | Total memory rounded to whole GB |
-| `system.gpu` | GPU vendors with a device visible to the app (`intel`, `amd`, `nvidia`); may be empty |
+| `system.gpu` | One entry per graphics card visible to the app; may be empty |
+| `system.gpu[].vendor` | `intel`, `amd`, `nvidia` or `other` |
+| `system.gpu[].model` | Card product name such as `NVIDIA GeForce RTX 4070 SUPER`; null for a bare make |
+| `system.gpu[].encoder` | `nvenc` or `vaapi` |
+| `system.gpu[].works` | Whether the test encode passes |
+| `system.gpu[].tonemap` | Whether the driver converts HDR to SDR |
+| `runtime.node` | Node.js version, e.g. `v22.11.0`; null when unavailable |
+| `runtime.ffmpeg` | ffmpeg version string, e.g. `7.1.2-0+deb13u1`; null when unavailable |
+| `runtime.database_schema_version` | Applied database schema number |
+| `playback.transcode_acceleration` | `auto`, `nvenc`, `vaapi` or `off` |
+| `playback.hardware_decode` | Whether hardware decoding is enabled |
+| `playback.hardware_tonemap` | Whether hardware tone mapping is enabled |
+| `playback.adaptive_bitrate` | `auto`, `on` or `off` |
 | `features.cinephage_network` | Whether the Cinephage Network connection is enabled and has a key |
 | `features.indexers` | Whether at least one indexer is configured |
-| `features.download_clients` | Whether at least one download client is configured |
+| `features.download_clients` | Sorted implementation ids configured, such as `qbittorrent` or `sabnzbd`; empty list when none |
 | `features.media_servers.jellyfin` | Whether a Jellyfin server is connected |
 | `features.media_servers.plex` | Whether a Plex server is connected |
 | `features.media_servers.emby` | Whether an Emby server is connected |
-| `features.subtitles` | Whether at least one subtitle provider is configured |
-| `features.notifications` | Whether at least one notification channel is configured |
-| `features.live_tv` | Whether at least one Live TV account is configured |
+| `features.subtitles` | Sorted subtitle provider ids configured, such as `opensubtitles`; empty list when none |
+| `features.notifications` | Sorted notification provider ids configured, such as `discord`; empty list when none |
+| `features.live_tv` | Sorted Live TV provider types configured, such as `m3u` or `stalker`; empty list when none |
 | `features.music` | Whether a music library or track is present |
 
 ## What is never sent
@@ -50,7 +62,7 @@ and after you turn it on.
 - User names, email addresses, passwords or API keys
 - Indexer, download client, media server, subtitle provider or notification names or addresses
 - Downloads, requests, watchlists, smart lists or cleanup rules
-- Host names, machine IDs, serial numbers or MAC addresses
+- GPU serial numbers, device paths, host names, machine IDs, serial numbers or MAC addresses
 - Your IP address is not included in the report
 
 ## Sending and retries
