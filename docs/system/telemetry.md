@@ -19,7 +19,7 @@ and after you turn it on.
 |---|---|
 | `schema_version` | Always `1` |
 | `report_id` | Random UUID for this report; repeated if the send is retried |
-| `install_id` | Random UUID for this install, created when telemetry is turned on and deleted when it is turned off |
+| `install_id` | Random UUID for this install, created when telemetry is turned on and sent with every report while it is on; deleted when it is turned off |
 | `version` | Release number such as `1.2.3`; development builds send `dev` |
 | `install` | `docker`, `unraid`, `proxmox`, `podman`, `kubernetes`, `native` or `other` |
 | `age` | `0-1w`, `1-4w`, `1-6m` or `6m+`, from the first account's creation date |
@@ -69,14 +69,15 @@ and after you turn it on.
 ## Choosing what to send
 
 Only the base install metadata (`schema_version`, `report_id`, `version`, `install`, `age`,
-`platform` and `arch`) is always included. Every other row in the settings preview has a checkbox,
-and sections with more than one optional row have **Omit all**: untick a row to leave it out.
+`platform` and `arch`) and `install_id` are always included while telemetry is on. The installation
+ID is what ties weekly reports from one install together, so it cannot be omitted. Every other row
+in the settings preview has a checkbox, and sections with more than one optional row have
+**Omit all**: untick a row to leave it out.
 
 An omitted row is absent from the JSON and its key is listed in `omitted`. The preview shows
 **User omitted** in its place. If every field in a group is omitted, that group's object is left
 out too. The keys are:
 
-- `install_id`: leaving it out deletes the installation ID; ticking it again creates a new one.
 - `system.os` (covers `distro` and `os_version`), `system.kernel`, `system.cpu_model`,
   `system.cores`, `system.memory_gb`, `system.gpu`
 - `runtime.node`, `runtime.ffmpeg`, `runtime.database_schema_version`
@@ -98,4 +99,4 @@ last time a report was accepted is shown in the settings section.
 
 Turn off **Telemetry** in **Settings → System → General**. The installation ID is deleted and no
 further reports are sent. Your omitted-row choices are remembered; turning it back on creates a new
-installation ID unless you left it out.
+installation ID.
