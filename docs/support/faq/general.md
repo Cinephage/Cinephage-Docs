@@ -122,6 +122,13 @@ Three kinds of traffic leave the box, all of them from features you configure:
 - Indexer and download client requests, straight to the hosts you added.
 - Gateway requests when the Cinephage Network is enabled, which include the version, commit and install key so the gateway can attribute and rate-limit the install.
 
-There is no analytics service. The bug report page builds a report on demand from your own logs; nothing is uploaded until you paste it into an issue.
+There is one optional weekly telemetry report, off by default. If an administrator turns on
+**Telemetry** under Settings → System → General, Cinephage sends the app version, install type,
+platform, install age, a random installation ID and booleans showing which connected services are
+in use. The exact report is shown in settings before you turn it on, and nothing is sent until then.
+See [Telemetry](/system/telemetry).
+
+The bug report page builds a report on demand from your own logs; nothing is uploaded until you
+paste it into an issue.
 
 Where to go next: [Installation questions](/support/faq/installation) for the container and update side, and [Users and auth](/system/users-and-auth) for the account model in detail.
