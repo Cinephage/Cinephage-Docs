@@ -6,8 +6,9 @@ description: The optional weekly report Cinephage can send, what every field mea
 # Telemetry
 
 Cinephage does not send usage data unless an administrator turns telemetry on. The setting is in
-**Settings → System → General**, in the **Telemetry** section. It is off by default, and turning it
-off deletes the installation ID.
+**Settings → System → General**, in the **Telemetry** section. It is off by default. Every install
+has its own random installation ID from first start, before any account exists; it stays with the
+install and is only sent while telemetry is on.
 
 When it is on, Cinephage sends one small JSON report a week to
 `https://api.cinephage.net/api/v1/count`. The exact report is shown in the settings section before
@@ -19,7 +20,7 @@ and after you turn it on.
 |---|---|
 | `schema_version` | Always `1` |
 | `report_id` | Random UUID for this report; repeated if the send is retried |
-| `install_id` | Random UUID for this install, created when telemetry is turned on and sent with every report while it is on; deleted when it is turned off |
+| `install_id` | Random UUID for this install, created on first server start before any account exists; stays with the install and is sent with every report while telemetry is on |
 | `version` | Release number such as `1.2.3`; development builds send `dev` |
 | `install` | `docker`, `unraid`, `proxmox`, `podman`, `kubernetes`, `native` or `other` |
 | `age` | `0-1w`, `1-4w`, `1-6m` or `6m+`, from the first account's creation date |
@@ -69,8 +70,9 @@ and after you turn it on.
 ## Choosing what to send
 
 Only the base install metadata (`schema_version`, `report_id`, `version`, `install`, `age`,
-`platform` and `arch`) and `install_id` are always included while telemetry is on. The installation
-ID is what ties weekly reports from one install together, so it cannot be omitted. Every other row
+`platform` and `arch`) and `install_id` are always included. Every install gets its installation ID
+when Cinephage first starts, before any account exists; it stays with the install and is what ties
+weekly reports from one install together, so it cannot be omitted. Every other row
 in the settings preview has a checkbox, and sections with more than one optional row have
 **Omit all**: untick a row to leave it out.
 
@@ -97,6 +99,6 @@ last time a report was accepted is shown in the settings section.
 
 ## Turning it off
 
-Turn off **Telemetry** in **Settings → System → General**. The installation ID is deleted and no
-further reports are sent. Your omitted-row choices are remembered; turning it back on creates a new
-installation ID.
+Turn off **Telemetry** in **Settings → System → General**. No further reports are sent; the
+installation ID stays with the install and your omitted-row choices are remembered. Turning it back
+on resumes reports with the same installation ID.
