@@ -165,8 +165,9 @@ ORIGIN=https://cinephage.example.com
 BETTER_AUTH_URL=https://cinephage.example.com
 ```
 
-With an incorrect `ORIGIN`, unsafe cross-origin requests are rejected with
-`Cross-site POST form submissions are forbidden` (HTTP 403), and sign-in fails.
+With an incorrect `ORIGIN`, every change is refused with `Cinephage does not accept changes from ...`
+(HTTP 403), and sign-in fails. See
+[Troubleshooting](/system/troubleshooting#cinephage-does-not-accept-changes-from-).
 
 **2. Pass the client address.** `X-Forwarded-For` is honoured only when the TCP peer is in
 `TRUSTED_PROXY_ADDRESSES`. The default is loopback only, which covers a proxy on the same host that

@@ -140,17 +140,22 @@ actual reason. Clearing the cache is safe: it costs one solve per domain.
 | "N account(s) can no longer sign in" | SSO was disabled and those accounts have no other credential | Give them a password or link another provider |
 | Everyone locked out after hiding the password form | The provider is unreachable and no admin has a password | Reach the form at `/login?local=1` and sign in with an admin password; to prevent it, set a password on an admin account before hiding the form |
 
-### "Cross-site POST form submissions are forbidden"
+### "Cinephage does not accept changes from ..."
 
-A `403` on any form submission (including sign-in) means the browser's `Origin` header differs from the
-origin the server derived for the request, and the browser's origin is not in the trusted list.
+A `403` with this message on any change (including sign-in and sign-out) means the browser's `Origin`
+header differs from the origin the server derived for the request, and the browser's origin is not in
+the trusted list. The log has a matching `Refused a change` warning with both addresses:
+`browserOrigin` is the one to trust. Version 0.19.0 and earlier answer
+`Cross-site POST form submissions are forbidden` and log nothing.
 
 This is a reverse-proxy problem, not a login problem:
 
 - Make the proxy forward the original `Host` header. The server derives its own origin from the request.
-- Set `ORIGIN` (and/or `BETTER_AUTH_TRUSTED_ORIGINS`) to the address in the browser's address bar. The
-  CSRF guard reads these environment variables only - the External URL setting is used for auth
-  callbacks, but it does not satisfy this check.
+- Set `ORIGIN` (and/or `BETTER_AUTH_TRUSTED_ORIGINS`) to the address in the browser's address bar,
+  with the scheme and the port, then restart.
+- The External URL under **Settings → System → General** is accepted as well, with exactly that scheme,
+  host and port. Changing it is itself a change: do it from an address that already works. Version
+  0.19.0 and earlier only look at the environment variables.
 - If the app is reached directly, not through a proxy, set `BETTER_AUTH_TRUST_FORWARDED_ORIGINS=false`
   so a page cannot nominate its own `X-Forwarded-Host` as trusted.
 

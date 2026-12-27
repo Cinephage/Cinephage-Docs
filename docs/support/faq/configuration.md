@@ -30,7 +30,7 @@ They answer different questions and the app resolves them in a fixed order.
 
 - **`ORIGIN`** feeds Cinephage's own CSRF and trusted-origin logic. It does not tell the server how to build URLs - that comes from the request itself.
 - **`BETTER_AUTH_URL`** is the base URL handed to the auth layer for callbacks, redirects and cookie decisions. It is also trusted as an origin.
-- **External URL** (**Settings → System → General**) is the public address stored in the database. It is the auth base URL fallback when neither `BETTER_AUTH_URL` nor `ORIGIN` is set, and it takes priority for links sent by email such as password reset.
+- **External URL** (**Settings → System → General**) is the public address stored in the database. It is the auth base URL fallback when neither `BETTER_AUTH_URL` nor `ORIGIN` is set, and it takes priority for links sent by email such as password reset. It is also trusted as an origin.
 
 Resolution order for the auth base URL: `BETTER_AUTH_URL`, then `ORIGIN`, then the saved External URL, then a localhost fallback. If all four are wrong, sign-in links and redirects point at a host that does not exist.
 
@@ -42,7 +42,7 @@ It matters for calendar feeds in particular: Google Calendar fetches the feed fr
 
 ## Why does the login page reload instead of signing me in?
 
-Because the browser and the app disagree about the origin, so an unsafe request is refused. Cinephage compares the `Origin` header on POST requests with the request's own origin, and only accepts a different origin if it is one you configured (`ORIGIN`, `BETTER_AUTH_URL`, `BETTER_AUTH_TRUSTED_ORIGINS`). A mismatch gets a 403 with `Cross-site POST form submissions are forbidden`.
+Because the browser and the app disagree about the origin, so an unsafe request is refused. Cinephage compares the `Origin` header on POST requests with the request's own origin, and only accepts a different origin if it is one you configured (`ORIGIN`, `BETTER_AUTH_URL`, `BETTER_AUTH_TRUSTED_ORIGINS` or the External URL setting). A mismatch gets a 403 with `Cinephage does not accept changes from https://cinephage.example.com`, and the log shows the address of the browser next to the one the server sees. Version 0.19.0 and earlier answer `Cross-site POST form submissions are forbidden` instead, write nothing to the log and do not look at the External URL.
 
 The usual cause is a reverse proxy that terminates TLS: the browser sends `https://cinephage.example.com`, the app computes `http://` because that is what the socket says. Two fixes, in order of preference:
 
