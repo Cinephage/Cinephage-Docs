@@ -21,10 +21,17 @@ and after you turn it on.
 | `report_id` | Random UUID for this report; repeated if the send is retried |
 | `install_id` | Random UUID for this install, created when telemetry is turned on and deleted when it is turned off |
 | `version` | Release number such as `1.2.3`; development builds send `dev` |
-| `install` | `docker`, `unraid`, `proxmox` or `other` |
+| `install` | `docker`, `unraid`, `proxmox`, `podman`, `kubernetes`, `native` or `other` |
 | `age` | `0-1w`, `1-4w`, `1-6m` or `6m+`, from the first account's creation date |
 | `platform` | `linux`, `windows`, `macos` or `other` |
 | `arch` | `x64`, `arm64` or `other` |
+| `system.distro` | `debian`, `ubuntu`, `unraid`, `alpine`, `truenas`, `synology`, `fedora`, `rhel`, `arch`, `windows`, `macos` or `other` |
+| `system.os_version` | Simple version from os-release such as `13` or `24.04`; null when unknown |
+| `system.kernel` | Linux kernel major.minor such as `6.18`; null off Linux |
+| `system.cpu_model` | First CPU model string, capped at 80 characters |
+| `system.cores` | Logical CPUs available to the process |
+| `system.memory_gb` | Total memory rounded to whole GB |
+| `system.gpu` | GPU vendors with a device visible to the app (`intel`, `amd`, `nvidia`); may be empty |
 | `features.cinephage_network` | Whether the Cinephage Network connection is enabled and has a key |
 | `features.indexers` | Whether at least one indexer is configured |
 | `features.download_clients` | Whether at least one download client is configured |
@@ -43,6 +50,7 @@ and after you turn it on.
 - User names, email addresses, passwords or API keys
 - Indexer, download client, media server, subtitle provider or notification names or addresses
 - Downloads, requests, watchlists, smart lists or cleanup rules
+- Host names, machine IDs, serial numbers or MAC addresses
 - Your IP address is not included in the report
 
 ## Sending and retries
