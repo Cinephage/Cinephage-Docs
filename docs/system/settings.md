@@ -59,10 +59,10 @@ address you type, which is the only way to know the credentials are right before
 those routes answer `404` rather than `403`, so a probing client cannot tell the feature exists. See
 [Migration](/system/migration) for what the layer does and does not cover.
 
-**Anonymous install count** is off until an administrator agrees to it. When on, the app sends one short
-message a week, with no identifier, so the project knows roughly how many installs exist. The section
-shows the whole message and when the last one was sent. See
-[what it contains](/support/faq/general#what-is-the-anonymous-install-count).
+**Telemetry** is off until an administrator turns it on. When on, the app sends one report a week with a
+random installation ID, the app version, a summary of the machine and the kinds of services in use. The
+section lists every value, lets you untick the optional ones, and shows the exact message and when the
+last one was sent. See [what it contains](/support/faq/general#what-does-telemetry-send).
 
 ### Metadata Providers
 

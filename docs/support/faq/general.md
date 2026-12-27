@@ -121,28 +121,29 @@ Four kinds of traffic leave the box, from features you configure or agreed to:
 - Metadata requests to TMDB (and MusicBrainz for music), which carry the search terms and IDs being resolved.
 - Indexer and download client requests, straight to the hosts you added.
 - Gateway requests when the Cinephage Network is enabled, which include the version, commit and install key so the gateway can attribute and rate-limit the install.
-- The [anonymous install count](#what-is-the-anonymous-install-count), only if an administrator said yes to it.
+- The weekly [telemetry report](#what-does-telemetry-send), only if an administrator turned it on.
 
 There is no other analytics. The bug report page builds a report on demand from your own logs; nothing is uploaded until you paste it into an issue.
 
-## What is the anonymous install count?
+## What does telemetry send?
 
-A way to know roughly how many people run Cinephage, and which versions are still in use. It is off until an administrator says yes, either at the end of the setup assistant or on the dashboard. Refusing changes nothing else in the app.
+Telemetry tells the project roughly how many people run Cinephage, on which versions and on what kind of machine. It is off until an administrator turns it on under **Settings → General → Telemetry**. Leaving it off changes nothing else in the app.
 
-Once a week, the app sends this to `api.cinephage.net`, and nothing more:
+When it is on, the app sends one report a week to `api.cinephage.net`:
 
-```json
-{ "version": "0.19.0", "install": "docker", "age": "1-6m" }
-```
+| Part | Contents | Can be left out |
+|---|---|---|
+| Report | Format version and a random ID for this report, so that a retry is not counted twice | No |
+| This install | App version (`dev` for anything but a release), install type, platform and architecture, age as a range such as `1-6m`, and the installation ID | No |
+| System | Operating system and version, kernel, CPU model and cores, memory, graphics cards and whether they can convert video | Yes |
+| Runtime | Node, ffmpeg and database schema versions | Yes |
+| Playback | Transcoding, hardware decode, tone mapping and adaptive bitrate settings | Yes |
+| Services and features | Whether the Cinephage Network, an indexer and music are in use, and the kinds of download clients, media servers, subtitle providers, notifications and live TV sources, such as `qbittorrent` or `jellyfin` | Yes |
 
-| Field | Possible values |
-|---|---|
-| `version` | The release that is running, or `dev` for any other build |
-| `install` | `docker`, `unraid`, `proxmox` or `other` |
-| `age` | Time since the first account was created: `0-1w`, `1-4w`, `1-6m` or `6m+` |
+The **installation ID** is a random value created the first time Cinephage starts. It is not derived from your machine or account, and it is not the install ID used to register with the Cinephage Network. It stays the same, so reports from one install can be linked to each other. It stays on your server while telemetry is off.
 
-There is no identifier, so two messages from the same install cannot be linked. The app remembers on its own that it was counted this week. The server adds one to a weekly total and keeps only those totals. As with any web request, your IP address reaches Cloudflare, which hosts the counter; it is not stored with the count.
+The report holds no titles, library sizes, user accounts, watch history, paths, service names, addresses or credentials. As with any web request, your IP address reaches the server; it is not stored with the report.
 
-Change your mind at any time under **Settings → System → General → Anonymous install count**, which also shows the exact message and the date of the last one.
+The Telemetry section shows the values the next report would contain, the exact message, and the date of the last one. Untick a row to leave it out: the report then only says that the row was omitted. Turning telemetry off stops all reports.
 
 Where to go next: [Installation questions](/support/faq/installation) for the container and update side, and [Users and auth](/system/users-and-auth) for the account model in detail.
