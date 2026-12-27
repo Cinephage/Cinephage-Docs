@@ -30,7 +30,7 @@ If it stops before the end, for example after a power cut, run the same line aga
 |---|---|
 | A new virtual disk | Your library starts empty. Proxmox makes the disk; the container sees it as `/data`. |
 | A folder of this server | You already have movies or series, or a large disk mounted on the server. |
-| Separate folders | Movies, series and downloads are on different disks. Each download is then copied, and takes twice the space while it is kept. See [Separate folders](/getting-started/installation/one-command#separate-folders). |
+| Separate folders | Movies, series, music and downloads are on different disks. Each download is then copied, and takes twice the space while it is kept. See [Separate folders](/getting-started/installation/one-command#separate-folders). |
 
 Folders of the server are mounted in the container (bind mounts, `mp0` and following in its settings),
 with the disks mounted inside them.
