@@ -61,8 +61,9 @@ those routes answer `404` rather than `403`, so a probing client cannot tell the
 
 **Telemetry** is off by default. Turning it on sends one weekly report with the app version, install
 type, platform, install age, host OS and hardware summary, runtime and playback settings, a random
-installation ID and the service kinds and features in use. The section shows the exact report and
-can be turned off at any time. See [Telemetry](/system/telemetry) for every field.
+installation ID and the service kinds and features in use. The section shows the exact report,
+lets you leave out any optional row and can be turned off at any time. See
+[Telemetry](/system/telemetry) for every field.
 
 ### Metadata Providers
 

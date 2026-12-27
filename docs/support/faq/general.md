@@ -126,7 +126,8 @@ There is one optional weekly telemetry report, off by default. If an administrat
 **Telemetry** under Settings → System → General, Cinephage sends the app version, install type,
 platform, install age, host OS and hardware summary, runtime and playback settings, a random
 installation ID and the service kinds and features in use. The exact report is shown in settings
-before you turn it on, and nothing is sent until then. See [Telemetry](/system/telemetry).
+before you turn it on, optional rows can be left out, and nothing is sent until then. See
+[Telemetry](/system/telemetry).
 
 The bug report page builds a report on demand from your own logs; nothing is uploaded until you
 paste it into an issue.

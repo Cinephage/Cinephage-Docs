@@ -25,6 +25,7 @@ and after you turn it on.
 | `age` | `0-1w`, `1-4w`, `1-6m` or `6m+`, from the first account's creation date |
 | `platform` | `linux`, `windows`, `macos` or `other` |
 | `arch` | `x64`, `arm64` or `other` |
+| `omitted` | Present when optional rows were left out: their keys in preview order; those values are absent from the JSON |
 | `system.distro` | `debian`, `ubuntu`, `unraid`, `alpine`, `truenas`, `synology`, `fedora`, `rhel`, `arch`, `windows`, `macos` or `other` |
 | `system.os_version` | Simple version from os-release such as `13` or `24.04`; null when unknown |
 | `system.kernel` | Linux kernel major.minor such as `6.18`; null off Linux |
@@ -65,6 +66,28 @@ and after you turn it on.
 - GPU serial numbers, device paths, host names, machine IDs, serial numbers or MAC addresses
 - Your IP address is not included in the report
 
+## Choosing what to send
+
+Only the base install metadata (`schema_version`, `report_id`, `version`, `install`, `age`,
+`platform` and `arch`) is always included. Every other row in the settings preview has a checkbox,
+and sections with more than one optional row have **Omit all**: untick a row to leave it out.
+
+An omitted row is absent from the JSON and its key is listed in `omitted`. The preview shows
+**User omitted** in its place. If every field in a group is omitted, that group's object is left
+out too. The keys are:
+
+- `install_id`: leaving it out deletes the installation ID; ticking it again creates a new one.
+- `system.os` (covers `distro` and `os_version`), `system.kernel`, `system.cpu_model`,
+  `system.cores`, `system.memory_gb`, `system.gpu`
+- `runtime.node`, `runtime.ffmpeg`, `runtime.database_schema_version`
+- `playback.transcode_acceleration`, `playback.hardware_decode`, `playback.hardware_tonemap`,
+  `playback.adaptive_bitrate`
+- `features.cinephage_network`, `features.indexers`, `features.download_clients`,
+  `features.media_servers`, `features.subtitles`, `features.notifications`, `features.live_tv`,
+  `features.music`
+
+Changing a checkbox is saved immediately and the preview and exact message update to match.
+
 ## Sending and retries
 
 The app checks hourly and sends at most one report per calendar week (UTC), at a random time in the
@@ -74,4 +97,5 @@ last time a report was accepted is shown in the settings section.
 ## Turning it off
 
 Turn off **Telemetry** in **Settings → System → General**. The installation ID is deleted and no
-further reports are sent. Turning it back on creates a new installation ID.
+further reports are sent. Your omitted-row choices are remembered; turning it back on creates a new
+installation ID unless you left it out.
