@@ -42,11 +42,12 @@ A page load is not required to go through a service. `src/routes/library/movies/
 
 ## Request lifecycle
 
-`src/hooks.server.ts` composes three handlers with `sequence(csrfGuard, localeHandler, customHandler)`. In order:
+`src/hooks.server.ts` composes four handlers with `sequence(originGuard, localeHandler, apiCompression, customHandler)`. In order:
 
-1. **CSRF** - unsafe methods with a cross-site `Origin` are rejected unless the origin is trusted. A missing `Origin` means a non-browser client and is allowed through.
+1. **CSRF** - unsafe methods with a cross-site `Origin` are rejected unless the origin is trusted by the environment or is the External URL. A missing `Origin` means a non-browser client and is allowed through.
 2. **Locale** - Paraglide resolves the request language and rewrites `%sveltekit.lang%` in the page chunk.
-3. **Main handler** - assigns a correlation ID and a support ID, opens a request log context, and calls `ensureServicesInitialized()` so the first request of a cold start begins service startup.
+3. **Compression** - API responses are compressed when the client accepts it.
+4. **Main handler** - assigns a correlation ID and a support ID, opens a request log context, and calls `ensureServicesInitialized()` so the first request of a cold start begins service startup.
 
 The main handler then decides access. Health routes and `/login` are public. Before setup completes, everything redirects to `/setup`. After that, a request without a session is redirected to `/login`, or answered with a `401` JSON body if it is under `/api/`. API keys are accepted through `x-api-key`, and on arr-compat routes also as an `apikey` query parameter, because Seerr-style clients use the query form. Only full-access keys can bridge to their owner's session; streaming-scoped keys are confined to playback routes.
 

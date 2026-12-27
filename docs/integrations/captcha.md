@@ -29,6 +29,8 @@ The captcha launcher was renamed from Camoufox to Camoucat (the `camoucat` packa
 | Requirement | Detail |
 |---|---|
 | Browser build | Downloaded per release, about 1.4 GB on Linux, on first start |
+| Free disk space | 4.5 GB for the installation, about 3 GB once it is done |
+| Free memory | 2 GB for the installation |
 | Display | Headless mode runs a private Xvfb display, so no desktop is needed |
 | Display size | `CAMOUFOX_VIRTUAL_DISPLAY_SIZE`, default `1920x1080` |
 | Memory | 300 MB to 1 GB per browser process |
