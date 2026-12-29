@@ -27,7 +27,7 @@ task fields save as soon as you change them.
 
 ### General
 
-Four sections on one page.
+Five sections on one page.
 
 **API Authentication** holds the two managed keys. **Main API Key** is badged *Full Access* and
 authenticates every endpoint including the arr-compatible layer. **Media Streaming API Key** is badged
@@ -58,6 +58,11 @@ address you type, which is the only way to know the credentials are right before
 `/api/radarr` and `/api/sonarr`; the page shows both connection URLs for copying. With the toggle off,
 those routes answer `404` rather than `403`, so a probing client cannot tell the feature exists. See
 [Migration](/system/migration) for what the layer does and does not cover.
+
+**Telemetry** is off until an administrator turns it on. When on, the app sends one report a week with a
+random installation ID, the app version, a summary of the machine and the kinds of services in use. The
+section lists every value, lets you untick the optional ones, and shows the exact message and when the
+last one was sent. See [what it contains](/support/faq/general#what-does-telemetry-send).
 
 ### Metadata Providers
 
