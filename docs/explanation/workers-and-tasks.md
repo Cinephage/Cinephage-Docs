@@ -24,6 +24,7 @@ Tasks decide *when* something runs. Workers bound *how much* runs at once.
 | `upgrade` | Upgrade Search | 168 h (weekly) | yes |
 | `newEpisode` | New Episode Check | 1 h | yes |
 | `cutoffUnmet` | Cutoff Unmet Search | 24 h | yes |
+| `releaseFeedSync` | Release Feed Sync | 15 min | yes |
 | `pendingRelease` | Pending Release Processing | 15 min | yes |
 | `smartListRefresh` | Smart List Refresh | 1 h | yes |
 | `missingSubtitles` | Missing Subtitles Search | 6 h | yes |
@@ -42,6 +43,8 @@ Tasks decide *when* something runs. Workers bound *how much* runs at once.
 The two intervals that cannot be edited, and the one with a floor, have a reason: a full metadata refresh fetches TMDB data per episode across the whole library, so 24 hours is a floor rather than a suggestion; history cleanup and database backup are cheap and safe at a fixed cadence.
 
 `smartListRefresh` runs hourly but does not refresh every list hourly. Each smart list carries its own `refresh_interval_hours` and the task checks which ones are due.
+
+`releaseFeedSync` starts disabled. Every run sends at least one request to each indexer it asks, which an account with a daily request limit has to be able to afford. [The release feed](/explanation/search-system#the-release-feed) describes what a run does.
 
 ### Maintenance tasks
 
