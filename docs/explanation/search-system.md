@@ -51,7 +51,9 @@ Each indexer call is wrapped in four limits:
 3. **Timeout** - `Promise.race()` against a timer. The default is `INDEXER_SEARCH_TIMEOUT_MS`, or 30 seconds; the interactive endpoint passes 45 seconds because a person is waiting and proxied indexers add latency. A search is made of many requests, so what the finished ones found by then is kept; only a search that found nothing in time comes back with an error.
 4. **Abort** - when the timeout wins, an `AbortController` cancels the in-flight request and closes any headless browser it started, so the host slot is not held by a zombie.
 
-Timeouts and aborts are not recorded as indexer failures. Real errors are, and repeated failures push the indexer into backoff. A response that says the API quota is exhausted disables the indexer until the quota is expected to reset, since that is an authoritative answer rather than a transient fault.
+Timeouts and aborts are not recorded as indexer failures. Real errors are, and repeated failures push the indexer into backoff. A response that says the API quota is exhausted disables the indexer until the quota is expected to reset, since that is an authoritative answer rather than a transient fault: for as long as its `Retry-After` asks, between a minute and a day, or until the next UTC midnight without one.
+
+The [daily limits](/integrations/indexers#daily-limits) you set yourself are checked before all of this. An indexer without requests left is rejected with the reason `dailyLimit`, and an automatic search also rejects one without grabs left. A limit that runs out during a search ends it for that indexer and is not recorded as a failure.
 
 ## Tiered search per indexer
 
