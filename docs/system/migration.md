@@ -195,7 +195,8 @@ Movies, on `/api/radarr/api/v3`:
 | `command` | GET, POST | See below; `command/{id}` is GET only |
 | `manualimport`, `parse`, `rename`, `diskspace`, `health` | GET | Import and housekeeping |
 | `notification` | GET, POST | Notification agents; PUT and DELETE on `notification/{id}`, GET on `notification/schema` |
-| `importlist`, `importlist/schema`, `exclusions/paged`, `remotepathmapping`, `tag`, `tag/detail`, `collection`, `credit`, `extrafile` | GET | Accepted so clients do not fail on them |
+| `tag` | GET, POST | Tags a client creates, such as the ones of **Tag Requests** in Seerr. They are not stored on movies or series, and Cinephage does not show them |
+| `importlist`, `importlist/schema`, `exclusions/paged`, `remotepathmapping`, `tag/detail`, `collection`, `credit`, `extrafile` | GET | Accepted so clients do not fail on them |
 | `system/status` | GET | Identity and version |
 
 Outside the v3 prefix, `/api/radarr/movie/{slug}` (legacy) and `/api/radarr/ping` exist for
