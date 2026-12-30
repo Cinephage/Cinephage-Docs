@@ -5,14 +5,23 @@ description: Adopting media already on disk, with the import wizard and the libr
 
 # Importing an existing library
 
-There are two ways to bring media you already have into Cinephage, and they solve different problems:
+There are three ways to bring media you already have into Cinephage, and they solve different problems:
 
 | Route | Use when |
 |---|---|
+| Import from Radarr and Sonarr | Those apps manage the collection today and still run |
 | Library scan | A large collection already sits under a folder you are about to make a root folder |
 | Import wizard (**Library → Import**) | One folder, a season, or a batch you want to review title by title |
 
 The wizard files and renames as it goes, and can move, copy or link. The scan reads files where they already are and attaches them to library rows; it renames nothing, and deleting is never part of it.
+
+## Coming from Radarr or Sonarr
+
+**Settings → System → Radarr / Sonarr** reads a running Radarr or Sonarr and takes over its root folders, quality profiles, download clients and titles, each title with its folder, profile and monitoring. You see what will be taken over before anything is written. Files stay where they are and nothing is downloaded during the import, and you can run it again later to add what is new.
+
+Indexers, history and the blocklist are not part of it, and the passwords of the download clients have to be typed again.
+
+[Migration](/system/migration#3-import-from-radarr-and-sonarr) goes through it step by step. Afterwards, run a library scan as described below, so that the files are matched to the imported titles.
 
 ## Route one: scan a root folder
 
@@ -117,6 +126,7 @@ The same rule applies to adding from Discover: the add dialog filters the root f
 
 | Situation | Route |
 |---|---|
+| A collection managed by Radarr or Sonarr | Import from those apps, then scan |
 | 400 films already in `Movies/Title (Year)/Title.mkv` | Scan the root folder, then clear the unmatched list |
 | A show folder with seasons named properly | Scan, or one folder match in the wizard |
 | A folder of episodes with no season numbers | Wizard, with a season override |
@@ -126,9 +136,9 @@ The same rule applies to adding from Discover: the add dialog filters the root f
 
 ## Adopting without re-downloading
 
-The point of both routes is that existing files count as owned. Once imported, a movie shows **Has File**, the series' episode count fills, and the missing-content search stops looking for them. Nothing is re-downloaded, and the upgrade search only considers replacing a file when the profile allows upgrades and a candidate beats it by the profile's **Minimum Improvement**.
+The point of every route is that existing files count as owned. Once imported, a movie shows **Has File**, the series' episode count fills, and the missing-content search stops looking for them. Nothing is re-downloaded, and the upgrade search only considers replacing a file when the profile allows upgrades and a candidate beats it by the profile's **Minimum Improvement**.
 
-Nothing is inferred from another tool's database: what a previous installation knew about a file exists here only if it is in the filename, in the file's own tags, or re-read from TMDB. A subtitle track inside the video is not a subtitle file: with **Use Embedded Text Subtitles** (or **Read Embedded Image Subtitles (OCR)**) enabled under the language settings, the subtitle pipeline writes a wanted track out next to the video before it searches providers. To accept those tracks as they are instead, turn on [**Count Embedded Subtitles as Present**](../integrations/subtitles.md#embedded-subtitles).
+The scan and the wizard do not read another tool's database: what a previous installation knew about a file exists here only if it is in the filename, in the file's own tags, or re-read from TMDB. The import from Radarr and Sonarr brings titles, not what those apps knew about each file. A subtitle track inside the video is not a subtitle file: with **Use Embedded Text Subtitles** (or **Read Embedded Image Subtitles (OCR)**) enabled under the language settings, the subtitle pipeline writes a wanted track out next to the video before it searches providers. To accept those tracks as they are instead, turn on [**Count Embedded Subtitles as Present**](../integrations/subtitles.md#embedded-subtitles).
 
 ## Common import problems
 
