@@ -125,3 +125,28 @@ The search response carries more than the list:
 - `fromCache` and `searchTimeMs` - whether the raw results were cached and how long the whole call took.
 
 When a search returns nothing, those fields distinguish "no indexer answered" from "indexers answered and every candidate was filtered".
+
+## The release feed
+
+A search asks the indexers about one item. The **Release Feed Sync** task turns that around: a run asks each indexer once for its newest releases and checks them against every monitored movie and series. The number of requests then depends on the number of indexers, not on the size of the library.
+
+The task is off until you turn it on under **Settings → Monitoring → Tasks**, because every run sends at least one request to each indexer it asks, which an account with a daily request limit has to be able to afford. The default interval is 15 minutes.
+
+A run asks an indexer when all of this holds:
+
+- The indexer is enabled and **Automatic Search** is on for it.
+- Its definition declares that a search without a term returns the newest releases. Of the definitions that come with Cinephage, the generic Newznab and Torznab ones do.
+- It is not a streaming indexer, and its categories cover movies or TV.
+
+What a run does:
+
+1. It asks for the first page, up to 100 releases, and looks only at releases it has not seen in an earlier run.
+2. While the oldest release of a page is new, it reads the next page, up to five pages for an indexer. On its first run for an indexer it reads one page. That is one to five requests to an indexer per run. They count against its rate limit, and a failed one is recorded for the indexer, as for a search.
+3. A release belongs to a monitored movie or series when it carries one of the item's IDs, or when its parsed title is exactly one of the item's titles. A movie that is matched by its title also needs the right year. A release that carries an ID of another movie or series is not taken for this one, whatever its title.
+4. The matched releases go through the same filters, scoring, blocklist, delay profiles and [grab decision pipeline](/explanation/quality-scoring) as the results of a search.
+
+Whether a run replaces existing files follows the upgrade tasks. With **Upgrade Search** enabled it upgrades as that task does. With only **Cutoff Unmet Search** enabled it upgrades files below the cutoff. With both disabled it only takes missing content.
+
+A run does nothing while the automatic searches are paused, or while they wait for the files of an [import from Radarr or Sonarr](/system/migration) to be matched.
+
+The feed does not replace the search tasks. It sees what an indexer publishes from its first run on, so it does not find older releases. When an indexer publishes more than five pages between two runs, the rest is left to the searches. And it skips the indexers that have no such list. Leave **Missing Content Search** enabled for those.

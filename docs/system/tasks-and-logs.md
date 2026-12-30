@@ -38,6 +38,7 @@ Cleanup** and **Database Backup**, which are system tasks with fixed intervals.
 | Upgrade Search | `upgrade` | 168 h (weekly) | 15 min | Searches for better releases to replace existing files |
 | New Episode Check | `newEpisode` | 1 h | 15 min | Searches for recently aired episodes of monitored series |
 | Cutoff Unmet Search | `cutoffUnmet` | 24 h | 15 min | Searches for content below the quality profile cutoff |
+| Release Feed Sync | `releaseFeedSync` | 15 min | 15 min | Checks the newest releases of the indexers for missing content and upgrades. Off until you turn it on, see [the release feed](/explanation/search-system#the-release-feed) |
 | Pending Release Processing | `pendingRelease` | 15 min | 15 min | Releases held by a delay profile, once their delay passes |
 | Smart List Refresh | `smartListRefresh` | 1 h | 15 min | Refreshes smart lists whose own interval is due |
 | Missing Subtitles Search | `missingSubtitles` | 6 h | 15 min | Downloads subtitles for files missing a required language |
