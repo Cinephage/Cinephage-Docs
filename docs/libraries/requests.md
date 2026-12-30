@@ -122,6 +122,39 @@ Users can link their own Trakt or Plex watchlist under **Profile → Watchlists*
 
 Plex works without any setup. For Trakt, an admin first creates an application on Trakt and enters its client ID and secret under **Settings → System → Metadata Providers**; the page shows the redirect address to use. The client ID alone also lets [smart lists](/libraries/smart-lists) follow public Trakt lists.
 
+## Coming from Seerr
+
+An admin can take the request history of Seerr over: who asked for what, when, and what was decided. It creates no accounts, copies no settings, and searches for, downloads and announces nothing.
+
+To keep using Seerr in front of Cinephage instead, see [What works with Seerr](/system/migration#what-works-with-seerr).
+
+1. Let the people who used Seerr sign in with Plex, or link or import their Plex accounts. They are recognised by the Plex account only: requests of Jellyfin, Emby and local users of Seerr are left out.
+2. Import your [movies and series](/system/migration) first, so that requests find their title.
+3. Create the folder `import/seerr` in the data directory of Cinephage, `/config/data/import/seerr` in the Docker image. It has to be writable for Cinephage.
+4. Stop Seerr, and copy its `db.sqlite3` there, with `db.sqlite3-wal` and `db.sqlite3-shm` if they exist: the latest requests may only be in those.
+5. Under **Settings → System → Imports**, enter `db.sqlite3` as **File name** and select **Preview**. It lists what would be added, what is skipped and why, and the people who are not matched. Nothing is written yet.
+6. Select **Import**.
+7. Delete the copies. They hold the tokens and password hashes of your users.
+
+| In Seerr | In Cinephage |
+|---|---|
+| Completed, declined, failed | Fulfilled, declined, failed |
+| Pending or approved, and all files are there | Fulfilled |
+| Pending | Pending. It does not expire |
+| Approved, monitored in the library but without all its files | Approved |
+| Approved, and not in the library or not monitored | Failed: nothing was started. **Retry** adds it and searches |
+
+Some things to know:
+
+- A failed request keeps everyone from requesting the title again, until an admin retries or removes it. A title declined in Seerr within the re-request cooldown stays blocked for the rest of it.
+- Imported requests do not count towards quotas.
+- 4K requests, requests for specials only, and a second open request for the same title are skipped.
+- Titles that are not in the library get their name from TMDB. One that is still shown as a number gets it when you run the import again.
+- Running it again adds only new requests, and does not change those already imported.
+- Only the SQLite database of Seerr can be read, not PostgreSQL.
+
+Seerr also keeps the Plex tokens of its users. Through the API, `POST /api/seerr-import` with `includePlexTokens` links their Plex [watchlists](#watchlists) with these, switched off. Add `keepWatchlistSetting` to switch on those that were on in Seerr.
+
 ## Reporting a problem
 
 The page of a movie, series or album that has files offers **Report a problem**: wrong language, subtitles out of sync, poor picture, wrong title, or anything else, with an optional season, episode and message.

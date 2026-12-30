@@ -52,7 +52,7 @@ For a conventional setup you still want a client - qBittorrent, Transmission, De
 Partly, and on purpose. Cinephage ships a Radarr- and Sonarr-compatible surface under `/api/radarr/api/v3` and `/api/sonarr/api/v3`, off by default and enabled with a toggle under **Settings → System → General**.
 
 :::warning
-That layer is unsupported and best-effort. It exists so an external tool can talk to Cinephage, not so Cinephage can be a drop-in arr replacement. When an arr client's expectations conflict with Cinephage behaviour, Cinephage wins. Failures that only affect the compatibility layer are not treated as bugs, and endpoints return 404 when the toggle is off.
+That layer exists so an external tool can talk to Cinephage, not so Cinephage can be a drop-in arr replacement. What works [with Seerr](/system/migration#what-works-with-seerr) is listed and tested, and a failure there is a bug. Everything else is best-effort: when an arr client's expectations conflict with Cinephage behaviour, Cinephage wins. Endpoints return 404 when the toggle is off.
 :::
 
 ## How many people can use one instance?
