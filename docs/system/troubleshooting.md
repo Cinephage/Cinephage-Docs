@@ -210,8 +210,8 @@ TMDB and land via the **Release Events Backfill** maintenance task. Run it from
 **Settings → Monitoring → Tasks**. The task is resumable, so running it twice is harmless.
 
 If episodes show a date but no time, TheTVDB is not configured: TMDB carries the air date, not the air
-time. Add a TheTVDB key under **Settings → System → Metadata Providers**, then run **Broadcast Times
-Backfill** if existing series are still missing times.
+time. Add a TheTVDB key under **Settings → System → Metadata Providers**. The **Broadcast Times** task
+then fetches the times of existing series, up to 200 of them a day; run it by hand to go faster.
 
 ## A task is stuck or keeps failing
 

@@ -86,6 +86,10 @@ formats at the banned score - deceptive groups, upscaled sources, AI-upscaled re
 XviD, extras, samples and soundtracks. **Compact** additionally enforces a 480p floor, and
 **Streamer** replaces any non-`.strm` file with a streaming release without comparing scores at all.
 
+On a new installation **Allow Upgrades** is off for Quality, Balanced, Compact and Anime, so a file
+you already have is never replaced until you turn it on. **Streamer** ships with it on. Installations
+created before this default keep the setting they had.
+
 ## What you can and cannot change on a built-in profile
 
 Built-in profiles are editable, but not completely. Saving changes to **name**, **description**,
@@ -152,6 +156,8 @@ ignored until the profile allows it, and the picker says so.
 - A candidate is grabbed only if it is not banned, not size-rejected, not protocol-rejected, meets
   the profile's Minimum Score, and beats the current file by more than **Minimum Improvement** (the
   comparison is strict).
+- If the existing file's name does not identify a release, scores are not compared and only a higher
+  resolution counts; see [How upgrades are decided](/quality/scoring#how-upgrades-are-decided).
 - With **Prevent resolution downgrades** on, a higher-scoring lower-resolution candidate is
   rejected as a downgrade.
 - Setting **Allow Upgrades** off is the only way to stop automatic replacements entirely; a manual

@@ -131,6 +131,28 @@ clients show **Healthy**, **Degraded**, **Unhealthy** or **Disabled** - an index
 `Degraded` badge is worth checking before you debug a grab failure, because an unreachable client
 explains it completely.
 
+### All integrations on one page
+
+**Settings → Monitoring → Integrations** lists every indexer, download client, media server,
+notification connection, usenet server, subtitle provider and Live TV account, grouped by type. Each
+row shows a status, the last check, the last success, the failures in a row and the last error, and
+links to that integration's settings page. **Problems only** hides everything that is fine.
+
+| Status | Meaning |
+|---|---|
+| **Healthy** | The last test or request worked |
+| **Warning** | It answers, but something is wrong: an indexer quota is used up, a subtitle provider is rate limited, or a Live TV account's channel or EPG sync failed |
+| **Failing** | The last test failed, or requests to it keep failing |
+| **Never tested** | It has a test that has never run |
+| **Disabled** | Switched off; the row still shows the last known state |
+
+Opening the page contacts nothing: it reads the state Cinephage already stored. **Test** runs the same
+check as the integration's own settings page and saves the result the same way. Testing a notification
+connection sends a real test message.
+
+The Radarr and Sonarr compatible `health` endpoints report the same problems, see
+[Migration](/system/migration#what-health-reports).
+
 The tasks that use these integrations - searches, grabs, imports, health checks - are listed on
 [Tasks and logs](/system/tasks-and-logs), which is also where a failed run leaves its error.
 

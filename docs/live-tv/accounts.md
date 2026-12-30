@@ -27,7 +27,7 @@ account updates the channel cache, and you add channels from that cache in
 
 Saving stores the account without running a connection test; use **Test** to check the credentials.
 If you set **Simultaneous streams**, that value is stored as the account's limit; if you leave it
-empty the saved limit is 2.
+empty, the provider's own limit applies, or 2 when it gives none.
 
 ## Provider fields
 
@@ -40,7 +40,7 @@ empty the saved limit is 2.
 | Language | The interface language requested from the portal (`stb_lang` and `Accept-Language`). Defaults to `en`; the dropdown lists the instance's supported languages and the choice is reduced to a two-letter code. |
 | EPG URL | Shown in the form but not stored or used for Stalker accounts; Stalker guide data always comes from the portal's own EPG endpoint. |
 | Enabled | Off means no sync and no streams from this account. |
-| Simultaneous streams | Overrides the provider's own limit. When left empty the account is created with the default limit of 2. |
+| Simultaneous streams | Overrides the provider's own limit. Empty uses the provider's limit, or 2 when it gives none. |
 
 Cinephage generates the serial number and device id for a Stalker account itself and keeps them
 stable, so the portal sees one device rather than a new one every restart.
@@ -53,7 +53,7 @@ stable, so the portal sees one device rather than a new one every restart.
 | Username, Password | The line credentials. When editing, leave the password blank to keep the stored one. |
 | EPG URL | Optional XMLTV URL. Empty means Cinephage uses the panel's own EPG endpoints (`get_epg`, `get_simple_data_table`, `get_short_epg`); a configured URL that returns no programmes also falls back to them. |
 | Enabled | Off means no sync and no streams. |
-| Simultaneous streams | Per-account stream cap; empty stores the default limit of 2. |
+| Simultaneous streams | Per-account stream cap; empty uses the provider's limit, or 2 when it gives none. |
 
 An XStream authentication failure carries the provider's own message, which is usually the useful
 part - a wrong password and an expired line read differently.
@@ -66,7 +66,11 @@ part - a wrong password and an expired line read differently.
 | EPG URL | Optional XMLTV address. If empty, Cinephage reads a guide URL declared in the playlist header and saves it to the account. |
 | Auto-refresh | Records the last time the playlist was read from its URL. It does not schedule anything. |
 | Enabled | Off means no sync. |
-| Simultaneous streams | Per-account stream cap; empty stores the default limit of 2. |
+| Simultaneous streams | Per-account stream cap; empty means 2, as a playlist does not state a limit. |
+
+Cinephage reads the name, logo, group (`group-title` or an `#EXTGRP` line), guide id and channel number
+(`tvg-chno`) of each entry, and sends the headers a source asks for, such as a user agent or a referrer
+in an `#EXTVLCOPT` line or after a `|` in its URL.
 
 There is no background polling of M3U playlists: the URL is fetched again every time you sync the
 account, so a playlist that changes daily needs a manual sync (or an API call) to pick the change up.
@@ -125,6 +129,12 @@ Accounts are independent. There is no pool, no round-robin and no load balancing
 - Disabling an account stops its syncs and makes its streams fail with **Account is disabled**
   (including the account id), but leaves its channels and lineup entries in place.
 
+## Streams from your local network
+
+Stream fetches refuse private addresses by default, so a source on your own network - a self-hosted Dispatcharr, Threadfin, xTeVe or HDHomeRun tuner - can sync its playlist and guide but not play. To allow it, tick **Allow local network streams** on the account (Stalker, XStream, M3U and Cinephage IPTV). It is off by default and applies to that account only.
+
+The toggle only opens the private LAN ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`). Loopback, link-local and cloud metadata addresses, multicast, CGNAT and other reserved ranges stay blocked either way. When a stream is blocked because it points at a LAN address, the error names this toggle.
+
 ## Status and failure states
 
 The **Status** column is about the account, not the stream:
@@ -155,8 +165,8 @@ Common failures, in the order they usually appear:
    stream was not confirmed. Only Stalker probes a sample stream; XStream, M3U and the two Cinephage
    provider types always report this after a successful test, and the channel list syncs anyway.
 
-A channel that fails to resolve falls back before it gives up: Cinephage tries up to two other
-channels on the same account, then the backup feeds you configured in priority order. The fallback
+A channel that fails to open falls back before it gives up: Cinephage tries the backup feeds you
+configured in priority order, then other listings of the channel on the same account. The fallback
 order is documented in [Channels](/live-tv/channels), because it decides what a viewer sees.
 
 ## Edit and remove

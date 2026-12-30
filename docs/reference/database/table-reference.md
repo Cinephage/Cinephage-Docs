@@ -21,7 +21,7 @@ For how these are created and upgraded, see [Schema overview](/reference/databas
 | `rateLimit` | API key rate-limit buckets | `id`, `key`, `count`, `lastRequest` |
 | `userApiKeySecrets` | Encrypted full key, so a user can re-read it | `id`, `userId`, `encryptedKey`, `createdAt` |
 | `user_preferences` | Per-user UI preferences | `user_id`, `key`, `value` |
-| `user_request_settings` | Per-user request quotas | `user_id`, `requests_disabled`, `auto_approve`, `movie_quota_limit`, `tv_quota_limit` |
+| `user_request_settings` | Per-user request quotas and quality limits | `user_id`, `requests_disabled`, `auto_approve`, `movie_quota_limit`, `tv_quota_limit`, `selectable_resolutions`, `max_resolution` |
 | `user_media_server_links` | Cinephage user ↔ media server user | `user_id`, `server_id`, `server_user_id`, `server_username` |
 
 ## Settings and configuration

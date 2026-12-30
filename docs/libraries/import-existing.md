@@ -20,7 +20,7 @@ This is the path for an existing collection that is already organised the way yo
 
 1. Create the library under **Settings → Library & Storage → Libraries**, or use the default one for that media kind.
 2. Add the folder as a root folder and attach it to the library. One root folder belongs to one library.
-3. Start a scan with **Scan Libraries** on **Settings → Monitoring → Storage Maintenance** (per folder from the root folder list), or let the **Library Scan** task in **Settings → Monitoring → Tasks** run it on its schedule.
+3. Start a scan with **Scan Libraries** on **Settings → Monitoring → Storage Status** (per folder from the root folder list), or let the **Library Scan** task in **Settings → Monitoring → Tasks** run it on its schedule.
 
 The scan walks the folder, parses each filename, matches it to TMDB, and writes file rows against the matching movies and series. It also records counters (`episode_count`, `episode_file_count`, season counts) as it goes.
 
@@ -128,7 +128,7 @@ The same rule applies to adding from Discover: the add dialog filters the root f
 
 The point of both routes is that existing files count as owned. Once imported, a movie shows **Has File**, the series' episode count fills, and the missing-content search stops looking for them. Nothing is re-downloaded, and the upgrade search only considers replacing a file when the profile allows upgrades and a candidate beats it by the profile's **Minimum Improvement**.
 
-Nothing is inferred from another tool's database: what a previous installation knew about a file exists here only if it is in the filename, in the file's own tags, or re-read from TMDB. A subtitle track inside the video is not a subtitle file: with **Use Embedded Text Subtitles** (or **Read Embedded Image Subtitles (OCR)**) enabled under the language settings, the subtitle pipeline writes a wanted track out next to the video before it searches providers.
+Nothing is inferred from another tool's database: what a previous installation knew about a file exists here only if it is in the filename, in the file's own tags, or re-read from TMDB. A subtitle track inside the video is not a subtitle file: with **Use Embedded Text Subtitles** (or **Read Embedded Image Subtitles (OCR)**) enabled under the language settings, the subtitle pipeline writes a wanted track out next to the video before it searches providers. To accept those tracks as they are instead, turn on [**Count Embedded Subtitles as Present**](../integrations/subtitles.md#embedded-subtitles).
 
 ## Common import problems
 

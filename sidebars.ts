@@ -35,6 +35,7 @@ const sidebars: SidebarsConfig = {
 				'libraries/calendar',
 				'libraries/activity',
 				'libraries/unmatched',
+				'libraries/cleanup',
 				'libraries/import-existing'
 			]
 		},
@@ -88,6 +89,7 @@ const sidebars: SidebarsConfig = {
 				'live-tv/accounts',
 				'live-tv/channels',
 				'live-tv/epg',
+				'live-tv/recordings',
 				'live-tv/exports'
 			]
 		},

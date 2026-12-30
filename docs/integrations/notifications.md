@@ -1,11 +1,11 @@
 ---
 title: Notifications
-description: Send grab, import, request, health, and disk events to Discord, Telegram, ntfy, Pushover, Gotify, email, or a JSON webhook.
+description: Send grab, import, request, health, and disk events to Discord, Telegram, ntfy, Pushover, Gotify, Notifly, email, or a JSON webhook.
 ---
 
 # Notifications
 
-Notification connections are outbound only: Cinephage pushes an event to a service you already use. Connections are shared by everyone on the instance, so one Discord channel can serve the whole household, or each person can add their own ntfy topic.
+Notification connections are outbound only: Cinephage pushes an event to a service you already use. The connections on this page belong to the instance and are managed by admins, so one Discord channel can serve the whole household. Each user can also have [personal connections](#personal-connections).
 
 ## Supported providers
 
@@ -17,6 +17,7 @@ Notification connections are outbound only: Cinephage pushes an event to a servi
 | ntfy | HTTP publish | Topic; server URL and access token optional |
 | Pushover | Application API | Application token, user key, priority, optional sound |
 | Gotify | HTTP | Server URL, application token, priority |
+| Notifly | Workflow trigger API | API key, workflow ID, subscriber ID |
 | SMTP | Mail submission | Host, port, encryption, from address, recipients |
 
 SMTP can reuse the mail server configured under **Settings → System → General**: leave the host blank and the connection sends through that server. Otherwise set host, port, and encryption per connection. **None** sends credentials unencrypted and is only appropriate for a relay on your own network.
@@ -38,9 +39,13 @@ A connection subscribes to one or more events, or to **All events**. `test` is n
 | `request_available` | A requested title becomes available in the library |
 | `request_failed` | A request could not be fulfilled |
 | `request_expired` | A pending request passed its expiry |
-| `task_failed` | A scheduled task ends in failure |
+| `report_opened` | Somebody reports a problem with a title |
+| `report_closed` | A reported problem is answered |
+| `cleanup_scheduled` | A [cleanup rule](/libraries/cleanup) is about to delete titles |
+| `cleanup_deleted` | A cleanup rule deleted titles |
+| `task_failed` | A scheduled task ends in failure, or a [Live TV recording](/live-tv/recordings) fails |
 | `download_failed` | A queue item fails in the download client |
-| `health_issue` | An indexer or download client turns unhealthy |
+| `health_issue` | An indexer, download client, media server, subtitle provider or Live TV account turns unhealthy |
 | `low_disk_space` | A root folder drops below the free-space threshold |
 
 Each event carries a title, a body, an optional poster, and a deep link into the app. The link is absolute when an external URL is configured, so a phone notification opens the right page.
@@ -55,6 +60,12 @@ Each event carries a title, a body, an optional poster, and a deep link into the
 Saving stores the configuration with secrets encrypted at rest. The API returns which secret fields are set, never their values. On edit, an empty secret field means "keep the stored value" - clearing a token requires deleting the connection.
 
 Disabled connections stay in the table and keep their history, but receive nothing.
+
+## Personal connections
+
+Under **Profile → My notifications**, any user can add a Discord, Telegram, Pushover, ntfy or Gotify connection of their own. It only gets what is about their own requests and reports, never those of others, and admins do not see it in their list.
+
+These connections can only send to public addresses, or to a server that one of the instance's own connections uses already. That way a user account cannot be used to reach your local network. To let people use an ntfy or Gotify server on your network, add a connection to it here first.
 
 ## Delivery, retries, and backoff
 
@@ -75,6 +86,19 @@ After consecutive failures a connection backs off, so a dead webhook does not co
 A manual **Retry** ignores the backoff window - that is the operator asking whether it is fixed now. A successful delivery clears the failure count and re-enables the connection.
 
 Status in the table follows the same state: **Healthy**, **Failing**, **Backing off** until a timestamp, **Disabled**, or **Not tested**.
+
+## Health issues
+
+`health_issue` is sent once when an integration starts failing. It is not repeated while the problem lasts, and can fire again only after the integration has recovered.
+
+| Integration | What raises it |
+|---|---|
+| Indexer, download client | Its tracked health turns unhealthy |
+| Media server | The connection test that runs before each statistics sync fails |
+| Subtitle provider | Three requests in a row fail; a daily quota being used up does not count |
+| Live TV account | An EPG sync fails; cancelling one does not count |
+
+Disabled media servers are ignored. Usenet servers and notification connections do not raise this event. To see the state of every integration at once, open [Settings → Monitoring → Integrations](/integrations#all-integrations-on-one-page).
 
 ## Low disk space
 
@@ -129,6 +153,8 @@ If an `Authorization` header is configured, it is sent verbatim, so `Bearer <tok
 **Pushover** - create an application at pushover.net/apps for the token, and use your own user key. Priority is silent, quiet, normal, or high; Pushover's emergency level, which repeats until acknowledged, is not offered.
 
 **Gotify** - server URL plus an application token. Priority is Gotify's integer scale.
+
+**Notifly** - for channels Cinephage has no provider for (SMS, Slack, a phone app). Each notification triggers one Notifly workflow, and the workflow decides which channels deliver it. Enter an API key from your Notifly account, the ID of the workflow to run, and the ID of the subscriber who receives it. Cinephage sends one `POST` to `https://api.notifly.io/v1/events/trigger` carrying the event, title, body, link, poster URL and fields; nothing else is sent. Notifly can answer `201` even when the workflow did not run, so a delivery only counts as successful when the answer says the run was processed. A wrong key or workflow ID therefore shows up in **Send test** and in the delivery log. The generic webhook cannot stand in for this provider: Notifly expects the workflow and recipient inside the request body, and the webhook body has a fixed shape.
 
 ## Test behaviour
 

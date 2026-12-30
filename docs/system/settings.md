@@ -8,7 +8,7 @@ description: The full Cinephage settings tree, group by group, with the toggles 
 Settings is a single area with six top-level entries in the sidebar. Five of them have their own tab
 strip; **Users** is a single page of sections. Opening `/settings` lands on **Library & Storage →
 Libraries**; the group URLs redirect to their first tab (`/settings/system` goes to General,
-`/settings/integrations` to Indexers, `/settings/monitoring` to Storage Maintenance).
+`/settings/integrations` to Indexers, `/settings/monitoring` to Storage Status).
 
 | Group | What it configures | First tab |
 |---|---|---|
@@ -17,7 +17,7 @@ Libraries**; the group URLs redirect to their first tab (`/settings/system` goes
 | Users | Accounts, Plex sign-in, single sign-on, media-server user import | Accounts (single page) |
 | System | API keys, public URL, mail, metadata providers, captcha, backups, the Cinephage gateway, requests | General |
 | Blocklist | Blocked releases, media, keywords and file extensions | Blocked Releases |
-| Monitoring | Storage status, tasks, logs, failure reports, bug reports | Storage Maintenance |
+| Monitoring | Storage status, integration health, tasks, logs, failure reports, bug reports | Storage Status |
 
 Every page in this area is admin-only. Most pages have an explicit Save button (Requests, Captcha,
 Naming, File Management); single-setting controls such as the sidecar toggles, backup settings and
@@ -67,15 +67,18 @@ lets you leave out any optional row and can be turned off at any time. See
 
 ### Metadata Providers
 
-The page has three sections. TMDB and TheTVDB each show **Configured** or **Not Configured**:
+The page has five sections. TMDB, TheTVDB, OMDb and Trakt each show **Configured** or **Not Configured**:
 
 | Provider | Required | What it supplies |
 |---|---|---|
 | TMDB | Yes | Titles, artwork, ratings, cast, release dates, discovery catalogue |
-| TheTVDB | Optional | Broadcast air time, which TMDB has no field for; without it episodes have a date but no time in the calendar |
+| TheTVDB | Optional | Broadcast air time, which TMDB has no field for (without it episodes have a date but no time in the calendar), and the TVDB episode numbering |
+| OMDb | Optional | IMDb episode numbering, for series set to the IMDb ordering |
+| Trakt | Optional | Public Trakt lists for [smart lists](/libraries/smart-lists), and users' own Trakt [watchlists](/libraries/requests#watchlists) |
 
-Both are stored as API keys and can be replaced by typing a new key over the old one. TMDB uses a v3
-key; TheTVDB uses a v4 key. Third is **Anime Metadata Enrichment**, a toggle (on by default) that lets
+The first three are stored as API keys and can be replaced by typing a new key over the old one. TMDB uses a
+v3 key; TheTVDB uses a v4 key; OMDb uses a key from omdbapi.com. Trakt takes the client ID and secret of an
+application you create there; the page shows the redirect address to give it. Fifth is **Anime Metadata Enrichment**, a toggle (on by default) that lets
 AniList and MyAnimeList (via Jikan) add alternate titles and an adult classification to anime titles;
 it needs no account or API key.
 
@@ -134,9 +137,17 @@ Server-wide policy for the request queue.
 | Music quota (limit, window) | unlimited | Album requests |
 | Pending request expiry (days) | 30 | Pending requests are declined automatically when they age out; `0` disables expiry |
 | Re-request cooldown after a decline (days) | 7 | `0` allows immediate re-requesting |
+| Selectable quality profiles | none | Video profiles requesters may pick; with none ticked, requests use the library or default profile. See [Requests](/libraries/requests#choosing-a-quality-profile) |
+| Selectable resolutions | none | Resolutions requesters may limit a movie or series to; with none ticked, the quality profile decides. See [Requests](/libraries/requests#choosing-a-resolution) |
+| Highest resolution | no ceiling | Nothing above it is downloaded for a user's request, whatever the quality profile allows. See [Requests](/libraries/requests#setting-a-highest-resolution) |
 
 Quotas set here are defaults for new users; an individual account can override or reset them on its
 user page.
+
+### Radarr / Sonarr
+
+Takes over the folders, quality profiles, download clients and titles of a running Radarr or Sonarr. See
+[Migration](/system/migration#3-import-from-radarr-and-sonarr).
 
 ## Settings → Library & Storage
 
@@ -145,6 +156,7 @@ user page.
 | Libraries | One library per media kind, each attaching root folders; plus global **Scan Settings** |
 | Root Folders | The disk locations libraries read and write, their read-only flag and per-folder options |
 | File Management | Transfer mode, import grace period, minimum free space, folder cleanup, recycle bin, extra files, sidecars, permissions |
+| Cleanup | [Rules](/libraries/cleanup) that delete what was watched, or what nobody plays. None by default |
 | Naming | Folder and file formats per media type, setup presets, rename plan review |
 | Quality Settings | Quality profiles, custom formats, delay profiles |
 | Media Languages | Language profiles and their audio/subtitle requirements, metadata localization, and subtitle handling |
@@ -207,11 +219,22 @@ in Blocked Releases.
 
 | Tab | Shows |
 |---|---|
-| Storage Maintenance | Library health, folder health, storage breakdown, scan history |
+| Storage Status | Capacity per filesystem, resolution and HDR breakdown, insights, with drill-downs into folders, libraries and a Media Explorer that filters titles by technical details |
+| Integrations | Health of every integration in one list, with last check, last error and a test button; see [Integrations](/integrations#all-integrations-on-one-page) |
 | Tasks | Every scheduled and maintenance task, with interval, last run, next run and history |
 | Logs | Live log stream with domain and level filters, retention settings |
 | Reports | Import failures, unmatched imports, rejected releases and renaming failures, with reasons |
 | Report a Bug | Diagnostics bundle for a GitHub issue |
+
+Insights are refreshed shortly after startup and after library scans and media server syncs. Two of them
+point at work you can act on from elsewhere in the app:
+
+- **Missing subtitles** - movies and episodes with a file that lack a subtitle their language profile
+  requires. Unmonitored items are included. Media under a root folder that cannot be reached is
+  skipped, so an unmounted drive does not report the whole library.
+- **Files not matching the naming format** - files whose folder or file name differs from what the
+  saved naming settings would produce. Nothing is renamed on its own; use
+  [Review Rename Plan](/quality/naming#renaming-files-already-on-disk).
 
 The **Tasks** and **Logs** pages are described in [Tasks and logs](/system/tasks-and-logs); **Reports**
 and **Report a Bug** in [Troubleshooting](/system/troubleshooting).

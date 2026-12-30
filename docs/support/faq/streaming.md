@@ -108,11 +108,11 @@ Deleting a category offers to move its channels to uncategorised rather than del
 
 ## Can Cinephage record Live TV?
 
-No. There is no recorder and no DVR queue in the app: channels are relayed, not captured.
+Yes. Set a folder under **Live TV → Recordings**, then select **Record** or **Record every airing** on a programme in the guide. See [Recordings](/live-tv/recordings).
 
-Plex's own DVR can record, because it sees the emulated tuner and its guide - the recording is Plex's, stored wherever Plex puts it, and Cinephage is not involved after the tuner hands over the stream. Jellyfin and Emby users get the M3U and guide, with the same arrangement.
+Plex, Jellyfin and Emby can record too, because they see the tuner or the playlist and its guide. Those recordings are theirs, and Cinephage is not involved after it hands over the stream. Both use a stream of your account, so avoid recording the same programme twice.
 
-If you need recordings inside Cinephage's library, the practical route is to record elsewhere and import the result as a normal file.
+Recordings are files in a folder of their own, not library items. To have one in the library, move it into a root folder and match it like any other file.
 
 ## Why does a channel fail to play while others work?
 

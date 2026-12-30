@@ -46,9 +46,9 @@ Survivors are sorted by priority, lowest number first, so a fast, trusted indexe
 
 Each indexer call is wrapped in four limits:
 
-1. **Rate limit** - `HostRateLimiter.checkAndRecord()` consults the indexer's own limiter, or the per-indexer `rate_limit_per_minute` override. If the wait is longer than the per-indexer timeout, the indexer is skipped rather than queued.
+1. **Rate limit** - `HostRateLimiter.checkRateLimits()` consults the indexer's own limiter, or the per-indexer `rate_limit_per_minute` override. If the wait is longer than the per-indexer timeout, the indexer is skipped rather than queued. Nothing is counted at this point: every request that the search goes on to make books its own slot with `waitForRequestSlot()`, under the limit of the indexer and that of its host.
 2. **Host concurrency** - `HostConcurrencyLimiter.acquire()` caps in-flight requests per host, so twenty Prowlarr-backed indexers sharing one instance do not open twenty sockets at once.
-3. **Timeout** - `Promise.race()` against a timer. The default is `INDEXER_SEARCH_TIMEOUT_MS`, or 30 seconds; the interactive endpoint passes 45 seconds because a person is waiting and proxied indexers add latency.
+3. **Timeout** - `Promise.race()` against a timer. The default is `INDEXER_SEARCH_TIMEOUT_MS`, or 30 seconds; the interactive endpoint passes 45 seconds because a person is waiting and proxied indexers add latency. A search is made of many requests, so what the finished ones found by then is kept; only a search that found nothing in time comes back with an error.
 4. **Abort** - when the timeout wins, an `AbortController` cancels the in-flight request and closes any headless browser it started, so the host slot is not held by a zombie.
 
 Timeouts and aborts are not recorded as indexer failures. Real errors are, and repeated failures push the indexer into backoff. A response that says the API quota is exhausted disables the indexer until the quota is expected to reset, since that is an authoritative answer rather than a transient fault.

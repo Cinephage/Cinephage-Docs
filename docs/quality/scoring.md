@@ -122,6 +122,22 @@ score:
 
 A forced or manual grab skips this comparison and is accepted against the existing file.
 
+### Files whose name identifies no release
+
+A file found by a library scan often has a clean name such as `The Mummy (1999).mkv`, with no source
+and no release group. It would score close to nothing, and almost any release would look like an
+upgrade. For such a file steps 4 and 5 are replaced by one rule: only a **higher resolution** than the
+file's known resolution is an upgrade. If the resolution is unknown too, the file is left alone.
+
+A refused candidate shows "Existing file name does not identify a release - only a higher resolution
+counts as an upgrade". Streaming `.strm` files keep their own rules.
+
+When only the release group is missing, as in `Movie (2020) Bluray-1080p.mkv`, scores are compared as
+usual, but the candidate gets no points for its own group: the file may well come from the same one. A
+better resolution, source or audio still counts.
+
+### Equal scores and missing data
+
 Note the strict comparison. With Minimum Improvement at 0, a candidate that scores exactly the same
 as the existing file is not an upgrade. That is what prevents a library from churning between
 equally-scored releases.

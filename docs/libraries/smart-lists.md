@@ -51,7 +51,7 @@ Quick presets fill the common cases in one click; **Clear Preset** removes the p
 | Custom URL | A JSON endpoint returning movie/TV entries, with optional custom headers |
 | TMDB list | A public TMDB list id, slug or URL |
 | IMDb list | An IMDb list id such as `ls060044601`, or the list URL |
-| Trakt list | Trakt list id and username |
+| Trakt list | The address of a public Trakt list. Needs a Trakt client ID under **Settings → System → Metadata Providers** |
 | Steven Lu | A curated preset list |
 | CSV import | A Letterboxd or IMDb export; titles are matched to TMDB on upload |
 | Playlist (music) | A Spotify, Deezer, Apple Music or Tidal playlist URL |

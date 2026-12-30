@@ -64,10 +64,14 @@ root. Default off. It has no effect in Copy or Symlink mode, because the source 
 covers upgrade replacements, redundant-file cleanup when you change a movie's desired qualities, and
 files you delete from the library UI.
 
-:::note
-The recycle bin is a safety net, not a retention policy. Nothing cleans `.trash` on a schedule, and
-the files still occupy space. Empty it yourself once you are confident in a change.
-:::
+**Delete after (days)** - default 0, which keeps the files until you empty the bin. With a number of
+days, a daily task deletes what has been in the bin for longer. A file is dated by the moment it
+entered the bin, not by its own modification time.
+
+The section shows how many files the bin holds and how much room they take, and **Empty now** deletes
+them all for good.
+
+To delete titles after they were watched, see [Library cleanup](/libraries/cleanup).
 
 ## Sidecar files
 

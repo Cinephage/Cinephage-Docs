@@ -71,6 +71,12 @@ Two things follow from that shape:
 - The ladder is ordered, so a profile can prefer hi-res and still take a 320 kbps MP3 when nothing better exists - but only if fallback is enabled.
 - The streaming tier is matched by protocol, not by a codec in the name. A profile without a streaming tier refuses streaming releases outright, which is the intended way to keep the library file-only.
 
+### Replacing albums you already have
+
+**Replace albums you already have** on a music profile names the tier to upgrade to. It is **Never** by default.
+
+With a tier chosen, the upgrade search looks for a better release of monitored albums whose files are below it. Only releases above what the files are worth are grabbed, and on import a track is replaced only when the new file is better. The download is copied, so it keeps seeding. Replaced files go to the recycle bin when it is on.
+
 ## How a music grab differs from a movie grab
 
 The two pipelines share the download client layer and the queue. They do not share the selection logic, and the differences are the useful part:

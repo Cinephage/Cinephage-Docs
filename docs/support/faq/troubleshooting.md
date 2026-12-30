@@ -86,6 +86,8 @@ docker compose exec cinephage node scripts/reset-admin-password.js --list-admins
 docker compose exec cinephage node scripts/reset-admin-password.js --username admin --password-stdin
 ```
 
+The script also turns [two-factor sign-in](/system/users-and-auth#two-factor-sign-in) off for that admin, in case the phone is what was lost.
+
 Otherwise restore a database backup from before the lockout, or start a fresh `/config` and re-add the library.
 
 ## Can I use PostgreSQL instead of SQLite?
