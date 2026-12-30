@@ -35,7 +35,7 @@ Libraries are how the same instance can keep a 4K movie library and a 1080p one,
 
 ## Indexer
 
-An indexer is a row in `indexers` plus a YAML definition. The row holds what is yours: the name, the base URL, priority, enable toggles for automatic and interactive search, credentials (encrypted at rest), and an optional per-indexer rate limit. The definition holds what the site is: how to build a search request, which categories it exposes, how to parse its response.
+An indexer is a row in `indexers` plus a YAML definition. The row holds what is yours: the name, the base URL, priority, enable toggles for automatic and interactive search, credentials (encrypted at rest), and optional per-indexer rate and daily limits. The definition holds what the site is: how to build a search request, which categories it exposes, how to parse its response.
 
 Nothing in the search path is hard-coded per site. `src/lib/server/indexers/IndexerManager.ts` loads definitions from `data/indexers/definitions` (override with `INDEXER_DEFINITIONS_PATH`) and instantiates them. Prowlarr and Jackett can also be attached as sources, and their indexers are mirrored into the same table with `upstream_enabled` and `orphaned` tracking.
 
