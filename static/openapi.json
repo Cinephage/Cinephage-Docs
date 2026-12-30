@@ -3480,6 +3480,10 @@
                     "default": true,
                     "type": "boolean"
                   },
+                  "enableReleaseFeed": {
+                    "default": true,
+                    "type": "boolean"
+                  },
                   "minimumSeeders": {
                     "default": 1,
                     "type": "integer",
@@ -3754,6 +3758,10 @@
                     "type": "boolean"
                   },
                   "enableInteractiveSearch": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "enableReleaseFeed": {
                     "default": true,
                     "type": "boolean"
                   },

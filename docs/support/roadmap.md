@@ -21,22 +21,16 @@ every release's notes.
 ## Pull requests in flight
 
 {/* sync:open-prs:start */}
-_As of 30 December 2026 there are 4 open pull requests (automated dependency updates excluded)._
-
-- [#1114](https://github.com/Cinephage/Cinephage/pull/1114) - fix(activity): delete only the chosen outcome of a release from the history - @davesh121
-- [#1113](https://github.com/Cinephage/Cinephage/pull/1113) - feat(downloads): close failed downloads once another release was imported - @davesh121
-- [#1111](https://github.com/Cinephage/Cinephage/pull/1111) - perf(ui): make scrolling through posters smooth - @davesh121
-- [#1109](https://github.com/Cinephage/Cinephage/pull/1109) - feat(indexers): choose per indexer whether the release feed asks it - @davesh121
+_As of 30 December 2026 there are 0 open pull requests (automated dependency updates excluded). Nothing is open._
 {/* sync:open-prs:end */}
 
 ## Open issues
 
 {/* sync:open-issues:start */}
-_As of 30 December 2026 the tracker had 6 open issues (pull requests and automated dependency updates excluded)._
+_As of 30 December 2026 the tracker had 5 open issues (pull requests and automated dependency updates excluded)._
 
 | Issue | Area | Type | Priority | Status | Subject |
 |---|---|---|---|---|---|
-| [#1087](https://github.com/Cinephage/Cinephage/issues/1087) | - | Docs | - | - | [Docs]: Migration and roadmap pages are outdated since the Radarr/Sonarr import |
 | [#1085](https://github.com/Cinephage/Cinephage/issues/1085) | - | Docs | - | - | Document and test which Seerr flows the compat layer supports |
 | [#1084](https://github.com/Cinephage/Cinephage/issues/1084) | - | Enhancement | - | Pending | Import naming, delay profiles and blocklist from Radarr/Sonarr |
 | [#1082](https://github.com/Cinephage/Cinephage/issues/1082) | - | Enhancement | - | Pending | Expose a Prowlarr-compatible search API |
