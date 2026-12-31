@@ -8,7 +8,7 @@ description: What changed in each recent Cinephage release, which docker tags ex
 Cinephage is released from `main` and published to the GitHub Container Registry.
 
 {/* sync:latest-release:start */}
-The latest stable release is **v0.19.0**, published 25 December 2026.
+The latest stable release is **v0.20.0**, published 31 December 2026.
 {/* sync:latest-release:end */}
 
 Release notes for every version are on the
@@ -20,6 +20,7 @@ lines and explains the tags.
 {/* sync:recent-releases:start */}
 | Version | Date | Summary |
 |---|---|---|
+| v0.20.0 | 2026-12-31 | 93 features, 234 bug fixes, 3 performance improvements. |
 | v0.19.0 | 2026-12-25 | 213 features, 360 bug fixes, 20 performance improvements. |
 | v0.18.5 | 2026-12-21 | Align Renovate config on main with dev (#807). |
 | v0.18.4 | 2026-12-05 | Deps: lift minimatch and cross-spawn past their advisories. |
@@ -28,7 +29,6 @@ lines and explains the tags.
 | v0.18.1 | 2026-11-03 | 2 features. |
 | v0.18.0 | 2026-11-02 | 140 features, 267 bug fixes, 5 performance improvements, 2 reverts, 1 breaking change. |
 | v0.17.0 | 2026-09-10 | 39 features, 114 bug fixes, 4 performance improvements. |
-| v0.16.0 | 2026-08-08 | Unraid: add ca_profile.xml at repo root for CA submission. |
 {/* sync:recent-releases:end */}
 
 The 0.18.x releases after 0.18.0 were kept small: 0.18.1 added an admin password-reset script to the
@@ -47,8 +47,8 @@ per-architecture tags (`<tag>-amd64`, `<tag>-arm64`) behind the multi-arch manif
 | Tag | Points at | Moves |
 |---|---|---|
 | `latest` | The newest stable release | On every stable release |
-| `0.19.0` | That exact release | Never |
-| `0.19`, `0` | The newest release in that line (0.19.x, 0.x) | On every stable release in that line |
+| `0.20.0` | That exact release | Never |
+| `0.20`, `0` | The newest release in that line (0.20.x, 0.x) | On every stable release in that line |
 | `dev` | The tip of the `dev` branch | On every push to `dev` |
 | `dev-YYYYMMDD-RUN` | One specific `dev` build | Never |
 
@@ -68,7 +68,7 @@ services:
 To pin, set the tag in `.env` next to the compose file:
 
 ```bash
-IMAGE_TAG=0.19.0
+IMAGE_TAG=0.20.0
 ```
 
 Then pull and recreate:
@@ -78,7 +78,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Pinning to a full version (`0.19.0`) means the container never changes until you change `IMAGE_TAG`.
+Pinning to a full version (`0.20.0`) means the container never changes until you change `IMAGE_TAG`.
 Pinning to `0.18` gets you patch releases - including security fixes - without a minor-version jump.
 
 Database migrations run lazily, on the first HTTP request after the container starts rather than at

@@ -60,7 +60,7 @@ image: ghcr.io/cinephage/cinephage:${IMAGE_TAG:-latest}
 So either set it in `.env`:
 
 ```ini
-IMAGE_TAG=0.19.0
+IMAGE_TAG=0.20.0
 ```
 
 or edit the line. Available tags:
@@ -131,7 +131,7 @@ steps - old image, old data:
 2. Pin the previous version and start:
 
    ```ini
-   IMAGE_TAG=0.19.0
+   IMAGE_TAG=0.20.0
    ```
 
    ```bash

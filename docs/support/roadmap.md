@@ -12,7 +12,7 @@ refreshed from GitHub by `scripts/sync-docs.mjs` on every docs sync.
 ## Release line
 
 {/* sync:latest-release:start */}
-The latest stable release is **v0.19.0**, published 25 December 2026.
+The latest stable release is **v0.20.0**, published 31 December 2026.
 {/* sync:latest-release:end */}
 
 [Releases](/support/releases) explains the docker tags and [Changelog](/support/changelog) lists
@@ -21,13 +21,13 @@ every release's notes.
 ## Pull requests in flight
 
 {/* sync:open-prs:start */}
-_As of 30 December 2026 there are 0 open pull requests (automated dependency updates excluded). Nothing is open._
+_As of 31 December 2026 there are 0 open pull requests (automated dependency updates excluded). Nothing is open._
 {/* sync:open-prs:end */}
 
 ## Open issues
 
 {/* sync:open-issues:start */}
-_As of 30 December 2026 the tracker had 5 open issues (pull requests and automated dependency updates excluded)._
+_As of 31 December 2026 the tracker had 5 open issues (pull requests and automated dependency updates excluded)._
 
 | Issue | Area | Type | Priority | Status | Subject |
 |---|---|---|---|---|---|

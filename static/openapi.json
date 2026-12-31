@@ -39,6 +39,9 @@
       "name": "dashboard"
     },
     {
+      "name": "devices"
+    },
+    {
       "name": "discover"
     },
     {
@@ -186,6 +189,9 @@
       "name": "playback"
     },
     {
+      "name": "playbacks"
+    },
+    {
       "name": "problem-reports"
     },
     {
@@ -303,6 +309,9 @@
       "name": "storage"
     },
     {
+      "name": "stream"
+    },
+    {
       "name": "streaming"
     },
     {
@@ -313,6 +322,9 @@
     },
     {
       "name": "tasks"
+    },
+    {
+      "name": "time"
     },
     {
       "name": "tmdb"
@@ -2148,6 +2160,137 @@
         "responses": {
           "200": {
             "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/devices": {
+      "get": {
+        "tags": [
+          "devices"
+        ],
+        "summary": "GET /api/devices",
+        "operationId": "get__api_devices",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/devices/{id}": {
+      "delete": {
+        "tags": [
+          "devices"
+        ],
+        "summary": "DELETE /api/devices/{id}",
+        "operationId": "delete__api_devices_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      },
+      "patch": {
+        "tags": [
+          "devices"
+        ],
+        "summary": "PATCH /api/devices/{id}",
+        "operationId": "patch__api_devices_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad request - validation failed"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/devices/{id}/sign-out": {
+      "post": {
+        "tags": [
+          "devices"
+        ],
+        "summary": "POST /api/devices/{id}/sign-out",
+        "operationId": "post__api_devices_id_sign_out",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not found"
           }
         },
         "security": [
@@ -19077,6 +19220,196 @@
         "x-cinephage-arr-compat": false
       }
     },
+    "/api/playbacks": {
+      "get": {
+        "tags": [
+          "playbacks"
+        ],
+        "summary": "GET /api/playbacks",
+        "operationId": "get__api_playbacks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      },
+      "post": {
+        "tags": [
+          "playbacks"
+        ],
+        "summary": "POST /api/playbacks",
+        "operationId": "post__api_playbacks",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad request - validation failed"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playbacks/{id}": {
+      "get": {
+        "tags": [
+          "playbacks"
+        ],
+        "summary": "GET /api/playbacks/{id}",
+        "operationId": "get__api_playbacks_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playbacks/{id}/intents": {
+      "post": {
+        "tags": [
+          "playbacks"
+        ],
+        "summary": "POST /api/playbacks/{id}/intents",
+        "operationId": "post__api_playbacks_id_intents",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad request - validation failed"
+          },
+          "404": {
+            "description": "Not found"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playbacks/{id}/renderer": {
+      "post": {
+        "tags": [
+          "playbacks"
+        ],
+        "summary": "POST /api/playbacks/{id}/renderer",
+        "operationId": "post__api_playbacks_id_renderer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad request - validation failed"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/playbacks/users": {
+      "get": {
+        "tags": [
+          "playbacks"
+        ],
+        "summary": "GET /api/playbacks/users",
+        "operationId": "get__api_playbacks_users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
     "/api/problem-reports": {
       "get": {
         "tags": [
@@ -32258,6 +32591,31 @@
         "x-cinephage-arr-compat": false
       }
     },
+    "/api/stream": {
+      "get": {
+        "tags": [
+          "stream"
+        ],
+        "summary": "GET /api/stream",
+        "operationId": "get__api_stream",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
     "/api/streaming/library/episode/{fileId}": {
       "get": {
         "tags": [
@@ -36462,6 +36820,31 @@
         "x-cinephage-arr-compat": false
       }
     },
+    "/api/time": {
+      "get": {
+        "tags": [
+          "time"
+        ],
+        "summary": "GET /api/time",
+        "operationId": "get__api_time",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      }
+    },
     "/api/tmdb/{path}": {
       "get": {
         "tags": [
@@ -37926,60 +38309,6 @@
           },
           "404": {
             "description": "Not found"
-          }
-        },
-        "security": [
-          {
-            "apiKey": []
-          },
-          {
-            "session": []
-          }
-        ],
-        "x-cinephage-admin": false,
-        "x-cinephage-arr-compat": false
-      }
-    },
-    "/api/user/sessions": {
-      "delete": {
-        "tags": [
-          "user"
-        ],
-        "summary": "DELETE /api/user/sessions",
-        "operationId": "delete__api_user_sessions",
-        "parameters": [],
-        "responses": {
-          "400": {
-            "description": "Bad request - validation failed"
-          },
-          "401": {
-            "description": "Not authenticated"
-          },
-          "404": {
-            "description": "Not found"
-          }
-        },
-        "security": [
-          {
-            "apiKey": []
-          },
-          {
-            "session": []
-          }
-        ],
-        "x-cinephage-admin": false,
-        "x-cinephage-arr-compat": false
-      },
-      "get": {
-        "tags": [
-          "user"
-        ],
-        "summary": "GET /api/user/sessions",
-        "operationId": "get__api_user_sessions",
-        "parameters": [],
-        "responses": {
-          "401": {
-            "description": "Not authenticated"
           }
         },
         "security": [
