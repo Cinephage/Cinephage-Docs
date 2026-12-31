@@ -63,7 +63,7 @@ Node.js 22.17+, and a media directory.
 
 ## If you already run the old stack
 
-**Settings → System → Radarr / Sonarr** reads a running Radarr or Sonarr and takes over its folders,
+**System → Maintenance → Imports** reads a running Radarr or Sonarr and takes over its folders,
 quality profiles, download clients and titles. What it does not cover can be re-established:
 
 - Existing media files are catalogued by pointing a root folder at the library and running a scan. See
@@ -79,7 +79,7 @@ quality profiles, download clients and titles. What it does not cover can be re-
 
 | Data | Location | Backed up with |
 |---|---|---|
-| Database, settings, users, sessions | `DATA_DIR/cinephage.db` (`/config/data` in Docker) | The `/config` volume, or **Settings → System → Backup & Restore** |
+| Database, settings, users, sessions | `DATA_DIR/cinephage.db` (`/config/data` in Docker) | The `/config` volume, or **System → Maintenance → Backup & Restore** |
 | Pre-update and scheduled backups | `DATA_DIR/backups/` | Same volume |
 | Indexer definitions and list presets | `DATA_DIR/indexers`, `DATA_DIR/external-lists` | Same volume; the bundled set is re-copied on every boot, custom files are not |
 | Media | Your root folders | Your own media backups |

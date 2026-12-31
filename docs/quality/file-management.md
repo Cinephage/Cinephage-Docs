@@ -8,7 +8,7 @@ description: Import mode, permissions, sidecar files, free space, folder cleanup
 Naming decides what a file is called. File management decides how the bytes get there and what
 happens to what was there before.
 
-**Settings → Library & Storage → File Management**. The settings on this page apply to both
+**Settings → Library → File Management**. The settings on this page apply to both
 automatic imports from download clients and manual imports.
 
 ## Import method
@@ -134,7 +134,7 @@ large libraries can take a while.
 
 ## Root folder settings that interact with this page
 
-Manage these on **Settings → Library & Storage → Root Folders**:
+Manage these on **Settings → Library → Libraries → Root Folders**:
 
 - **Read only** marks a folder as catalog-only: media can be scanned and matched there, but nothing is
   imported into it. Useful for virtual mounts.

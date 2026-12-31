@@ -9,7 +9,7 @@ Naming decides what an imported file is called and where it sits under its root 
 every import - automatic or manual - and it can be re-run over the existing library when you change
 your mind.
 
-Everything on this page lives under **Settings → Library & Storage → Naming**.
+Everything on this page lives under **Settings → Library → Naming**.
 
 ## The schemes
 

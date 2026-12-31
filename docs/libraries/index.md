@@ -34,7 +34,7 @@ All four end in the same place: a library row, a root folder, a quality profile,
 
 ## Libraries and root folders
 
-A library is a container; a root folder is a path. Libraries are created under **Settings → Library & Storage → Libraries**, where you also attach the root folders the library may write to. One root folder can belong to only one library at a time, and Cinephage refuses to add a title when no writable root folder exists for its media type.
+A library is a container; a root folder is a path. Libraries are created under **Settings → Library → Libraries**, where you also attach the root folders the library may write to. One root folder can belong to only one library at a time, and Cinephage refuses to add a title when no writable root folder exists for its media type.
 
 Each media kind has one default library. You can create additional libraries for the same kind when you want a separate shelf - an anime library beside a standard one, for example - and the movie and TV list pages then expose a **Library** filter. That filter only appears when a sub-library exists.
 
@@ -63,7 +63,7 @@ The counters are the same data the tasks use. A series with `12/24` episodes is 
 
 ## Where to start
 
-1. Create the library and attach a root folder: **Settings → Library & Storage → Libraries**.
+1. Create the library and attach a root folder: **Settings → Library → Libraries**.
 2. Add one title from [Discover](/libraries/discover) and watch it move through [Activity](/libraries/activity).
 3. Set up an indexer and a download client if you have not already: [Indexers](/integrations/indexers) and [Download clients](/integrations/download-clients).
 4. Bring in what you already have: [Import an existing library](/libraries/import-existing).
@@ -71,7 +71,7 @@ The counters are the same data the tasks use. A series with `12/24` episodes is 
 
 ## Naming and paths
 
-Where a file lands is decided by the naming settings, not by the add dialog. The root folder is the base; the movie folder, season folder and filename come from the tokens configured under **Settings → Library & Storage → Naming**. Import, rename and scan all use the same service, so a file imported today and a file renamed next year end up in the same shape.
+Where a file lands is decided by the naming settings, not by the add dialog. The root folder is the base; the movie folder, season folder and filename come from the tokens configured under **Settings → Library → Naming**. Import, rename and scan all use the same service, so a file imported today and a file renamed next year end up in the same shape.
 
 ## Monitoring is the switch
 
@@ -86,7 +86,7 @@ Monitoring is what the background tasks read:
 | Cutoff Unmet Search | Upgrades for items with a file whose profile still allows upgrades |
 | New Episode Check | Recently aired episodes of monitored series |
 
-All four run from **Settings → Monitoring → Tasks**, and each can be disabled there. The calendar reads the same flags, which is why an unmonitored series produces no episodes on it - see [Calendar](/libraries/calendar).
+All four run from **System → Maintenance → Tasks**, and each can be disabled there. The calendar reads the same flags, which is why an unmonitored series produces no episodes on it - see [Calendar](/libraries/calendar).
 
 The profile's **Upgrade until score** is a target shown in a file's score panel; it no longer stops upgrades. **Allow Upgrades** on the profile is the switch that decides whether a file is ever replaced - see [Movies](/libraries/movies#cutoff-and-upgrading).
 
@@ -98,7 +98,7 @@ The profile's **Upgrade until score** is a target shown in a file's score panel;
 
 ## Quality profiles per kind
 
-Video profiles grade movies and episodes with custom formats and a score. Music profiles use an ordered audio ladder instead, because "2160p HDR10" has no meaning for a FLAC file. Both live under **Settings → Library & Storage → Quality Settings**, and a profile is assigned per item, per library, or left to the default.
+Video profiles grade movies and episodes with custom formats and a score. Music profiles use an ordered audio ladder instead, because "2160p HDR10" has no meaning for a FLAC file. Both live under **Settings → Quality & filtering → Quality Settings**, and a profile is assigned per item, per library, or left to the default.
 
 Profiles decide three things that matter day to day: whether a release is accepted at all, whether a better release is worth grabbing, and whether upgrades are allowed at all. Those rules are covered in [Quality profiles](/quality/quality-profiles) and [Scoring](/quality/scoring).
 

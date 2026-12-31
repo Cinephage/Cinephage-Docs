@@ -51,7 +51,7 @@ Quick presets fill the common cases in one click; **Clear Preset** removes the p
 | Custom URL | A JSON endpoint returning movie/TV entries, with optional custom headers |
 | TMDB list | A public TMDB list id, slug or URL |
 | IMDb list | An IMDb list id such as `ls060044601`, or the list URL |
-| Trakt list | The address of a public Trakt list. Needs a Trakt client ID under **Settings → System → Metadata Providers** |
+| Trakt list | The address of a public Trakt list. Needs a Trakt client ID under **Settings → Connections → Metadata Providers** |
 | Steven Lu | A curated preset list |
 | CSV import | A Letterboxd or IMDb export; titles are matched to TMDB on upload |
 | Playlist (music) | A Spotify, Deezer, Apple Music or Tidal playlist URL |
@@ -85,7 +85,7 @@ Only items that survive the library-awareness filter are added, so **Exclude ite
 
 ## Refresh, and what "refresh" costs
 
-Lists refresh on the interval you choose: every hour, every 6 or 12 hours, daily, every 2 days, or weekly. The **Smart List Refresh** task in **Settings → Monitoring → Tasks** walks the lists whose next refresh is due; disabling that task freezes every list.
+Lists refresh on the interval you choose: every hour, every 6 or 12 hours, daily, every 2 days, or weekly. The **Smart List Refresh** task in **System → Maintenance → Tasks** walks the lists whose next refresh is due; disabling that task freezes every list.
 
 Each refresh writes a status: `success`, `partial`, `failed` or `running`, plus an error when there is one.
 

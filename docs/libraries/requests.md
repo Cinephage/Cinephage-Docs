@@ -79,7 +79,7 @@ Admins can act on many requests at once: select rows, then approve or decline in
 
 ## Choosing a quality profile
 
-By default a request lands on the library's quality profile, or the default one. An admin can let requesters pick instead: under **Settings → System → Requests**, tick the video profiles in **Selectable quality profiles**.
+By default a request lands on the library's quality profile, or the default one. An admin can let requesters pick instead: under **Settings → Instance → Request policy**, tick the video profiles in **Selectable quality profiles**.
 
 - The request dialog then shows a **Quality profile** select with **Default** plus the allowed profiles, and the picked profile's resolution range and description. With no profile ticked, the select is hidden and nothing changes. Music requests never show it.
 - A non-admin can only send a profile from that list; anything else is refused with `403 profile_not_allowed`. Admins may pick any video profile.
@@ -108,7 +108,7 @@ By default a request lands on the library's quality profile, or the default one.
 
 ### Different limits per user
 
-The page of a user, under **Settings → Users**, has the same three settings: selectable quality profiles, selectable resolutions and highest resolution. Each follows the global one until it is changed there. An own list with nothing ticked offers that user no choice, and **No ceiling** lifts the global ceiling for them.
+The page of a user, under **Users**, has the same three settings: selectable quality profiles, selectable resolutions and highest resolution. Each follows the global one until it is changed there. An own list with nothing ticked offers that user no choice, and **No ceiling** lifts the global ceiling for them.
 
 ## Watchlists
 
@@ -120,7 +120,40 @@ Users can link their own Trakt or Plex watchlist under **Profile → Watchlists*
 - When a request limit is reached, the other titles wait until there is room.
 - Unlinking keeps the requests already made.
 
-Plex works without any setup. For Trakt, an admin first creates an application on Trakt and enters its client ID and secret under **Settings → System → Metadata Providers**; the page shows the redirect address to use. The client ID alone also lets [smart lists](/libraries/smart-lists) follow public Trakt lists.
+Plex works without any setup. For Trakt, an admin first creates an application on Trakt and enters its client ID and secret under **Settings → Connections → Metadata Providers**; the page shows the redirect address to use. The client ID alone also lets [smart lists](/libraries/smart-lists) follow public Trakt lists.
+
+## Coming from Seerr
+
+An admin can take the request history of Seerr over: who asked for what, when, and what was decided. It creates no accounts, copies no settings, and searches for, downloads and announces nothing.
+
+To keep using Seerr in front of Cinephage instead, see [Migration](/system/migration).
+
+1. Let the people who used Seerr sign in with Plex, or link or import their Plex accounts. They are recognised by the Plex account only: requests of Jellyfin, Emby and local users of Seerr are left out.
+2. Import your [movies and series](/system/migration) first, so that requests find their title.
+3. Create the folder `import/seerr` in the data directory of Cinephage, `/config/data/import/seerr` in the Docker image. It has to be writable for Cinephage.
+4. Stop Seerr, and copy its `db.sqlite3` there, with `db.sqlite3-wal` and `db.sqlite3-shm` if they exist: the latest requests may only be in those.
+5. Under **System → Maintenance → Imports**, enter `db.sqlite3` as **File name** and select **Preview**. It lists what would be added, what is skipped and why, and the people who are not matched. Nothing is written yet.
+6. Select **Import**.
+7. Delete the copies. They hold the tokens and password hashes of your users.
+
+| In Seerr | In Cinephage |
+|---|---|
+| Completed, declined, failed | Fulfilled, declined, failed |
+| Pending or approved, and all files are there | Fulfilled |
+| Pending | Pending. It does not expire |
+| Approved, monitored in the library but without all its files | Approved |
+| Approved, and not in the library or not monitored | Failed: nothing was started. **Retry** adds it and searches |
+
+Some things to know:
+
+- A failed request keeps everyone from requesting the title again, until an admin retries or removes it. A title declined in Seerr within the re-request cooldown stays blocked for the rest of it.
+- Imported requests do not count towards quotas.
+- 4K requests, requests for specials only, and a second open request for the same title are skipped.
+- Titles that are not in the library get their name from TMDB. One that is still shown as a number gets it when you run the import again.
+- Running it again adds only new requests, and does not change those already imported.
+- Only the SQLite database of Seerr can be read, not PostgreSQL.
+
+Seerr also keeps the Plex tokens of its users. Through the API, `POST /api/seerr-import` with `includePlexTokens` links their Plex [watchlists](#watchlists) with these, switched off. Add `keepWatchlistSetting` to switch on those that were on in Seerr.
 
 ## Reporting a problem
 
@@ -183,7 +216,7 @@ To get the news outside Cinephage, each user can add a Discord, Telegram, Pushov
 
 ## Settings reference
 
-The global settings live under **Settings → System → Requests**:
+The global settings live under **Settings → Instance → Request policy**:
 
 | Setting | Default | Notes |
 |---|---|---|
@@ -211,7 +244,7 @@ Requests also never bypass quality rules. A requester cannot ask for a specific 
 
 | Symptom | Cause |
 |---|---|
-| Requester sees "Waiting for destination" | No writable root folder for that media type - add one under **Settings → Library & Storage → Root Folders** |
+| Requester sees "Waiting for destination" | No writable root folder for that media type - add one under **Settings → Library → Libraries → Root Folders** |
 | Request approved but nothing downloads | No indexer match, or the title is below minimum availability |
 | Quota says full with nothing pending | Failed or approved-but-unfulfilled requests still count |
 | Can't re-request a declined title | Cooldown window; wait it out or clear the setting |

@@ -241,7 +241,7 @@ No login, one search path, a JSON response, one nested array to flatten, one fie
 ## Validating a definition
 
 1. Drop the file into the custom definitions directory and restart.
-2. Add the indexer under **Settings → Integrations → Indexers** and run **Test**. A schema failure is reported with the failing key path, e.g. `search.paths.0.path: Required`.
+2. Add the indexer under **Settings → Acquisition → Indexers** and run **Test**. A schema failure is reported with the failing key path, e.g. `search.paths.0.path: Required`.
 3. If the test passes but searches return nothing, check `rows.selector` first: an empty row set looks identical to "no results".
 
 | Symptom | Usual cause |

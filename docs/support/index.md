@@ -51,7 +51,7 @@ Cinephage writes everything you need into its own logs, so a report usually fail
 
 1. Note the version. It is printed at the bottom of the sidebar, and `GET /api/ready` returns it alongside a readiness status; `GET /api/health` reports database health and uptime, and `GET /api/system/status` lists each background service.
 2. Note what you did, in order, and what you expected instead.
-3. Grab the log lines around the failure. The live viewer is under **Settings → Monitoring → Logs**; the same entries are persisted to `<data dir>/logs/app-YYYY-MM-DD.jsonl` as JSON lines.
+3. Grab the log lines around the failure. The live viewer is under **System → Monitoring → Logs**; the same entries are persisted to `<data dir>/logs/app-YYYY-MM-DD.jsonl` as JSON lines.
 4. Sanitize anything you paste. API keys, indexer passkeys, tracker cookies and NNTP credentials all appear in logs when redaction is turned off (`LOG_SENSITIVE=true`), so check before posting.
 
 ## Reading an error page
@@ -62,7 +62,7 @@ That makes the Error ID the most useful thing on the page. Pasting it into a rep
 
 ## Reporting a bug
 
-The **Report a Bug** page under **Settings → Monitoring** assembles a report from the running instance: version and commit, deployment type, operating system, and a log excerpt you scope by area and filter word. You can copy each block into the matching field of the GitHub issue form, or download the full log file and drag it into the issue.
+The **Report a Bug** page under **System → Maintenance** assembles a report from the running instance: version and commit, deployment type, operating system, and a log excerpt you scope by area and filter word. You can copy each block into the matching field of the GitHub issue form, or download the full log file and drag it into the issue.
 
 Use it rather than assembling a report by hand. It fills in the two fields maintainers ask for first - the exact build and the log window - and it prompts for the dropdowns the issue form requires (deployment type and operating system).
 

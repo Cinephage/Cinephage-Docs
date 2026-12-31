@@ -55,7 +55,7 @@ Timestamps are ISO 8601 strings in UTC. Sizes are bytes. Progress is a percentag
 Almost every route needs either a session cookie or an API key. The shortest path is:
 
 1. Sign in to the web UI as an admin.
-2. Open **Settings → System → General**.
+2. Open **Settings → Instance → General**.
 3. Copy the **Main API Key**, or select **Generate API Keys** if none exists yet.
 
 Then send it as `x-api-key` on every request. Full detail, including the difference between the

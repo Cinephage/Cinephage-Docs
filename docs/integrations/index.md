@@ -28,15 +28,15 @@ download client configured`; a download whose paths Cinephage cannot see never i
 
 | Integration | Role | Configured at | Documentation |
 |---|---|---|---|
-| Indexers | Ask trackers and Usenet indexers for releases | Settings → Integrations → Indexers | [Indexers](/integrations/indexers) |
-| Download clients | Fetch the release: torrent, Usenet, debrid, Soulseek | Settings → Integrations → Download Clients | [Download clients](/integrations/download-clients) |
-| Captcha solver | Answer Cloudflare and similar challenges on protected indexers | Settings → System → Captcha Solver | [Captcha solver](/integrations/captcha) |
-| NNTP servers | Connect to a Usenet provider directly, for NZB streaming | Settings → Integrations → NNTP Servers | [Streaming](/integrations/streaming) |
-| Metadata providers | Movie, TV and music metadata | Settings → System → Metadata Providers | [Metadata](/integrations/metadata) |
-| Subtitle providers | Fetch subtitles for imported files | Settings → Integrations → Subtitle Providers | [Subtitles](/integrations/subtitles) |
-| Media servers | Library refresh and playback targets | Settings → Integrations → Media Servers | [Media servers](/integrations/media-servers) |
-| Notifications | Send events to Discord, webhooks, email and others | Settings → Integrations → Notifications | [Notifications](/integrations/notifications) |
-| Streaming | Play from hosted or self-run sources without a download client | Settings → Integrations → Streaming | [Streaming](/integrations/streaming) |
+| Indexers | Ask trackers and Usenet indexers for releases | Settings → Acquisition → Indexers | [Indexers](/integrations/indexers) |
+| Download clients | Fetch the release: torrent, Usenet, debrid, Soulseek | Settings → Acquisition → Download Clients | [Download clients](/integrations/download-clients) |
+| Captcha solver | Answer Cloudflare and similar challenges on protected indexers | Settings → Acquisition → Captcha Solver | [Captcha solver](/integrations/captcha) |
+| NNTP servers | Connect to a Usenet provider directly, for NZB streaming | Settings → Acquisition → NNTP Servers | [Streaming](/integrations/streaming) |
+| Metadata providers | Movie, TV and music metadata | Settings → Connections → Metadata Providers | [Metadata](/integrations/metadata) |
+| Subtitle providers | Fetch subtitles for imported files | Settings → Library → Languages & subtitles → Subtitle Providers | [Subtitles](/integrations/subtitles) |
+| Media servers | Library refresh and playback targets | Settings → Connections → Media Servers | [Media servers](/integrations/media-servers) |
+| Notifications | Send events to Discord, webhooks, email and others | Settings → Connections → Notifications | [Notifications](/integrations/notifications) |
+| Streaming | Play from hosted or self-run sources without a download client | Settings → Library → File Management → Extraction Cache | [Streaming](/integrations/streaming) |
 
 ## The minimum that works
 
@@ -133,7 +133,7 @@ explains it completely.
 
 ### All integrations on one page
 
-**Settings → Monitoring → Integrations** lists every indexer, download client, media server,
+**System → Monitoring → Integration health** lists every indexer, download client, media server,
 notification connection, usenet server, subtitle provider and Live TV account, grouped by type. Each
 row shows a status, the last check, the last success, the failures in a row and the last error, and
 links to that integration's settings page. **Problems only** hides everything that is fine.

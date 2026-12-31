@@ -19,8 +19,7 @@ categories. slskd does not speak BitTorrent or NNTP at all.
 | AllDebrid | `api.alldebrid.com` |
 | Premiumize | `www.premiumize.me` |
 
-A debrid client has no host, port or username to fill in. Add one at **Settings → Integrations →
-Download Clients → Add Download Client**, pick the provider, and paste an **API token** from that
+A debrid client has no host, port or username to fill in. Add one at **Settings → Acquisition → Download Clients → Add Download Client**, pick the provider, and paste an **API token** from that
 provider's account or API settings page. Everything else is Cinephage's problem.
 
 ### How a debrid grab works
@@ -143,7 +142,7 @@ client row - see [Download clients](/integrations/download-clients).
 
 ## Direct NNTP servers
 
-**Settings → Integrations → NNTP Servers** is not a download client, but it looks like one in the
+**Settings → Acquisition → NNTP Servers** is not a download client, but it looks like one in the
 add dialog: it takes a host, port, username, password and connection count (port 563 with SSL by
 default). It exists so Cinephage can read an NZB straight from Usenet for streaming, without a
 downloader in the middle.

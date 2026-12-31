@@ -124,7 +124,7 @@ Import**; see [Import existing files](/libraries/import-existing).
 
 | Symptom | Check first |
 |---|---|
-| Search returns no results | Indexers configured and enabled? The indexer's test button in Settings → Integrations → Indexers. |
+| Search returns no results | Indexers configured and enabled? The indexer's test button in Settings → Acquisition → Indexers. |
 | Results found, nothing grabbed | Quality profile and custom format scores - every release may be rejected. **Activity → Searches** lists the rejections. |
 | Grabbed, never progresses | Download client connection and its category/save path. |
 | Downloaded, never imports | Path mismatch between the client and Cinephage, or a root folder the process cannot write to. |

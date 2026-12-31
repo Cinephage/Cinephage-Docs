@@ -10,7 +10,7 @@ from the symptom.
 
 ## Imports fail
 
-**Settings → Monitoring → Reports** groups import failures into four tabs - Import Failures, Unmatched
+**System → Monitoring → Reports** groups import failures into four tabs - Import Failures, Unmatched
 Imports, Rejected Releases, Renaming Failures - and each row shows the failure *stage* and *reason*. That
 is the fastest route: read the stage, find it below.
 
@@ -35,7 +35,7 @@ Four distinct causes produce the same reason, so check them in this order.
    path for a copy.
 2. **The files are not there yet.** A seedbox or a network mount can report completion before the payload
    appears. Cinephage keeps checking for the **import grace period** (60 minutes by default,
-   **Settings → Library & Storage → File Management**) and logs "Waiting for files to appear in the download folder".
+   **Settings → Library → File Management**) and logs "Waiting for files to appear in the download folder".
    Only after that does it fail and blocklist the grab. Set the grace period to 0 to fail immediately.
 3. **The download contains no importable video.** The error is "No video files found in download". Either
    the release is an archive that was never extracted, or every file was filtered out by blocked
@@ -47,7 +47,7 @@ Four distinct causes produce the same reason, so check them in this order.
 ### `root_folder_unavailable`
 
 - "Root folder not found": the root folder row is gone. Recreate it under
-  **Settings → Library & Storage → Root Folders** and point the library at it.
+  **Settings → Library → Libraries → Root Folders** and point the library at it.
 - "Cannot import to read-only root folder": the folder is marked read-only. That flag exists so a
   read-only mount cannot be written to; clear it if the mount is actually writable.
 
@@ -153,7 +153,7 @@ This is a reverse-proxy problem, not a login problem:
 - Make the proxy forward the original `Host` header. The server derives its own origin from the request.
 - Set `ORIGIN` (and/or `BETTER_AUTH_TRUSTED_ORIGINS`) to the address in the browser's address bar,
   with the scheme and the port, then restart.
-- The External URL under **Settings → System → General** is accepted as well, with exactly that scheme,
+- The External URL under **Settings → Instance → General** is accepted as well, with exactly that scheme,
   host and port. Changing it is itself a change: do it from an address that already works. Version
   0.19.0 and earlier only look at the environment variables.
 - If the app is reached directly, not through a proxy, set `BETTER_AUTH_TRUST_FORWARDED_ORIGINS=false`
@@ -188,7 +188,7 @@ profile, then use **Send test** on the mail server section to confirm the relay 
 
 The usual cause of a sudden streaming `401` is a regenerated key. Existing `.strm` files, M3U playlists
 and HDHomeRun lineups keep the old value until you run **Update .strm URLs**
-(**Settings → Monitoring → Tasks**) and re-export the playlists. Media servers configured with the old key
+(**System → Maintenance → Tasks**) and re-export the playlists. Media servers configured with the old key
 need it pasted in again.
 
 If playback 401s only from one client, check how it sends the key: Jellyfin and Emby fetch `.strm` URLs
@@ -212,15 +212,15 @@ rules for its type hold:
 
 If movies exist but never show, their release events may never have been populated - they come from
 TMDB and land via the **Release Events Backfill** maintenance task. Run it from
-**Settings → Monitoring → Tasks**. The task is resumable, so running it twice is harmless.
+**System → Maintenance → Tasks**. The task is resumable, so running it twice is harmless.
 
 If episodes show a date but no time, TheTVDB is not configured: TMDB carries the air date, not the air
-time. Add a TheTVDB key under **Settings → System → Metadata Providers**. The **Broadcast Times** task
+time. Add a TheTVDB key under **Settings → Connections → Metadata Providers**. The **Broadcast Times** task
 then fetches the times of existing series, up to 200 of them a day; run it by hand to go faster.
 
 ## A task is stuck or keeps failing
 
-1. Read the last run's message in **Settings → Monitoring → Tasks**. `failed` with "Server restarted while
+1. Read the last run's message in **System → Maintenance → Tasks**. `failed` with "Server restarted while
    task was running" is the restart, not the task.
 2. Check it is enabled. A disabled task is skipped silently.
 3. Check nothing else holds the lock: a second start is refused, so the UI shows "Failed to start task".
@@ -252,6 +252,6 @@ Restore procedure, including the file-name detail, is in
 
 ## When you need help
 
-**Settings → Monitoring → Report a Bug** collects the version, the running services, recent errors and
+**System → Maintenance → Report a Bug** collects the version, the running services, recent errors and
 log excerpts. Attach the support ID from an error response (`x-support-id`) if you have one; it points
 straight at the request in the log. Then see [Getting help](/support/getting-help).

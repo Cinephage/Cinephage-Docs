@@ -20,9 +20,9 @@ Notification connections are outbound only: Cinephage pushes an event to a servi
 | Notifly | Workflow trigger API | API key, workflow ID, subscriber ID |
 | SMTP | Mail submission | Host, port, encryption, from address, recipients |
 
-SMTP can reuse the mail server configured under **Settings → System → General**: leave the host blank and the connection sends through that server. Otherwise set host, port, and encryption per connection. **None** sends credentials unencrypted and is only appropriate for a relay on your own network.
+SMTP can reuse the **Mail server** on the same page: leave the host blank and the connection sends through that server. Otherwise set host, port, and encryption per connection. **None** sends credentials unencrypted and is only appropriate for a relay on your own network.
 
-All connections are managed under **Settings → Integrations → Notifications**. The page also holds the low-disk threshold, which is not per connection.
+All connections are managed under **Settings → Connections → Notifications**. The page also holds the low-disk threshold, which is not per connection.
 
 ## Events
 
@@ -52,7 +52,7 @@ Each event carries a title, a body, an optional poster, and a deep link into the
 
 ## Add a connection
 
-1. Open **Settings → Integrations → Notifications** and select **Add connection**.
+1. Open **Settings → Connections → Notifications** and select **Add connection**.
 2. Pick a provider. The form shows only the fields that provider needs.
 3. Fill in the settings and select **Send test**. The test runs before anything is saved.
 4. Choose the events, name the connection, and save.
@@ -98,7 +98,7 @@ Status in the table follows the same state: **Healthy**, **Failing**, **Backing 
 | Subtitle provider | Three requests in a row fail; a daily quota being used up does not count |
 | Live TV account | An EPG sync fails; cancelling one does not count |
 
-Disabled media servers are ignored. Usenet servers and notification connections do not raise this event. To see the state of every integration at once, open [Settings → Monitoring → Integrations](/integrations#all-integrations-on-one-page).
+Disabled media servers are ignored. Usenet servers and notification connections do not raise this event. To see the state of every integration at once, open [System → Monitoring → Integration health](/integrations#all-integrations-on-one-page).
 
 ## Low disk space
 

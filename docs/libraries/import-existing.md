@@ -17,7 +17,7 @@ The wizard files and renames as it goes, and can move, copy or link. The scan re
 
 ## Coming from Radarr or Sonarr
 
-**Settings → System → Radarr / Sonarr** reads a running Radarr or Sonarr and takes over its root folders, quality profiles, download clients and titles, each title with its folder, profile and monitoring. You see what will be taken over before anything is written. Files stay where they are and nothing is downloaded during the import, and you can run it again later to add what is new.
+**System → Maintenance → Imports** reads a running Radarr or Sonarr and takes over its root folders, quality profiles, download clients and titles, each title with its folder, profile and monitoring. You see what will be taken over before anything is written. Files stay where they are and nothing is downloaded during the import, and you can run it again later to add what is new.
 
 Indexers, history and the blocklist are not part of it, and the passwords of the download clients have to be typed again.
 
@@ -27,9 +27,9 @@ Indexers, history and the blocklist are not part of it, and the passwords of the
 
 This is the path for an existing collection that is already organised the way you want it.
 
-1. Create the library under **Settings → Library & Storage → Libraries**, or use the default one for that media kind.
+1. Create the library under **Settings → Library → Libraries**, or use the default one for that media kind.
 2. Add the folder as a root folder and attach it to the library. One root folder belongs to one library.
-3. Start a scan with **Scan Libraries** on **Settings → Monitoring → Storage Status** (per folder from the root folder list), or let the **Library Scan** task in **Settings → Monitoring → Tasks** run it on its schedule.
+3. Start a scan with **Scan Libraries** on **System → Monitoring → Status** (per folder from the root folder list), or let the **Library Scan** task in **System → Maintenance → Tasks** run it on its schedule.
 
 The scan walks the folder, parses each filename, matches it to TMDB, and writes file rows against the matching movies and series. It also records counters (`episode_count`, `episode_file_count`, season counts) as it goes.
 
@@ -48,7 +48,7 @@ The scan only reads inside root folders. Moving a folder into a root folder is w
 | Scan on startup | Runs a scan when the app starts |
 | Watch filesystem for changes | Reacts to filesystem changes between scans |
 
-These sit with the library's scan settings under **Settings → Library & Storage → Libraries**, whose own description notes that they are global for now. Watch mode is the difference between "new files appear within a minute" and "new files appear after the next scan interval". Both work; only one is quiet.
+These sit with the library's scan settings under **Settings → Library → Libraries**, whose own description notes that they are global for now. Watch mode is the difference between "new files appear within a minute" and "new files appear after the next scan interval". Both work; only one is quiet.
 
 ## Route two: the import wizard
 

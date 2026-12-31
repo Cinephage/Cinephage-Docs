@@ -11,7 +11,7 @@ that endpoint gives it.
 
 ## Connection
 
-Add it at **Settings → Integrations → Download Clients → Add Download Client → rTorrent**.
+Add it at **Settings → Acquisition → Download Clients → Add Download Client → rTorrent**.
 
 | Field | Value |
 |---|---|

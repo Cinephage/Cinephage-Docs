@@ -9,7 +9,7 @@ The pages in this section are about the instance rather than the media: who can 
 settings live, what the scheduler is doing, how to get your configuration back after a disk dies, and
 what to change when the app is slower than it should be.
 
-Everything here requires an **admin** account. A user-role account never sees the Settings menu.
+Everything here requires an **admin** account. A user-role account never sees the Administration menu.
 
 ## The two layers of configuration
 
@@ -96,7 +96,7 @@ If you are here because something is not working, these account for most of it:
 
 1. **The External URL is unset behind a reverse proxy.** Sign-in redirects go to the wrong host,
    password reset links are never offered, and `arr` clients get a URL they cannot reach. Set it under
-   **Settings → System → General**.
+   **Settings → Instance → General**.
 2. **Paths do not match between the download client and Cinephage.** The download client reports
    `/downloads/foo`, Cinephage looks for `/downloads/foo` inside its own container and finds nothing.
    Imports fail at the `path_resolution` stage.

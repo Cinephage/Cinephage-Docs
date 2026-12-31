@@ -19,7 +19,7 @@ The first tab is the one that fills itself. The other three are for decisions yo
 
 ## Blocked releases
 
-**Settings → Blocklist → Blocked Releases**. The subtitle says what it is for: "Manage blocked
+**Settings → Quality & filtering → Blocklist → Blocked Releases**. The subtitle says what it is for: "Manage blocked
 releases that won't be re-downloaded".
 
 An entry records the release title, info hash, indexer, the item it belongs to, the reason, an
@@ -90,7 +90,7 @@ until you purge it or remove it. The table's **Active only** filter hides the ex
 
 ## Blocked media
 
-**Settings → Blocklist → Blocked Media**. This is a TMDB-level block: one row per movie or show, keyed
+**Settings → Quality & filtering → Blocklist → Blocked Media**. This is a TMDB-level block: one row per movie or show, keyed
 by TMDB ID and media type.
 
 Blocking a title does more than hide it:
@@ -112,7 +112,7 @@ so you rarely need this page except to undo a mistake.
 
 ## Blocked keywords
 
-**Settings → Blocklist → Blocked Keywords**. Rows are TMDB keyword IDs and names. Content matching a
+**Settings → Quality & filtering → Blocklist → Blocked Keywords**. Rows are TMDB keyword IDs and names. Content matching a
 blocked keyword is hidden from discover and from smart list results.
 
 This is the tool for filtering a category rather than a title: a genre you never want to see, a theme
@@ -130,14 +130,14 @@ they do not affect acquisition for items you have added.
 
 ## Blocked video extensions
 
-**Settings → Blocklist → Blocked Video Extensions**. This list is applied during library scans: a file
+**Settings → Quality & filtering → Blocklist → Blocked Extensions**. This list is applied during library scans: a file
 whose extension is on the list is skipped, in every root folder that does not have its own list.
 
 - Add an extension in the field (`.avi` or `avi`, both are normalised) and select **Add**. Each
   extension is 1 to 9 characters after the dot.
 - **Save** writes the list. Removing an extension does not touch files already skipped.
 - A root folder's own blocked extension list takes priority over this global list for files under
-  that folder. Per-folder lists live on **Settings → Library & Storage → Root Folders**.
+  that folder. Per-folder lists live on **Settings → Library → Libraries → Root Folders**.
 
 A fixed set of dangerous and executable extensions is always blocked, whatever this page says:
 `.exe`, `.bat`, `.cmd`, `.sh`, `.vbs`, `.ps1`, `.scr`, `.lnk`, `.arj`, `.lzh`, `.zipx`. Releases

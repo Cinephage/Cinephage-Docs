@@ -6,7 +6,7 @@ description: The optional weekly report Cinephage can send, what every field mea
 # Telemetry
 
 Cinephage does not send usage data unless an administrator turns telemetry on. The setting is in
-**Settings → System → General**, in the **Telemetry** section. It is off by default. Every install
+**Settings → Instance → General**, in the **Telemetry** section. It is off by default. Every install
 has its own random installation ID from first start, before any account exists; it stays with the
 install and is only sent while telemetry is on.
 
@@ -99,6 +99,6 @@ last time a report was accepted is shown in the settings section.
 
 ## Turning it off
 
-Turn off **Telemetry** in **Settings → System → General**. No further reports are sent; the
+Turn off **Telemetry** in **Settings → Instance → General**. No further reports are sent; the
 installation ID stays with the install and your omitted-row choices are remembered. Turning it back
 on resumes reports with the same installation ID.

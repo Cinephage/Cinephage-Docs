@@ -97,7 +97,7 @@ The flow is the same for a movie, a series and an album:
 5. Upgrades repeat the same loop until the item reaches the profile's cutoff.
 
 Everything that happens in steps 2 to 4 is visible in **Activity**, and every scheduled job is
-listed in **Settings → Monitoring → Tasks**.
+listed in **System → Maintenance → Tasks**.
 
 ## Requirements at a glance
 

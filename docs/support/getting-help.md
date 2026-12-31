@@ -65,7 +65,7 @@ curl -s http://localhost:3000/api/health
 
 ### In the app
 
-Settings → Monitoring → Logs shows the persisted log history with a domain filter and a level filter. Each HTTP entry carries its request path, status, request ID and support ID, which is enough to correlate a UI action with the server work it caused.
+System → Monitoring → Logs shows the persisted log history with a domain filter and a level filter. Each HTTP entry carries its request path, status, request ID and support ID, which is enough to correlate a UI action with the server work it caused.
 
 ### With the bug reporter
 
@@ -73,7 +73,7 @@ The built-in reporter assembles the technical half of a report:
 
 - The bug icon in the sidebar (admin accounts).
 - **Report this problem** on an error page.
-- Settings → Monitoring → Report a Bug.
+- System → Maintenance → Report a Bug.
 
 It collects version and commit, OS, and a scoped slice of log history, then gives you a block to paste into an issue and an optional full-log file to attach. The log scopes are:
 

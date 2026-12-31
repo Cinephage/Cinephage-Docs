@@ -103,7 +103,7 @@ These pages describe behaviour, and behaviour lives in specific files. If you wa
 
 ## Conventions
 
-- UI paths are bold and use the actual labels, for example **Settings → Monitoring → Tasks**.
+- UI paths are bold and use the actual labels, for example **System → Maintenance → Tasks**.
 - File paths are in backticks and relative to the repository root, for example `src/lib/server/scoring/scorer.ts`.
 - Database objects use their real names in lower snake case: tables like `download_queue`, columns like `min_score_increment`.
 - A "release" is a search result. A "download" is a queue row. The pages keep that distinction even where the UI blurs it.

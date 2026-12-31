@@ -16,7 +16,7 @@ nothing is downloaded, and no bandwidth is spent.
 
 ## Where they live
 
-**Settings → Library & Storage → Quality Settings → Delay Profiles**.
+**Settings → Quality & filtering → Quality Settings → Delay Profiles**.
 
 The tab lists each profile with its torrent and usenet delay ("Immediate" when zero), its preferred
 protocol if set, and a disabled badge if it is switched off. The row actions edit and delete; **Add

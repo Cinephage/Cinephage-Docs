@@ -67,7 +67,7 @@ results above the grid can therefore be higher than the number of movies you get
 
 **Watch Providers** answers "what can I stream this on", not "will Cinephage download it". It is a TMDB availability filter for the instance region, and it has no effect on acquisition: a title you can stream on a service is still grabbed from an indexer if you add it.
 
-The region is not chosen here. It comes from **Settings → Library & Storage → Media Languages → Region**, the two-letter country code that also drives release dates. Change that and both the provider list and the release dates move.
+The region is not chosen here. It comes from **Settings → Library → Languages & subtitles → Region**, the two-letter country code that also drives release dates. Change that and both the provider list and the release dates move.
 
 ## Where to Watch
 
@@ -133,7 +133,7 @@ Adding an album from Discover stores the MusicBrainz release group, so the libra
 
 | Symptom | Cause |
 |---|---|
-| "Configure your TMDB API key to browse and discover movies and TV shows." | No TMDB key: set one under **Settings → System → Metadata Providers** |
+| "Configure your TMDB API key to browse and discover movies and TV shows." | No TMDB key: set one under **Settings → Connections → Metadata Providers** |
 | Grid empty with filters set | Filters exclude everything - clear them with the chip row |
 | Everything shows as already in library | **Hide items in library** is on |
 | Music tab empty | Deezer returned nothing for the selected chart genre |

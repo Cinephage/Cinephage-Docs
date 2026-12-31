@@ -36,7 +36,7 @@ When you select **Create Account**:
    Key**. The Main key has full API access; the Media Streaming key is scoped to Live TV and
    streaming endpoints for media servers and `.strm` playback. The per-account calendar feed has its
    own separately scoped key. If key creation fails, the wizard still completes and warns you - the
-   keys can be generated later in **Settings → System → General**.
+   keys can be generated later in **Settings → Instance → General**.
 3. Setup is marked complete once a user exists, so the redirect to `/setup` stops.
 
 ### Step 3 - Setup Complete
@@ -80,7 +80,7 @@ refreshing a title fails with `TMDB API Key not configured`.
 
 1. Create a free account at [themoviedb.org](https://www.themoviedb.org/settings/api) and request an
    API key.
-2. In Cinephage, open **Settings → System → Metadata Providers**.
+2. In Cinephage, open **Settings → Connections → Metadata Providers**.
 3. Select **TMDB** and paste the **API Key (v3 auth)** value.
 4. Save. The dashboard's **Setup TMDB** button disappears once a key is stored.
 
@@ -91,7 +91,7 @@ start time. MusicBrainz, used for music, needs no key.
 
 A root folder is the directory Cinephage writes into. You need one per media type you intend to use.
 
-1. Open **Settings → Library & Storage → Root Folders**.
+1. Open **Settings → Library → Libraries → Root Folders**.
 2. Select **Add Root Folder**.
 3. Fill in the form:
 
@@ -118,13 +118,13 @@ with `/media/`.
 
 ### 3. Indexers
 
-**Settings → Integrations → Indexers** holds the search sources: the bundled Cardigann definitions,
+**Settings → Acquisition → Indexers** holds the search sources: the bundled Cardigann definitions,
 your own YAML definitions, or a sync from Prowlarr or Jackett. Configure at least one before
 expecting automatic downloads to find anything. See [Indexers](/integrations/indexers).
 
 ### 4. Download client
 
-**Settings → Integrations → Download Clients** connects qBittorrent, Transmission, Deluge, rTorrent,
+**Settings → Acquisition → Download Clients** connects qBittorrent, Transmission, Deluge, rTorrent,
 aria2, SABnzbd, NZBGet, a debrid service or slskd. The client's download directory must be reachable
 from Cinephage at the path the client reports. See
 [Download clients](/integrations/download-clients).
@@ -135,7 +135,7 @@ If you only stream, you can skip this step - the hosted streaming service works 
 
 Five libraries exist from the start: **Movies**, **Anime Movies**, **TV Shows**, **Anime Series** and
 **Music**. They are system libraries and cannot be deleted, but you can attach root folders to them
-and change their defaults in **Settings → Library & Storage → Libraries**.
+and change their defaults in **Settings → Library → Libraries**.
 
 Add a library when you want a separate shelf - Kids, Documentary, a second TV root on another disk.
 Each library has a media type, a subtype, one or more root folders and per-library defaults for
@@ -143,22 +143,22 @@ monitoring, search-on-add and subtitles.
 
 ## Accounts for other people
 
-**Settings → Users** creates additional accounts:
+**Users** creates additional accounts:
 
 | Role | Can do |
 |---|---|
 | **Admin** | Everything: settings, users, libraries, indexers, downloads |
 | **User** | Browse the shared library read-only, use Discover and submit requests |
 
-Users see a reduced sidebar - Discover, Library, Calendar and Requests - and no Settings menu. Open
-an account to reset its password, ban it or review its active sessions. See
+Users see a reduced sidebar - Discover, Library, Calendar and Requests - and no Administration menu. Open
+an account to reset its password or ban it. See
 [Users and authentication](/system/users-and-auth).
 
 ## If the wizard does not appear
 
 | Symptom | Cause |
 |---|---|
-| Login page instead of `/setup` | A user already exists. The wizard is one-shot; create more accounts from Settings → Users. |
+| Login page instead of `/setup` | A user already exists. The wizard is one-shot; create more accounts from Users. |
 | Redirect loop on `/setup` | Cookies are blocked, so the session cannot be stored. Allow first-party cookies for the site. |
 | `BETTER_AUTH_SECRET is not set` in the log | The environment file is not being read, or the variable is empty. See [Docker](/getting-started/installation/docker). |
 | Account created, dashboard empty | Expected. The library is empty until you add titles. |
