@@ -73,7 +73,7 @@ and no catch-up playback is wired up. Streams are live only.
   ships no channels apart from the two Cinephage network providers.
 - A media server to watch on: Plex, Jellyfin, Emby, or any player that accepts an M3U playlist. There
   is no player inside Cinephage.
-- The **Media Streaming API Key** from **Settings → System → General**, because the export URLs are
+- The **Media Streaming API Key** from **Settings → Instance → General**, because the export URLs are
   built with it. If no keys exist yet, that page offers a **Generate API Keys** button that creates
   the Main and Media Streaming keys.
 
@@ -111,8 +111,8 @@ Live TV has no settings page of its own. The knobs are where the thing they affe
 | Channel number, name, logo, category, EPG ID, backups | **Channels**, per lineup row |
 | Guide refresh interval and retention | **EPG → Status → EPG Settings** |
 | Recording folder, minutes before and after | **Recordings → Recording settings** |
-| Export base address | **Settings → System → Cinephage** (Cinephage server address), then **External URL** under **Settings → System → General**, then trusted proxy headers, then the request host |
-| Media Streaming API Key (what the export URLs carry) | **Settings → System → General** |
+| Export base address | **Settings → Connections → Cinephage Network** (Cinephage server address), then **External URL** under **Settings → Instance → General**, then trusted proxy headers, then the request host |
+| Media Streaming API Key (what the export URLs carry) | **Settings → Instance → General** |
 
 ## Common setups
 

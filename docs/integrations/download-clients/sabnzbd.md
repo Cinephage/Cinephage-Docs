@@ -11,7 +11,7 @@ final path from its own categories.
 
 ## Connection
 
-Add it at **Settings → Integrations → Download Clients → Add Download Client → SABnzbd**.
+Add it at **Settings → Acquisition → Download Clients → Add Download Client → SABnzbd**.
 
 | Field | Value |
 |---|---|
@@ -133,7 +133,7 @@ here before it appears in a failed download.
 
 Cinephage can read the NNTP server list from SABnzbd for direct NZB streaming. SABnzbd masks server
 passwords in its API response, so hosts, ports and connection counts come across but passwords have
-to be entered again under **Settings → Integrations → NNTP Servers**. See
+to be entered again under **Settings → Acquisition → NNTP Servers**. See
 [Streaming](/integrations/streaming).
 
 ## Common failures

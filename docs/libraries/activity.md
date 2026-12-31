@@ -94,7 +94,7 @@ Each row keeps the release name, indexer, protocol, size, quality, release group
 
 A "Copied" row on a setup that expects hardlinks is the fastest signal that the download folder and the library folder are on different filesystems or different mounts - which is a configuration problem, not a download problem.
 
-History filters add **Include no results** and the date range to the active-tab set. **History Management** offers retention, **Purge Older** (7, 14, 30, 60 or 90 days), **Purge All**, and **Delete Selected**, with an option to also remove the corresponding downloads from the client.
+History filters add **Include no results** and the date range to the active-tab set. **History Management** offers **Purge Older** (7, 14, 30, 60 or 90 days), **Purge All**, and **Delete Selected**, with an option to also remove the corresponding downloads from the client. How long entries are kept is set under **Settings → Instance → Data retention**.
 
 ## Searches
 

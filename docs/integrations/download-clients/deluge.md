@@ -11,7 +11,7 @@ of this works.
 
 ## Connection
 
-Add it at **Settings → Integrations → Download Clients → Add Download Client → Deluge**.
+Add it at **Settings → Acquisition → Download Clients → Add Download Client → Deluge**.
 
 | Field | Value |
 |---|---|

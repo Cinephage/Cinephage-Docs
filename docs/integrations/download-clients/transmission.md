@@ -11,7 +11,7 @@ qBittorrent in ways that matter when you are debugging an import.
 
 ## Connection
 
-Add it at **Settings → Integrations → Download Clients → Add Download Client → Transmission**.
+Add it at **Settings → Acquisition → Download Clients → Add Download Client → Transmission**.
 
 | Field | Value |
 |---|---|

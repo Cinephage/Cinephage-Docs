@@ -204,7 +204,7 @@ Anime, which keeps absolute numbering in the name so a long-running show is stil
 One Piece (1999) - S01E01 - 001 - I'm Luffy! The Man Who's Gonna Be King of the Pirates! [WEBRip-1080p][x264][AAC 2.0]-GRP.mkv
 ```
 
-The naming settings page offers a three-part picker - server (Plex, Jellyfin, Emby, Kodi, generic), style (recommended, compact, scene, original release title, anime-focused), and detail (minimal, balanced) - and combines them into one scheme. Every component remains editable afterwards under **Settings → Library & Storage → Naming**.
+The naming settings page offers a three-part picker - server (Plex, Jellyfin, Emby, Kodi, generic), style (recommended, compact, scene, original release title, anime-focused), and detail (minimal, balanced) - and combines them into one scheme. Every component remains editable afterwards under **Settings → Library → Naming**.
 
 ## Validation
 

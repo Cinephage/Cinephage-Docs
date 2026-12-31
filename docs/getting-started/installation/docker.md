@@ -109,7 +109,7 @@ to rotate the auth secret, and keep both backed up.
 | `BETTER_AUTH_DISABLE_SECURE_COOKIES` | `false` | Secure cookies are enabled automatically when the resolved auth base URL starts with `https://`. |
 | `PUBLIC_BASE_URL` | Streaming module setting, then request headers | Public base for generated external links such as `.strm` files and streaming URLs. |
 | `TRUSTED_PROXY_ADDRESSES` | `127.0.0.0/8,::1/128` | CIDRs whose `X-Forwarded-For` is believed. Setting it replaces the default list. |
-| `OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_BUTTON_LABEL` | - | Single sign-on. Values set here override the stored ones and appear locked in Settings → Users. |
+| `OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_BUTTON_LABEL` | - | Single sign-on. Values set here override the stored ones and appear locked in Users. |
 
 ### Runtime and paths
 
@@ -131,7 +131,7 @@ to rotate the auth secret, and keep both backed up.
 |---|---|
 | `ENCRYPTION_MASTER_KEY` | Dedicated key for encrypting stored credentials, independent of the auth secret. |
 | `ENCRYPTION_MASTER_KEY_FILE` | Read the master key from a file, e.g. a Docker secret. Takes precedence over the variable. |
-| `ENCRYPTION_PREVIOUS_KEYS` | Previous keys kept readable during a rotation. Run **Settings → Monitoring → Tasks → Rotate Credential Encryption** afterwards. |
+| `ENCRYPTION_PREVIOUS_KEYS` | Previous keys kept readable during a rotation. Run **System → Maintenance → Tasks → Rotate Credential Encryption** afterwards. |
 
 ## Permissions
 

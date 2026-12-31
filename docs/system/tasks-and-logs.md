@@ -5,8 +5,8 @@ description: How the Cinephage scheduler works, every task and interval, task st
 
 # Tasks and logs
 
-Two pages answer almost every "is it doing anything?" question: **Settings → Monitoring → Tasks**, which
-owns the scheduler, and **Settings → Monitoring → Logs**, which shows what the process is actually
+Two pages answer almost every "is it doing anything?" question: **System → Maintenance → Tasks**, which
+owns the scheduler, and **System → Monitoring → Logs**, which shows what the process is actually
 saying.
 
 ## How the scheduler works
@@ -59,7 +59,7 @@ Turning a task off stops it running on schedule; it can still be started by hand
 ## Maintenance tasks
 
 These run when you press **Run Now**. The one exception is Library Scan, which additionally runs on its
-own timer from the scan interval in **Settings → Library & Storage → Libraries**.
+own timer from the scan interval in **Settings → Library → Libraries**.
 
 | Task | What it does |
 |---|---|
@@ -117,7 +117,7 @@ Work down this list; each item is a real state the code produces.
 7. **Is the task disabled?** A disabled task is skipped silently by the scheduler - it produces no error
    because it never ran.
 
-If a task keeps failing with the same message, **Settings → Monitoring → Report a Bug** assembles
+If a task keeps failing with the same message, **System → Maintenance → Report a Bug** assembles
 diagnostics and log excerpts for an issue, and **Reports** shows structured failures for imports and
 grabs.
 
@@ -140,7 +140,7 @@ value makes a user-reported failure findable: paste it into the search box.
 
 ### Retention and level
 
-Two settings in the retention menu at the top of the page control what is kept on disk in `data/logs/`:
+Two settings under **Settings → Instance → Data retention** control what is kept on disk in `data/logs/`:
 
 | Setting | Default | Range |
 |---|---|---|

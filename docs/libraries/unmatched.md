@@ -22,7 +22,7 @@ Most libraries accumulate a handful. A folder of episodes with no season numbers
 | A rule routed the file to human review | `manual_review` |
 | The file sits under a root folder that conflicts with its library's type | `root_folder_conflict` |
 
-The confidence threshold is the **Auto-match confidence threshold** under **Settings → Library & Storage → Libraries**, a 0–1 value. Raising it moves more borderline matches into this list; lowering it files more files automatically, some of them wrongly. The scan interval and **Scan on startup** are on the same page.
+The confidence threshold is the **Auto-match confidence threshold** under **Settings → Library → Libraries**, a 0–1 value. Raising it moves more borderline matches into this list; lowering it files more files automatically, some of them wrongly. The scan interval and **Scan on startup** are on the same page.
 
 Only files inside a configured root folder are scanned. A download sitting in a completed-downloads folder is not an unmatched file - that is the [Activity → Unmatched](/libraries/activity) list, which handles downloads a client still holds.
 

@@ -58,7 +58,7 @@ Profiles grade a release on resolution, source, codec, HDR, audio, release group
 | Minimum Improvement | How many points a candidate must beat the current file by |
 | Upgrade until score | The target score shown in the score panel. It is a display target, not a hard stop |
 
-Profiles are built under **Settings → Library & Storage → Quality Settings → Profiles**; the scoring model is in [Scoring](/quality/scoring) and the editor in [Quality profiles](/quality/quality-profiles).
+Profiles are built under **Settings → Quality & filtering → Quality Settings → Profiles**; the scoring model is in [Scoring](/quality/scoring) and the editor in [Quality profiles](/quality/quality-profiles).
 
 ## Cutoff and upgrading
 
@@ -71,7 +71,7 @@ The score panel on a movie's file compares the file's score with the profile's *
 
 Reaching the target does not stop upgrade searches: as long as **Allow Upgrades** is on, Cinephage keeps looking for releases that beat the current file by at least **Minimum Improvement**. Turning **Allow Upgrades** off is the only way to stop replacements entirely. On a new installation it is off for every built-in profile except **Streamer**, so turn it on if you want better releases to replace your files.
 
-Two scheduled tasks look for better releases for monitored movies that already have a file: **Upgrade Search**, and **Cutoff Unmet Search**, which restricts itself to items whose profile still allows upgrades (the name predates the removal of the hard cutoff). Both are tasks you can disable in **Settings → Monitoring → Tasks**.
+Two scheduled tasks look for better releases for monitored movies that already have a file: **Upgrade Search**, and **Cutoff Unmet Search**, which restricts itself to items whose profile still allows upgrades (the name predates the removal of the hard cutoff). Both are tasks you can disable in **System → Maintenance → Tasks**.
 
 A candidate also has to survive the pipeline before it is grabbed - deduplication across indexers, relevance filters (title, year, category), quality scoring, and the profile's size limits. Interactive search lists each candidate's score, its score breakdown and its rejection reasons, and the footer can download the full debug JSON for the search.
 

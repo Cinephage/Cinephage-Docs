@@ -6,7 +6,7 @@ description: Configuration exports, daily database backups, pre-update snapshots
 # Backup and restore
 
 There are two different backups in Cinephage, with different contents and different restore paths. They
-live on the same settings tab, **Settings → System → Backup & Restore**, and confusing them is the most
+live on the same settings tab, **System → Maintenance → Backup & Restore**, and confusing them is the most
 common way to lose a day.
 
 | | Configuration export | Database backup |
@@ -53,7 +53,7 @@ need a database backup *and* the same `BETTER_AUTH_SECRET`.
 
 ## Restoring a configuration export
 
-1. **Settings → System → Backup & Restore → Restore configuration**.
+1. **System → Maintenance → Backup & Restore → Restore configuration**.
 2. Choose the `.json` file. A preview appears with the file's format version, the section count and a
    summary count for each section.
 3. Select the sections to apply. Restoring one section leaves the others alone.
@@ -135,7 +135,7 @@ decrypt, and every session invalid. Restore onto the same secret, or be prepared
 credential.
 :::
 
-After a restore, check **Settings → Monitoring → Tasks** that the scheduler is running, and open
+After a restore, check **System → Maintenance → Tasks** that the scheduler is running, and open
 **Activity** to confirm queued items look sane. A queue that references files which no longer exist clears
 itself on the next download-client poll.
 

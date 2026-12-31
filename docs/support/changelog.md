@@ -11,6 +11,86 @@ GitHub release feed by `npm run docs:sync` (refreshed every 6 hours), so no rele
 edit.
 
 {/* sync:changelog:start */}
+## v0.20.0 - 31 December 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.20.0)
+
+**Bug Fixes**
+
+- **activity:** count all downloads in the badge, not those on the page, references [#681](https://github.com/Cinephage/Cinephage/issues/681)
+- **activity:** delete only the chosen outcome of a release from the history
+- **activity:** delete the repeats of music and unlinked history entries
+- **activity:** do not download a blocklisted release again on retry
+- **activity:** recognise a release fault as an import failure
+- **api:** accept the tags Seerr creates for its requests ([#1112](https://github.com/Cinephage/Cinephage/issues/1112))
+- **api:** count posters and live connections apart from other requests
+- **arr-compat:** honor per-season requests in the Sonarr-compatible API ([#886](https://github.com/Cinephage/Cinephage/issues/886))
+- **arr-compat:** name the download and media in import webhooks ([#1064](https://github.com/Cinephage/Cinephage/issues/1064))
+- **arr-compat:** send upgrades only to On Upgrade webhooks, flagged isUpgrade ([#926](https://github.com/Cinephage/Cinephage/issues/926))
+- **arr-compat:** stop out-of-memory on film lists and lookups by id
+- **arr-import:** allow for a missing job timestamp
+- **arr-import:** require the match job to follow the scan
+- **arr:** accept a release resource with empty fields on grab
+- **auth:** explain changes refused for the address, and accept the External URL, references [#681](https://github.com/Cinephage/Cinephage/issues/681)
+- **blocklist:** block releases of an indexer that was deleted ([#1029](https://github.com/Cinephage/Cinephage/issues/1029))
+- **blocklist:** keep a person's block when a download of it fails ([#1069](https://github.com/Cinephage/Cinephage/issues/1069))
+- **captcha:** ask for the disk space the browser really needs
+- **captcha:** download the captcha browser once, and only when allowed
+- **captcha:** stop waiting for a window size that never comes
+- **debrid:** blocklist a release the provider gave up on ([#1008](https://github.com/Cinephage/Cinephage/issues/1008))
+- **debrid:** name the provider's state when a transfer fails ([#1034](https://github.com/Cinephage/Cinephage/issues/1034))
+- **deploy:** use the file owner of Unraid in its template
+- **dev:** stop background services piling up on dev server reloads
+- **discover:** show the texts of the release status filter ([#1110](https://github.com/Cinephage/Cinephage/issues/1110))
+
+**Features**
+
+**Performance Improvements**
+
+_…and 305 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.20.0)._
+
+## v0.19.0 - 25 December 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.19.0)
+
+:christmas_tree:  **Merry Christmas and a Happy New Year Ahead.** Thank you for using **Cinephage** :christmas_tree:
+
+**Bug Fixes**
+
+- **a11y:** give the profile dialog and Quality page tabs real tab semantics
+- **acquisition:** enforce a movie's desired qualities at grab time
+- **activity:** complete music support in activity, history and the home page
+- **activity:** make the card counts, tab badge and list heading agree
+- **activity:** send chosen sort to the server and stop ascending Media/Status sort from showing Z-to-A
+- **api-docs:** replace explicit any types in the OpenAPI generator
+- **api:** import Handle type from kit hooks
+- **api:** tell the browser which field of a request was refused
+- **arr:** support includeSeries in Sonarr calendar endpoint ([#730](https://github.com/Cinephage/Cinephage/issues/730))
+- **auth:** adopt existing Plex links as identity rows
+- **auth:** constant cookie names, per-request Secure attribute, references [#720](https://github.com/Cinephage/Cinephage/issues/720) [#615](https://github.com/Cinephage/Cinephage/issues/615)
+- **auth:** count only usable admins for the last-admin guard
+- **auth:** exempt signed live play tokens from stream rate limiting
+- **auth:** fail closed for banned accounts on every route
+- **auth:** guard the single sign-on settings against a lockout, references [#733](https://github.com/Cinephage/Cinephage/issues/733)
+- **auth:** keep the link-by-email opt-in when a settings save omits it
+- **auth:** let viewers link Emby and load music cover art ([#781](https://github.com/Cinephage/Cinephage/issues/781))
+- **auth:** never demote an admin through role sync while no group maps to admin ([#751](https://github.com/Cinephage/Cinephage/issues/751))
+- **auth:** normalize route checks against decoded path
+- **auth:** one lockout guard for every write that can strand an account
+- **auth:** stop /sign-out from inheriting the global sign-in rate limit
+- **auth:** stop counting session checks as login attempts
+- **auth:** trust only configured origins and loopback proxies
+- **auth:** type the import actor and the email-admin status, references [#718](https://github.com/Cinephage/Cinephage/issues/718)
+- **calendar:** clarify Library Only hiding filters, fix day-cell slot sharing
+
+**Features**
+
+**Performance Improvements**
+
+_…and 568 more changes - see the [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.19.0)._
+
+## v0.18.5 - 21 December 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.5)
+
+**Bug Fixes**
+
+- align Renovate config on main with dev ([#807](https://github.com/Cinephage/Cinephage/issues/807))
+
 ## v0.18.4 - 5 December 2026 - [GitHub release](https://github.com/Cinephage/Cinephage/releases/tag/v0.18.4)
 
 **Bug Fixes**

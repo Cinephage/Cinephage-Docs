@@ -11,7 +11,7 @@ sets, the ones it deliberately leaves to you, and what to check when files land 
 
 ## Connection
 
-Add it at **Settings → Integrations → Download Clients → Add Download Client → qBittorrent**.
+Add it at **Settings → Acquisition → Download Clients → Add Download Client → qBittorrent**.
 
 | Field | Value |
 |---|---|

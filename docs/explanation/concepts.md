@@ -73,7 +73,7 @@ Import is separate from download on purpose. A completed download that cannot be
 
 ## Quality profile
 
-A quality profile - `scoring_profiles` in the database, "Profiles" under **Settings → Library & Storage → Quality Settings** - is the policy that turns a release into a score and a decision. It carries `upgradesAllowed`, `minScore`, `minScoreIncrement`, `upgradeUntilScore`, `preventDowngrades`, resolution bounds, allowed sources and protocols, size limits, and a map of format IDs to points.
+A quality profile - `scoring_profiles` in the database, "Profiles" under **Settings → Quality & filtering → Quality Settings** - is the policy that turns a release into a score and a decision. It carries `upgradesAllowed`, `minScore`, `minScoreIncrement`, `upgradeUntilScore`, `preventDowngrades`, resolution bounds, allowed sources and protocols, size limits, and a map of format IDs to points.
 
 Five profiles ship built in: Quality, Balanced, Compact, Anime and Streamer. They are seeded on first start and marked `is_built_in`. See [Quality profiles](/quality/quality-profiles) and [Scoring](/quality/scoring).
 

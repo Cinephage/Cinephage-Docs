@@ -8,7 +8,7 @@ description: Supported download clients, the fields each one needs, and how cate
 A download client does the fetching. Cinephage talks to it over its own HTTP API, adds releases,
 polls progress, and imports what lands on disk.
 
-Configure them at **Settings → Integrations → Download Clients**.
+Configure them at **Settings → Acquisition → Download Clients**.
 
 ## Supported clients
 
@@ -29,7 +29,7 @@ on [Other clients](/integrations/download-clients/others), along with aria2 and 
 
 Streaming is not a download client. `.strm` playback and direct NZB streaming are configured on
 [Streaming](/integrations/streaming), and the NNTP servers used for streaming are under
-**Settings → Integrations → NNTP Servers**.
+**Settings → Acquisition → NNTP Servers**.
 
 ## What each protocol can do
 
