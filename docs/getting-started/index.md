@@ -63,7 +63,7 @@ Node.js 22.17+, and a media directory.
 
 ## If you already run the old stack
 
-**Settings → System → Radarr / Sonarr** reads a running Radarr or Sonarr and takes over its folders,
+**Settings → System → Imports** reads a running Radarr or Sonarr and takes over its folders,
 quality profiles, download clients and titles. What it does not cover can be re-established:
 
 - Existing media files are catalogued by pointing a root folder at the library and running a scan. See

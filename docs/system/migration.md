@@ -13,7 +13,7 @@ start:
 2. **Coexist.** Cinephage runs alongside them, and satellite tools that speak the arr API talk to
    Cinephage through the compatibility layer instead.
 
-For the first, **Settings → System → Radarr / Sonarr** does most of the work, from the running apps. It
+For the first, **Settings → System → Imports** does most of the work, from the running apps. It
 does not read a backup file, so import before you switch them off.
 
 ## What carries over
@@ -34,6 +34,7 @@ Being explicit about this saves a wasted afternoon:
 | Delay profiles, naming formats, tags, size limits | No - recreate them |
 | Blocklist, history, queue | No |
 | Radarr/Sonarr database, backup zip, API keys | No - nothing reads them |
+| Request history of Seerr | Yes, from a copy of its database: see [Coming from Seerr](/libraries/requests#coming-from-seerr) |
 
 The `Backup` command in the arr API is accepted for compatibility and reported as completed, but it does
 nothing: Cinephage's own backup needs a passphrase that an automated command cannot supply.
@@ -60,7 +61,7 @@ from hardlinks becomes two copies of everything.
 
 ### 3. Import from Radarr and Sonarr
 
-**Settings → System → Radarr / Sonarr**, one app at a time.
+**Settings → System → Imports**, one app at a time.
 
 1. Enter the address and the API key, and select **See what can be imported**. The app is only read, and
    neither is kept.
@@ -149,8 +150,9 @@ http://<your-host>:3000/api/sonarr
 ```
 
 The **Settings → System → General** page shows both URLs, built from your External URL, with a copy button
-for each. The toggle above them is marked *WIP* for a reason: this layer exists so existing tools keep
-working, not because Cinephage is trying to be Radarr.
+for each. The toggle above them is marked *WIP* because the layer covers a part of the two APIs: it exists so
+existing tools keep working, not because Cinephage is trying to be Radarr. What is known to work, and kept
+working, is the [list for Seerr](#what-works-with-seerr) below.
 
 With the toggle off, every route under those prefixes answers `404 Not Found` rather than `403`. That is
 deliberate - an off feature should not advertise itself to a probing client.
@@ -265,8 +267,9 @@ real history (last 200), so a client polling for completion sees a settled statu
 
 | Tool | What to configure |
 |---|---|
-| Seerr / Jellyseerr / Overseerr | Add a Radarr server: URL `http://<host>:3000/api/radarr`, the Radarr / Sonarr API key, and a root folder path that exists in Cinephage |
-| Sonarr-side requests in the same tool | URL `http://<host>:3000/api/sonarr`, same key |
+| Seerr | Add a Radarr server: host name and port of Cinephage, **URL Base** `/api/radarr`, the Radarr / Sonarr API key. Select **Test**, then pick a profile and a root folder |
+| Series in Seerr | Add a Sonarr server the same way, with the **URL Base** `/api/sonarr` and the same key |
+| Jellyseerr / Overseerr | As Seerr, which replaces both. Not tested |
 | autobrr | Radarr/Sonarr connection with the same key; `release/push` accepts the grab |
 | Bazarr | Not applicable - subtitles are built in, see [Subtitles](/integrations/subtitles) |
 | Prowlarr | Not needed - indexers are managed here |
@@ -274,6 +277,39 @@ real history (last 200), so a client polling for completion sees a settled statu
 If a request fails with "No root folder configured for path: X", the tool is sending a path that is
 not one of your root folders. Fix the path in the tool, not in Cinephage; the compat layer refuses to
 invent one.
+
+If Cinephage runs under a path of its own (`BASE_PATH`), put it in front: `/cinephage/api/radarr`.
+
+### What works with Seerr
+
+Tested with **Seerr 3.5.2**. The requests it sent were recorded, and the test suite replays them on every
+change to Cinephage. If something in this table stops working, it is a bug: please report it.
+
+| In Seerr | What happens in Cinephage |
+|---|---|
+| **Test** a server, then pick a profile and a root folder | Offers your quality profiles and root folders. A profile or folder picked in a single request is used too |
+| Request a movie | Added and monitored once approved, then searched for, unless **Enable Automatic Search** is off |
+| Request a movie that is there but not monitored | Monitored and searched for. It is not added twice |
+| Request seasons of a series | Added with only these seasons monitored. Seasons requested later are monitored too, with their episodes, and the others stay as they are |
+| Request an anime | Added with the series type anime |
+| **Tag Requests** | Accepted. The tag is not stored on the title and Cinephage does not show it |
+| Download progress | Shown until the import, also for a season pack |
+| Availability | **Available** once the files are there; a season with only some of its episodes is **Partially Available**. Seerr learns this from its scan, which needs **Enable Scan** on the server |
+| A title or its files removed in Cinephage | Seerr notices at its next availability check |
+| **Remove from Radarr / Sonarr** | Removes the title from Cinephage **and deletes its files** |
+| **Open in Radarr / Sonarr** | Opens the title in Cinephage, for an admin who is signed in there. If the browser cannot reach the address Seerr uses, enter the public one as **External URL**, such as `https://cinephage.example.com/api/radarr` |
+
+What does not work:
+
+- **A second server for 4K.** Cinephage has each title once, so a 4K request for a movie it already has
+  changes nothing and stays in progress in Seerr. Use a
+  [quality profile](/quality/quality-profiles) that takes 4K instead.
+- **Series TMDB has no TVDB ID for.** Seerr asks you to pick the series by name, and Cinephage has no TVDB ID
+  to offer for it either. Add such a series in Cinephage.
+- **More than ten downloads at once.** Seerr asks for the first ten only, so the others show no progress.
+  This is the same with Radarr and Sonarr.
+
+Other versions of Seerr and other apps may well work, but nobody checks them on each change.
 
 ## A migration checklist
 

@@ -78,7 +78,8 @@ stream from a dead one.
 
 The arr layer is off by default, and it is a convenience rather than a product goal: the source
 file that owns the setting says plainly that arr-client expectations never override Cinephage
-behaviour, so treat these routes as best-effort. Turning it on is covered in
+behaviour, so treat these routes as best-effort, apart from
+[what is tested with Seerr](/system/migration#what-works-with-seerr). Turning it on is covered in
 [System settings](/system/settings) - the toggle is **Radarr / Sonarr Compatibility** under
 **Settings → System → General**, stored in the database and read on every request, so it takes
 effect without a restart.
