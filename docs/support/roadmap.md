@@ -21,7 +21,9 @@ every release's notes.
 ## Pull requests in flight
 
 {/* sync:open-prs:start */}
-_As of 31 December 2026 there are 0 open pull requests (automated dependency updates excluded). Nothing is open._
+_As of 31 December 2026 there is 1 open pull request (automated dependency updates excluded)._
+
+- [#1124](https://github.com/Cinephage/Cinephage/pull/1124) - perf(ui): keep the poster animation free of other work - @davesh121
 {/* sync:open-prs:end */}
 
 ## Open issues
