@@ -41,7 +41,7 @@ Filters live in a panel on the left (a drawer on mobile). The panel has four gro
 |---|---|
 | Sort | Most Popular, Highest Rated, Newest Releases, Highest Revenue (movies only) |
 | Content | Genres (include, with **Match any** / **Match all**), Seasonal presets, Keywords (include and exclude), Original Language, Content Rating (movies only) |
-| Release | Release Year range, Min Rating |
+| Release | Release Status (movies only), Release Year range, Min Rating |
 | Availability | Watch Providers (any or all), Networks (TV only) |
 
 Every applied filter appears as a chip above the grid, and each chip can be removed on its own. The whole state is in the URL, which is why filtering survives a back-button press and why a filtered view can be bookmarked.
@@ -50,11 +50,24 @@ Every applied filter appears as a chip above the grid, and each chip can be remo
 Content Rating is a movie concept. The panel says so, and the filter is not applied on the TV tab - an empty TV grid with a rating filter set is a filter that never ran, not a filter that matched nothing.
 :::
 
+### Release Status
+
+**Release Status** keeps the movies whose card shows one of the statuses you select: available
+digitally, by streaming or on disc, in theaters, released, or still to come. A movie has exactly one
+status at a time, so selecting several shows the movies that have any of them.
+
+The status follows the release dates of your region. For a movie without dates there, the dates of
+other countries are used, as on its card. The filter exists for movies only: on the **All** tab it
+leaves out every series, and with a **Networks** filter it finds nothing.
+
+TMDB does not know these statuses, so Cinephage sorts out each page of results itself. The number of
+results above the grid can therefore be higher than the number of movies you get to see.
+
 ### Watch Providers
 
 **Watch Providers** answers "what can I stream this on", not "will Cinephage download it". It is a TMDB availability filter for the instance region, and it has no effect on acquisition: a title you can stream on a service is still grabbed from an indexer if you add it.
 
-The region is not chosen here. It comes from **Settings → Library & Storage → Media Languages → Region**, the two-letter country code that also drives release dates. Change that and both the provider list and the release dates move.
+The region is not chosen here. It comes from **Settings → Library → Languages & subtitles → Region**, the two-letter country code that also drives release dates. Change that and both the provider list and the release dates move.
 
 ## Where to Watch
 
@@ -120,7 +133,7 @@ Adding an album from Discover stores the MusicBrainz release group, so the libra
 
 | Symptom | Cause |
 |---|---|
-| "Configure your TMDB API key to browse and discover movies and TV shows." | No TMDB key: set one under **Settings → System → Metadata Providers** |
+| "Configure your TMDB API key to browse and discover movies and TV shows." | No TMDB key: set one under **Settings → Connections → Metadata Providers** |
 | Grid empty with filters set | Filters exclude everything - clear them with the chip row |
 | Everything shows as already in library | **Hide items in library** is on |
 | Music tab empty | Deezer returned nothing for the selected chart genre |

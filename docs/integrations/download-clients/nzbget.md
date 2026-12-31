@@ -10,7 +10,7 @@ credentials and a category name. The one thing it will not do for you is create 
 
 ## Connection
 
-Add it at **Settings → Integrations → Download Clients → Add Download Client → NZBGet**.
+Add it at **Settings → Acquisition → Download Clients → Add Download Client → NZBGet**.
 
 | Field | Value |
 |---|---|

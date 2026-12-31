@@ -1,12 +1,12 @@
 ---
 title: Interface
-description: A tour of the navigation, the library pages and the Settings tree as they are laid out in Cinephage.
+description: A tour of the navigation, the library pages and the administration pages as they are laid out in Cinephage.
 ---
 
 # Interface
 
 Cinephage has one sidebar, one global search and a flat set of pages. Every feature you configure
-lives under **Settings** in the sidebar; everything you use day to day lives in the top-level items.
+lives under **Administration** in the sidebar; everything you use day to day lives in the top-level items.
 
 ![Dashboard with library totals, quick actions and recent activity](/img/screens/dashboard.webp)
 
@@ -25,7 +25,7 @@ for an administrator:
 | **Requests** | `/requests` | The shared request queue; administrators approve or decline. |
 | **Live TV** | `/livetv/...` | **Channels**, **EPG**, **Recordings** and **Accounts** for IPTV. |
 | **Smart Lists** | `/smartlists` | Saved catalogue filters that refresh themselves. |
-| **Settings** | `/settings/...` | **Library & Storage**, **Integrations**, **Users**, **System**, **Blocklist**, **Monitoring**. |
+| **Administration** | `/settings/...` | **Settings**, **System** and **Users**. |
 
 A non-admin account sees only **Discover**, **Library**, **Calendar** and **Requests**.
 
@@ -39,15 +39,20 @@ you can reach, titles already in your library and TMDB at once, and lists the pa
 
 The dashboard is the state of the instance at a glance:
 
-- **Library totals** - cards for movies, TV shows (episodes) and music (albums), plus downloads,
-  missing episodes, storage, and unmatched files or root-folder issues, with counts of missing items.
+- **Latest addition** - the newest title in your library, across the top.
+- **Needs attention** - failed downloads, unmatched files and titles without a valid root folder.
+- **Downloads** - what is in progress, queued and stalled, and what was completed today.
+- **Library totals** - movies, TV shows, albums and storage, with counts of missing items.
 - **Quick Actions** - with nothing configured, a **Get Started** row of warning buttons: **Add
   Indexer**, **Add Client**, **Add Folder** and **Setup TMDB**. Once the instance is configured it
   becomes **Discover**, **Import** and **View Activity**, plus **Indexers** (or **Add Indexer** when
   none exist) and **Search Missing** (or **Tasks** when nothing is missing).
-- **Recent History** - the last grabs and imports with their status.
 - **Recently Added** - separate rows for movies, TV shows and music.
 - **Missing Episodes** and **Missing Albums** - what a search would go and look for.
+- **Coming Up** and **Recent History** - the next releases, and the last grabs and imports.
+
+**Customize** lets you move the cards, change their width and unpin the ones you do not need. The
+arrangement is your own: other users keep theirs.
 
 ## Library
 
@@ -107,61 +112,35 @@ Four pages, in the order you set them up:
 
 The full workflow, including the HDHomeRun endpoint for Plex, is in [Live TV](/live-tv).
 
-## Settings
+## Administration
 
-Settings has six groups in the sidebar, each on its own page. Most groups have a tab bar across the
-top; **Users** is a single page. The tab labels below are the ones in the UI.
+Administrators find three areas under **Administration** in the sidebar. **Settings** and **System** open on
+a list of their pages, with a search field over both.
 
-### Library & Storage
+### Settings
 
-| Tab | Contains |
+| Group | Pages |
 |---|---|
-| **Libraries** | Create, edit and delete libraries; attach root folders; per-library defaults; scan settings; disk usage. |
-| **Root Folders** | Add and edit root folders per media type, mark defaults, read-only and symlink options. |
-| **File Management** | Import method (Move, Copy, Symlink with a hardlink preference), import grace, minimum free space, empty-folder cleanup, recycle bin, extra files, metadata sidecars, file permissions and default import folder. |
-| **Cleanup** | [Rules](/libraries/cleanup) that delete what was watched. None by default. |
-| **Naming** | Folder and file formats per media type, colon replacement, media-server ID format, renaming preview. |
-| **Quality Settings** | Quality profiles, custom formats, scoring, delay profiles, size limits. |
-| **Media Languages** | Language profiles for audio and subtitles, metadata language and region, and global subtitle handling. |
-| **Discovery Filters** | Include adult content, search-title languages, preferred language and region, minimum score and vote count, and excluded genres for Discover. |
-
-### Integrations
-
-**Indexers**, **Download Clients**, **NNTP Servers**, **Subtitle Providers**, **Notifications**,
-**Media Servers**, **Streaming**.
-
-### Users
-
-A single **Users** page with an **Accounts** table: create users, import them from a media server,
-set roles (Admin or User), and open an account to reset its password, ban it or review its sessions.
-The same page carries Plex sign-in policy and OIDC single sign-on settings.
+| **Library** | **Libraries** (with **Root Folders** and **Scanning**), **File Management**, **Naming**, **Cleanup**, **Languages & subtitles** |
+| **Quality & filtering** | **Quality Settings**, **Discovery Filters**, **Blocklist** |
+| **Acquisition** | **Indexers**, **Download Clients**, **NNTP Servers**, **Captcha Solver** |
+| **Connections** | **Metadata Providers**, **Media Servers**, **Notifications**, **Cinephage Network**, **Live TV** |
+| **Instance** | **General** (API keys, External URL, Radarr / Sonarr compatibility, Telemetry), **Request policy**, **Data retention** |
 
 ### System
 
-| Tab | Contains |
+| Group | Pages |
 |---|---|
-| **General** | API keys, External URL and Radarr / Sonarr compatibility. |
-| **Metadata Providers** | TMDB API key, TheTVDB, Trakt and Anime Metadata Enrichment. |
-| **Captcha Solver** | The embedded browser used for Cloudflare and DDoS-Guard challenges, including concurrency. |
-| **Backup & Restore** | Scheduled database backups, manual backup, restore, configuration export. |
-| **Cinephage** | Cinephage Network: the install key for the hosted streaming gateway, and module toggles. |
-| **Requests** | Requests enabled, auto-approval per media type, default quotas, request lifetime and cooldown, and the quality profiles and resolutions people can choose from. |
-| **Radarr / Sonarr** | [Import](/system/migration) of folders, quality profiles, download clients and titles from either app. |
+| **Monitoring** | **Status** (storage and insights), **Integration health**, **Logs**, **Reports** |
+| **Maintenance** | **Tasks**, **Backup & Restore**, **Imports** (from Radarr, Sonarr and Seerr), **Report a Bug** |
 
-### Blocklist
+### Users
 
-**Blocked Releases**, **Blocked Media**, **Blocked Keywords**, **Blocked Extensions**.
+**Accounts** lists the users: create them, import them from a media server, set roles (Admin or User), and
+open an account to reset its password or ban it. **Sign-in** holds the Plex sign-in policy and OIDC single
+sign-on.
 
-### Monitoring
-
-| Tab | Contains |
-|---|---|
-| **Storage Status** | Storage dashboard, library scans, media server sync, health insights, media analytics and history retention. |
-| **Integrations** | Health of every integration in one list, with a test button for each. |
-| **Tasks** | Every scheduled job with its last and next run, and manual triggers. |
-| **Logs** | Live log stream and history, filterable by level and domain. |
-| **Reports** | Long-running operational reports. |
-| **Report a Bug** | Collects diagnostics and opens a prefilled issue. |
+What each setting does is on [Settings](/system/settings).
 
 ## Profile
 
@@ -169,7 +148,7 @@ The same page carries Plex sign-in policy and OIDC single sign-on settings.
 interface language, sidebar username toggle, linked media-server accounts, single sign-on linking,
 password change, [two-factor sign-in](/system/users-and-auth#two-factor-sign-in), your own
 [notifications](/integrations/notifications#personal-connections) and
-[watchlists](/libraries/requests#watchlists), active sessions with revoke, and account deletion.
+[watchlists](/libraries/requests#watchlists), your signed-in **Devices**, which you can rename or sign out, and account deletion.
 
 ## Install it as an app
 

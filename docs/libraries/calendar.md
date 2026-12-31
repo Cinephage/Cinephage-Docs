@@ -55,7 +55,7 @@ When the conversion lands on a different calendar day than the network's date, t
 
 That marker exists because the grid groups episodes by their air *date*, which is the network's date. A 22:00 ET broadcast is 03:00 the next morning in London, and showing "03:00" under the previous day without a marker reads as a bug.
 
-Broadcast times only exist if you configured a TheTVDB API key under **Settings → System → Metadata Providers**. TMDB has no air time. Without the key, episodes still appear on their air date, without a clock. The **Broadcast Times** task fetches them every day for series that have a TVDB id and no time yet, up to 200 series per run, so a large library picks times up over several days. Run it by hand from **Settings → Monitoring → Tasks** to go faster.
+Broadcast times only exist if you configured a TheTVDB API key under **Settings → Connections → Metadata Providers**. TMDB has no air time. Without the key, episodes still appear on their air date, without a clock. The **Broadcast Times** task fetches them every day for series that have a TVDB id and no time yet, up to 200 series per run, so a large library picks times up over several days. Run it by hand from **System → Maintenance → Tasks** to go faster.
 
 ## Preferences
 
@@ -126,7 +126,7 @@ The feed is stricter than the page: it publishes only **monitored** movies, epis
 The feed is built from the database alone - no TMDB calls - so polling it does not cost API quota. It answers `304 Not Modified` on a matching ETag and advertises a one-hour refresh hint. **Last fetched** at the top of the dialog is proof that a client actually polled it; "Not fetched yet" after you have subscribed means the client never reached the URL.
 
 :::danger
-If no public address is configured, the feed URL is a **local address**. Google Calendar and Outlook fetch from the cloud and cannot reach a LAN address at all. Apple Calendar and phones on the same network can, and they keep the events they downloaded after they leave - but they only refresh when they can reach the server again. Set the External URL under **Settings → System → General** before subscribing from a cloud calendar.
+If no public address is configured, the feed URL is a **local address**. Google Calendar and Outlook fetch from the cloud and cannot reach a LAN address at all. Apple Calendar and phones on the same network can, and they keep the events they downloaded after they leave - but they only refresh when they can reach the server again. Set the External URL under **Settings → Instance → General** before subscribing from a cloud calendar.
 :::
 
 ## When the calendar is wrong

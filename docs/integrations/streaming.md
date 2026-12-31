@@ -21,7 +21,7 @@ Cinephage Streaming is a hosted service. Cinephage asks the gateway what sources
 
 ### Enable and register
 
-1. Open **Settings → System → Cinephage** and enable **Cinephage Network**.
+1. Open **Settings → Connections → Cinephage Network** and enable **Cinephage Network**.
 2. Register the install: enter a contact email and select **Register this install**. The gateway returns an install key, shown once.
 3. Enable the **library-streaming** module.
 4. Set **Cinephage server address** and **Use HTTPS** so generated `.strm` URLs point at your instance, not at the gateway.
@@ -56,7 +56,7 @@ Usenet releases usually arrive as an NZB: a list of articles on a provider. Cine
 
 ### Add NNTP servers
 
-**Settings → Integrations → NNTP Servers → Add Usenet Server**.
+**Settings → Acquisition → NNTP Servers → Add Usenet Server**.
 
 | Field | Notes |
 |---|---|
@@ -102,7 +102,7 @@ There is no extraction pipeline in this build. Archives are not unpacked and pas
 releases are not opened; choose a release whose payload is the media file, or use a download client
 for compressed posts.
 
-**Settings → Integrations → Streaming** still shows the extraction-cache page - cached file count,
+**Settings → Library → File Management → Extraction Cache** still shows the extraction-cache page - cached file count,
 size, expired entries, and **Clean Expired Files** - but with extraction disabled the counts stay
 empty. The page copy still describes extraction in its "How Extraction Works" steps; the behaviour
 above is what the app actually does. The retention selector is fixed at the 48-hour default in this
@@ -134,14 +134,14 @@ http://192.168.1.10:3000/api/streaming/usenet/3f2a.../0?api_key=cph_xxxxxxxx
 
 ### The streaming API key
 
-The key in the URL is a media streaming API key, generated with **Generate API Keys** under **Settings → System → General** for the owner account. It is what lets a media server fetch a stream without a browser session. Without it, grabs that would produce a `.strm` are skipped with an explicit error: `Streaming API key not configured`.
+The key in the URL is a media streaming API key, generated with **Generate API Keys** under **Settings → Instance → General** for the owner account. It is what lets a media server fetch a stream without a browser session. Without it, grabs that would produce a `.strm` are skipped with an explicit error: `Streaming API key not configured`.
 
 Treat the key as a secret. Anyone who can read a `.strm` file can play anything the key can reach.
 
 ### What the media server needs
 
 - The `.strm` files must live inside a library the server scans. Cinephage writes them at the normal movie or episode path, so an existing library picks them up on its next scan.
-- The server must be able to reach the Cinephage address in the URL. If Cinephage is on another host or container, set **Cinephage server address** (`host:port`) and **Use HTTPS** under **Settings → System → Cinephage** - that value builds every generated URL.
+- The server must be able to reach the Cinephage address in the URL. If Cinephage is on another host or container, set **Cinephage server address** (`host:port`) and **Use HTTPS** under **Settings → Connections → Cinephage Network** - that value builds every generated URL.
 - Probing a `.strm` URL that resolves to a private address is blocked unless the host is allowed. The configured streaming origin is trusted automatically; list anything else in `STRM_PROBE_ALLOWED_HOSTS`.
 - Jellyfin direct-plays the extension-less URL. Do not rewrite it to end in `.m3u8`.
 
@@ -170,7 +170,7 @@ All three need a media server to be useful in practice. Cinephage is not a playe
 |---|---|
 | `.strm` exists, playback says file not found | The media server cannot reach the address in the URL; check `Cinephage server address` |
 | Playback fails after changing hostname | Run **Update .strm URLs** |
-| `Streaming API key not configured` on grab | Generate a streaming API key under **Settings → System** |
+| `Streaming API key not configured` on grab | Generate a streaming API key under **Settings → Instance → General** |
 | Hosted lookup returns no sources | Cinephage Network disabled, install not registered, or the release is not carried by the gateway |
 | Gateway rejects requests with an auth error | Build is behind the newest release; update, or set version/commit overrides |
 | Usenet playback starts, then stalls | Provider connection cap reached; raise **Max Connections** or add a second server |

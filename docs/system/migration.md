@@ -13,7 +13,7 @@ start:
 2. **Coexist.** Cinephage runs alongside them, and satellite tools that speak the arr API talk to
    Cinephage through the compatibility layer instead.
 
-For the first, **Settings → System → Radarr / Sonarr** does most of the work, from the running apps. It
+For the first, **System → Maintenance → Imports** does most of the work, from the running apps. It
 does not read a backup file, so import before you switch them off.
 
 ## What carries over
@@ -60,7 +60,7 @@ from hardlinks becomes two copies of everything.
 
 ### 3. Import from Radarr and Sonarr
 
-**Settings → System → Radarr / Sonarr**, one app at a time.
+**System → Maintenance → Imports**, one app at a time.
 
 1. Enter the address and the API key, and select **See what can be imported**. The app is only read, and
    neither is kept.
@@ -82,12 +82,12 @@ Running it again adds what is new and changes nothing that is there.
 
 ### 4. Check libraries and quality profiles
 
-**Settings → Library & Storage → Libraries** should list each folder, and **Quality Settings** the
+**Settings → Library → Libraries** should list each folder, and **Quality Settings** the
 profiles. Compare the scores of the profiles you rely on, above all when custom formats were left out.
 
 ### 5. Add indexers
 
-**Settings → Integrations → Indexers**. They are not part of the import: the old apps usually get them
+**Settings → Acquisition → Indexers**. They are not part of the import: the old apps usually get them
 from Prowlarr or Jackett, which Cinephage can [sync](/integrations/indexers) too.
 
 If your download client sorts by category, use the same category/label the old app used - otherwise
@@ -102,7 +102,7 @@ directory that Cinephage already loads: `/config/data/indexers/definitions/custo
 
 ### 6. Scan the library
 
-**Settings → Monitoring → Tasks → Library Scan**, or wait for the scheduled scan. What happens:
+**System → Maintenance → Tasks → Library Scan**, or wait for the scheduled scan. What happens:
 
 - Files in the folder of a title that is already in the library, such as an imported one, are matched to
   that title first.
@@ -148,7 +148,7 @@ http://<your-host>:3000/api/radarr
 http://<your-host>:3000/api/sonarr
 ```
 
-The **Settings → System → General** page shows both URLs, built from your External URL, with a copy button
+The **Settings → Instance → General** page shows both URLs, built from your External URL, with a copy button
 for each. The toggle above them is marked *WIP* for a reason: this layer exists so existing tools keep
 working, not because Cinephage is trying to be Radarr.
 
@@ -160,8 +160,12 @@ deliberate - an off feature should not advertise itself to a probing client.
 | Method | Where it works |
 |---|---|
 | `X-Api-Key: <key>` | Every route, including these |
-| `?apikey=<main key>` or `?api_key=<main key>` | **Only** on `/api/radarr/*` and `/api/sonarr/*` |
+| `?apikey=<key>` or `?api_key=<key>`, with the Radarr / Sonarr key or the main key | **Only** on `/api/radarr/*` and `/api/sonarr/*` |
 | Streaming key | Refused everywhere on this layer |
+
+Prefer the Radarr / Sonarr key over the main one. It opens this layer and nothing else, so an app that
+leaks it does not expose your settings or accounts. Create it in the **Radarr / Sonarr Compatibility**
+section; [API authentication](/reference/api/authentication#radarr--sonarr-api-key) lists what it still allows.
 
 The query-parameter form exists because Seerr/Jellyseerr and autobrr send the key that way. It is not
 accepted on the general API, because a key in a URL ends up in proxy logs and browser history.
@@ -191,7 +195,8 @@ Movies, on `/api/radarr/api/v3`:
 | `command` | GET, POST | See below; `command/{id}` is GET only |
 | `manualimport`, `parse`, `rename`, `diskspace`, `health` | GET | Import and housekeeping |
 | `notification` | GET, POST | Notification agents; PUT and DELETE on `notification/{id}`, GET on `notification/schema` |
-| `importlist`, `importlist/schema`, `exclusions/paged`, `remotepathmapping`, `tag`, `tag/detail`, `collection`, `credit`, `extrafile` | GET | Accepted so clients do not fail on them |
+| `tag` | GET, POST | Tags a client creates, such as the ones of **Tag Requests** in Seerr. They are not stored on movies or series, and Cinephage does not show them |
+| `importlist`, `importlist/schema`, `exclusions/paged`, `remotepathmapping`, `tag/detail`, `collection`, `credit`, `extrafile` | GET | Accepted so clients do not fail on them |
 | `system/status` | GET | Identity and version |
 
 Outside the v3 prefix, `/api/radarr/movie/{slug}` (legacy) and `/api/radarr/ping` exist for
@@ -203,7 +208,7 @@ Series, on `/api/sonarr/api/v3`, mirrors it with `series`, `series/{id}`, `serie
 ### What `health` reports
 
 `health` returns one entry per enabled integration that has a problem, from the same data as
-[Settings → Monitoring → Integrations](/integrations#all-integrations-on-one-page): `type` is `error`
+[System → Monitoring → Integration health](/integrations#all-integrations-on-one-page): `type` is `error`
 when it is failing and `warning` when it is degraded. An empty list means nothing is wrong. Disabled
 and never-tested integrations are left out.
 
@@ -260,9 +265,9 @@ real history (last 200), so a client polling for completion sees a settled statu
 
 | Tool | What to configure |
 |---|---|
-| Seerr / Jellyseerr / Overseerr | Add a Radarr server: URL `http://<host>:3000/api/radarr`, your main API key, and a root folder path that exists in Cinephage |
+| Seerr / Jellyseerr / Overseerr | Add a Radarr server: URL `http://<host>:3000/api/radarr`, the Radarr / Sonarr API key, and a root folder path that exists in Cinephage |
 | Sonarr-side requests in the same tool | URL `http://<host>:3000/api/sonarr`, same key |
-| autobrr | Radarr/Sonarr connection with the main key; `release/push` accepts the grab |
+| autobrr | Radarr/Sonarr connection with the same key; `release/push` accepts the grab |
 | Bazarr | Not applicable - subtitles are built in, see [Subtitles](/integrations/subtitles) |
 | Prowlarr | Not needed - indexers are managed here |
 
@@ -277,7 +282,7 @@ invent one.
 3. Add root folders, libraries, quality profiles, download clients, indexers.
 4. Run a library scan, then clear Unmatched Files.
 5. Regenerate sidecars if your media server reads them.
-6. Point satellite tools at `/api/radarr` and `/api/sonarr` with the main key.
+6. Point satellite tools at `/api/radarr` and `/api/sonarr` with the Radarr / Sonarr key.
 7. Leave the old apps installed but stopped for a month.
 8. Keep a configuration export from Cinephage once it is configured - see
    [Backup and restore](/system/backup-restore).

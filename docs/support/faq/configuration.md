@@ -30,19 +30,19 @@ They answer different questions and the app resolves them in a fixed order.
 
 - **`ORIGIN`** feeds Cinephage's own CSRF and trusted-origin logic. It does not tell the server how to build URLs - that comes from the request itself.
 - **`BETTER_AUTH_URL`** is the base URL handed to the auth layer for callbacks, redirects and cookie decisions. It is also trusted as an origin.
-- **External URL** (**Settings → System → General**) is the public address stored in the database. It is the auth base URL fallback when neither `BETTER_AUTH_URL` nor `ORIGIN` is set, and it takes priority for links sent by email such as password reset.
+- **External URL** (**Settings → Instance → General**) is the public address stored in the database. It is the auth base URL fallback when neither `BETTER_AUTH_URL` nor `ORIGIN` is set, and it takes priority for links sent by email such as password reset. It is also trusted as an origin.
 
 Resolution order for the auth base URL: `BETTER_AUTH_URL`, then `ORIGIN`, then the saved External URL, then a localhost fallback. If all four are wrong, sign-in links and redirects point at a host that does not exist.
 
 :::tip
-The External URL is also the fallback for every link the app generates - M3U playlists, XMLTV guides, `.strm` files and the calendar feed - when **Cinephage server address** under **Settings → System → Cinephage** is empty. That is why a stale value there breaks playback long after login works.
+The External URL is also the fallback for every link the app generates - M3U playlists, XMLTV guides, `.strm` files and the calendar feed - when **Cinephage server address** under **Settings → Connections → Cinephage Network** is empty. That is why a stale value there breaks playback long after login works.
 
 It matters for calendar feeds in particular: Google Calendar fetches the feed from the public internet, so a `192.168.x.x` or `.lan` address works for a phone calendar and fails for Google. The subscription payload reports whether the URL is LAN-only for exactly that reason.
 :::
 
 ## Why does the login page reload instead of signing me in?
 
-Because the browser and the app disagree about the origin, so an unsafe request is refused. Cinephage compares the `Origin` header on POST requests with the request's own origin, and only accepts a different origin if it is one you configured (`ORIGIN`, `BETTER_AUTH_URL`, `BETTER_AUTH_TRUSTED_ORIGINS`). A mismatch gets a 403 with `Cross-site POST form submissions are forbidden`.
+Because the browser and the app disagree about the origin, so an unsafe request is refused. Cinephage compares the `Origin` header on POST requests with the request's own origin, and only accepts a different origin if it is one you configured (`ORIGIN`, `BETTER_AUTH_URL`, `BETTER_AUTH_TRUSTED_ORIGINS` or the External URL setting). A mismatch gets a 403 with `Cinephage does not accept changes from https://cinephage.example.com`, and the log shows the address of the browser next to the one the server sees. Version 0.19.0 and earlier answer `Cross-site POST form submissions are forbidden` instead, write nothing to the log and do not look at the External URL.
 
 The usual cause is a reverse proxy that terminates TLS: the browser sends `https://cinephage.example.com`, the app computes `http://` because that is what the socket says. Two fixes, in order of preference:
 
@@ -73,7 +73,7 @@ If you want to be able to rotate the auth secret without that cost, set a dedica
 ENCRYPTION_MASTER_KEY=<32 random bytes, base64>
 ```
 
-When it is set, credentials are encrypted with it instead of with a key derived from `BETTER_AUTH_SECRET`, and rotating the auth secret only costs you sessions. To rotate the master key itself, put the old value in `ENCRYPTION_PREVIOUS_KEYS`, save the new one, then run the **Rotate Credential Encryption** task under **Settings → Monitoring → Tasks** and clear the old value afterwards.
+When it is set, credentials are encrypted with it instead of with a key derived from `BETTER_AUTH_SECRET`, and rotating the auth secret only costs you sessions. To rotate the master key itself, put the old value in `ENCRYPTION_PREVIOUS_KEYS`, save the new one, then run the **Rotate Credential Encryption** task under **System → Maintenance → Tasks** and clear the old value afterwards.
 
 :::danger
 Back up `BETTER_AUTH_SECRET` and `ENCRYPTION_MASTER_KEY` outside the container. A database backup without them restores your library but not your integrations.
@@ -95,7 +95,7 @@ Every file the app writes - imports, `.strm` files, subtitles, the database - is
 
 Because the container runs with `umask 077`. That is deliberate - the database, logs and browser cache hold credentials - but a file copied under that umask would land `0600` and be unreadable by a media server running as a different UID.
 
-The import path handles it: every transferred file is normalised after the copy or move, to `0644` by default. Three settings under **Settings → Library & Storage → File Management → File Permissions** change what that mode is:
+The import path handles it: every transferred file is normalised after the copy or move, to `0644` by default. Three settings under **Settings → Library → File Management → File Permissions** change what that mode is:
 
 | Setting | Result |
 |---|---|
@@ -117,7 +117,7 @@ The image carries the build-time value as `CINEPHAGE_BASE_PATH` for its health c
 
 ## Where do I put the TMDB key?
 
-**Settings → System → Metadata Providers**. The Discover page, library search and the setup prompts all link there when no key is set. Music metadata comes from MusicBrainz and needs no key; TheTVDB is optional and only adds air times to episodes.
+**Settings → Connections → Metadata Providers**. The Discover page, library search and the setup prompts all link there when no key is set. Music metadata comes from MusicBrainz and needs no key; TheTVDB is optional and only adds air times to episodes.
 
 ## How do I change the timezone or log verbosity?
 
@@ -126,10 +126,10 @@ Both are environment variables, not settings:
 | Variable | Effect |
 |---|---|
 | `TZ` | Timezone for scheduled tasks and log timestamps. Use a TZ database name (`Europe/London`) |
-| `LOG_LEVEL` | Minimum level written to the process output (console/container logs); defaults to `info` in production, `debug` in development. Persisted log capture has its own level in the Logs page |
+| `LOG_LEVEL` | Minimum level written to the process output (console/container logs); defaults to `info` in production, `debug` in development. Persisted log capture has its own level under Data retention |
 | `LOG_INCLUDE_STACK` | Include stack traces in error entries |
 | `LOG_SENSITIVE` | Disable redaction of secrets in logs. Debugging only |
 
-Log verbosity can also be filtered in the UI from **Settings → Monitoring → Logs**, which shows the live stream and lets you hide levels you do not care about. The same page's settings control the persisted **Minimum Level Captured** (default `info`; entries below it are not written to disk) and log retention, independently of `LOG_LEVEL`. A wrong `TZ` shows up as tasks firing at the wrong hour and timestamps that do not match your wall clock.
+Log verbosity can also be filtered in the UI from **System → Monitoring → Logs**, which shows the live stream and lets you hide levels you do not care about. **Settings → Instance → Data retention** controls the persisted **Minimum Level Captured** (default `info`; entries below it are not written to disk) and log retention, independently of `LOG_LEVEL`. A wrong `TZ` shows up as tasks firing at the wrong hour and timestamps that do not match your wall clock.
 
 Where to go next: [Environment variables](/reference/environment-variables) for the complete list, and [Users and auth](/system/users-and-auth) for sessions, roles and single sign-on.

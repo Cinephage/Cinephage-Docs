@@ -25,7 +25,7 @@ encode". The cost is that you have to think in numbers.
 
 ## Editing a profile
 
-Profiles live under **Settings → Library & Storage → Quality Settings**, on the **Profiles** tab.
+Profiles live under **Settings → Quality & filtering → Quality Settings**, on the **Profiles** tab.
 The list shows every profile with its tags and a default marker; the row actions open the editor,
 set the profile as default, or delete it.
 
@@ -114,7 +114,7 @@ profile - **Balanced** unless you have marked another as default.
 
 ## Creating a profile
 
-1. Open **Settings → Library & Storage → Quality Settings → Profiles**.
+1. Open **Settings → Quality & filtering → Quality Settings → Profiles**.
 2. Select **Add Profile**.
 3. Give it a name and, if you like, a description. Names must be unique; a duplicate is rejected
    with "Profile with name '…' already exists".

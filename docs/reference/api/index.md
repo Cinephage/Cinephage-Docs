@@ -15,7 +15,7 @@ WebSocket endpoint - real-time updates are Server-Sent Events.
 
 ## Quick start
 
-1. Open **Settings → System → General** in Cinephage and create a **Main API key**.
+1. Open **Settings → Instance → General** in Cinephage and create a **Main API key**.
 2. Send it in the `x-api-key` header on native routes:
 
    ```bash
@@ -73,14 +73,14 @@ stream from a dead one.
 | Shape | Cinephage's own: `success`, `error`, `code` | The \*arr shape the client expects, including `system/status`, `movie`, `series`, `queue`, `release` |
 | Versioning | None in the path | Fixed `v3` |
 | Key in query string | Only on token playback/calendar routes (`api_key`) | Yes - `apikey` or `api_key`, because Seerr-style clients send it that way |
-| Can be disabled | No | Yes - Settings → System → General |
+| Can be disabled | No | Yes - Settings → Instance → General |
 | When disabled | - | Every route answers `404` with `{"message":"Not Found"}` |
 
 The arr layer is off by default, and it is a convenience rather than a product goal: the source
 file that owns the setting says plainly that arr-client expectations never override Cinephage
 behaviour, so treat these routes as best-effort. Turning it on is covered in
 [System settings](/system/settings) - the toggle is **Radarr / Sonarr Compatibility** under
-**Settings → System → General**, stored in the database and read on every request, so it takes
+**Settings → Instance → General**, stored in the database and read on every request, so it takes
 effect without a restart.
 
 Leaving it off is worth considering: those routes are admin-only and expose write access to your

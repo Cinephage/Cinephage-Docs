@@ -50,7 +50,7 @@ The login page offers whichever methods are configured:
 | Method | Needs | Notes |
 |---|---|---|
 | Username and password | Nothing | Local accounts; can be hidden once SSO is on (`/login?local=1` still shows it) |
-| Plex | A Plex server configured under **Settings → Integrations → Media Servers** with Plex sign-in enabled | Uses the Plex PIN flow; a blocked pop-up answers "Your browser blocked the Plex pop-up" |
+| Plex | A Plex server configured under **Settings → Connections → Media Servers** with Plex sign-in enabled | Uses the Plex PIN flow; a blocked pop-up answers "Your browser blocked the Plex pop-up" |
 | Jellyfin Quick Connect | A Jellyfin server configured with Jellyfin sign-in enabled | Shows a code to enter in Jellyfin; the code expires |
 | Emby | An Emby server configured with Emby sign-in enabled | Username and password are checked against Emby |
 | Single sign-on (OpenID Connect) | Issuer URL, client ID, secret | Button label is configurable |
@@ -73,12 +73,12 @@ From then on the login page asks for a code after the password. A browser can be
 
 - The code is only asked after a **password**. Signing in through Plex, Jellyfin, Emby or single sign-on relies on that provider's own two-factor.
 - API keys are not affected.
-- For someone who lost both their phone and their recovery codes, an admin turns it off from that user's page under **Settings → Users**. The person signs in with the password alone and can turn it on again.
+- For someone who lost both their phone and their recovery codes, an admin turns it off from that user's page under **Users**. The person signs in with the password alone and can turn it on again.
 - An admin who is locked out runs `reset-admin-password.js` on the server, which also turns it off. See [I forgot my password](/support/faq/troubleshooting#i-forgot-my-password-how-do-i-get-back-in).
 
 ### Single sign-on
 
-Under **Settings → Users**. Required to enable are the issuer URL and client ID; the client secret is
+Under **Users → Sign-in**. Required to enable are the issuer URL and client ID; the client secret is
 normally needed by confidential providers, and the page shows the redirect URI to register with your
 provider. Three switches decide how accounts are created and mapped:
 
@@ -109,10 +109,11 @@ edits for those fields.
 Sessions are rows in the database, not signed cookies with an embedded payload. A session lasts **7
 days** and its expiry is pushed forward once per day while it is in use. Cookie caching is off, which
 means every request re-reads the session - that is why a ban, a demotion, a password change or
-"sign out everywhere" takes effect on the next request instead of when the cookie expires.
+signing a device out takes effect on the next request instead of when the cookie expires.
 
-Each account's page lists its active sessions with the device class (desktop, tablet, phone), marks the
-current one, and offers **Revoke** per session and **Sign out everywhere** for all of them.
+Everyone finds the devices signed in to their own account under **Profile → Devices**. Each can be renamed
+or signed out there, and the current one is marked. An admin does not see the devices of others: a new
+password, a ban or a demotion signs an account out everywhere.
 
 ## Bans
 
@@ -138,7 +139,7 @@ reason (default "Banned by an administrator"). What happens:
 
 ### Password reset
 
-Reset links are email, so they need two things: an SMTP server under **Settings → System → General**
+Reset links are email, so they need two things: a mail server under **Settings → Connections → Notifications**
 and a base URL - the External URL, or `BETTER_AUTH_URL` / `ORIGIN`. With either missing, the **Forgot
 password?** link is not rendered at all rather than offering a flow that cannot finish. The reset URL
 is built from that base URL, never from the request's `Host` header, because that header can be forged.
@@ -181,7 +182,7 @@ for "continue watching" style features and for the Plex sign-in path.
 
 ### Importing users from a media server
 
-**Settings → Users → Import users** reads the server's user directory and offers to create local
+**Users → Import users** reads the server's user directory and offers to create local
 accounts for it.
 
 1. Choose the server. Only servers whose type exposes a user directory are offered.
@@ -205,11 +206,12 @@ preview cannot produce a duplicate or a hijacked link.
 
 ## API keys
 
-Three kinds of key exist, all managed by the same key store:
+Four kinds of key exist, all managed by the same key store:
 
 | Key | Scope | Used by |
 |---|---|---|
-| Main API Key | `default: ['*']` - everything | Scripts, satellite apps, the arr-compatible layer |
+| Main API Key | `default: ['*']` - everything | Scripts, and anything that needs the whole API |
+| Radarr / Sonarr API Key | `arr` - only `/api/radarr/*` and `/api/sonarr/*` | Seerr, autobrr and other apps that expect a Radarr or Sonarr server; created on demand |
 | Media Streaming API Key | `livetv`, `streaming` | `.strm` files, M3U/XMLTV exports, HDHomeRun lineups, media servers |
 | Calendar Feed | `calendar: read` | A per-account iCalendar subscription; created on first use |
 
@@ -240,7 +242,7 @@ API-side rules and [Rate limiting](/reference/api/rate-limiting) for the general
 ## Adding the first user after setup
 
 1. Sign in as an admin.
-2. **Settings → Users → Add User**: username, email, password (or **Generate**), role.
+2. **Users → Add User**: username, email, password (or **Generate**), role.
 3. Hand over the password. They can change it under **Profile**, upload an avatar, and link a media
    server account themselves.
 

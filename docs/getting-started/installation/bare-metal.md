@@ -86,7 +86,7 @@ With no `DATA_DIR` set, everything lives under `./data` relative to the working 
   cinephage.db-shm
   avatars/                  user-uploaded profile avatars
   backups/pre-update/       automatic pre-migration backups, 5 kept
-  backups/scheduled/        backups from Settings → System → Backup & Restore
+  backups/scheduled/        backups from System → Maintenance → Backup & Restore
   cache/tmdb-images/        cached TMDB artwork
   indexers/definitions/     bundled + custom indexer YAML
   external-lists/presets/   smart list presets

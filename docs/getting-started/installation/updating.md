@@ -12,7 +12,7 @@ schema is brought up to date by the application on the first request after the n
 
 Three things prevent most upgrade problems:
 
-1. **Back up the database.** Take a backup in **Settings → System → Backup & Restore**, or copy the
+1. **Back up the database.** Take a backup in **System → Maintenance → Backup & Restore**, or copy the
    whole config volume while the container is stopped:
 
    ```bash
@@ -147,9 +147,9 @@ route.
 Check these in order:
 
 1. **Version** in the sidebar footer matches what you pulled.
-2. **Settings → Monitoring → Logs** for errors in the last few minutes, especially `[SchemaSync]` and
+2. **System → Monitoring → Logs** for errors in the last few minutes, especially `[SchemaSync]` and
    any worker that failed to start.
-3. **Settings → Monitoring → Tasks** to confirm the scheduled jobs are registered.
+3. **System → Maintenance → Tasks** to confirm the scheduled jobs are registered.
 4. **Activity** for downloads that were mid-import during the restart. The download monitor re-checks
    the client's queue on its next poll, so a completed download that missed its import is picked up
    again rather than stranded.

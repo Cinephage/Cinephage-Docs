@@ -9,7 +9,7 @@ An indexer is where Cinephage asks for releases. Each one is a tracker or Usenet
 a YAML definition that knows how to search it, how to log in, and how to translate its categories
 into the Newznab tree the rest of the app understands.
 
-Configure them at **Settings → Integrations → Indexers**.
+Configure them at **Settings → Acquisition → Indexers**.
 
 ## How definitions work
 
@@ -49,7 +49,8 @@ The file format is documented field by field at
 3. Set **URL**. A definition with one link gives you a text field; a definition with several gives
    you a dropdown of mirrors, with the default marked. The `+N failovers` label counts the
    alternates Cinephage will try if the chosen URL stops answering.
-4. Set **Priority** (1–100, lower is searched first) and, if you need it, **Rate limit**.
+4. Set **Priority** (1–100, lower is searched first) and, if you need them, **Rate limit**,
+   **Daily requests** and **Daily grabs**. See [Rate limits](#rate-limits).
 5. Fill in **Authentication**. The fields are whatever the definition declares: an **API Key**, a
    **Username** and **Password**, a **2FA code**, a session **cookie**, or tracker-specific extras
    such as a freeleech-only checkbox or a sort order.
@@ -134,8 +135,30 @@ rate.
 
 When an indexer answers with its own quota message - "daily limit reached", "too many requests",
 "rate limit exceeded" - Cinephage treats it as authoritative rather than flaky: the indexer is
-disabled immediately with the **Quota reached** badge and retried after the next UTC midnight,
-which is when most quotas reset.
+disabled immediately with the **Quota reached** badge. It is retried after the time the indexer asked
+for in `Retry-After`, but at least a minute and at most a day later. Without such a time it is
+retried after the next UTC midnight, which is when most quotas reset. A plain HTTP `429` answer
+counts as a quota message too.
+
+### Daily limits
+
+When your account allows a fixed number of API calls or downloads per day, enter them in **Daily
+requests** and **Daily grabs**, so that Cinephage stops before the site refuses. Both are blank by
+default, which means no limit.
+
+- **Daily requests** counts what searches and connection tests send to the indexer. A repeated attempt
+  counts again. When the limit is used up, no search asks the indexer.
+- **Daily grabs** counts the NZB and torrent files fetched from the indexer. A download that failed
+  does not count, and neither does a magnet link. When the limit is used up, automatic searches skip
+  the indexer. You can still search it by hand, but a grab that needs a file from it is refused with
+  `Daily grab limit of … reached`.
+
+The counts start over at midnight UTC and survive a restart. They hold only what Cinephage itself
+used: when another app shares the account, set the limits lower. Counting starts when you set a
+limit, so what was used earlier that day is not included.
+
+While a limit is used up, the indexer shows **Quota reached**, and the hover text says when the limit
+starts over. This is not counted as a failure of the indexer.
 
 ## Test an indexer
 
@@ -168,7 +191,7 @@ Each indexer carries a status that survives restarts:
 | **Healthy** | Last requests succeeded |
 | **Degraded** | One or more recent failures, not yet auto-disabled |
 | **Unhealthy** | Three consecutive failures and auto-disabled until the backoff expires |
-| **Quota reached** | The indexer reported an exhausted quota; disabled until the next UTC midnight |
+| **Quota reached** | The indexer reported an exhausted quota, or your own daily limit for it is used up. The hover text says until when |
 | **Disabled** | Turned off by you |
 
 After three consecutive failures the indexer is skipped from searches and retried on an exponential
@@ -190,7 +213,7 @@ a host fails to solve three times in a row, it is put into a cool-down that star
 doubles up to 6 hours; once a cool-down ends, the next failure starts the following, longer one. In
 the meantime the indexer is reported as Cloudflare-blocked instead of burning CPU.
 
-Turn it on and tune it at **Settings → System → Captcha Solver**. The behaviour, the settings and
+Turn it on and tune it at **Settings → Acquisition → Captcha Solver**. The behaviour, the settings and
 the limits are covered on [Captcha solver](/integrations/captcha).
 
 ## Importing from Prowlarr or Jackett
@@ -204,7 +227,7 @@ re-adding every tracker. Cinephage imports the indexers from that instance and k
 - The imported entry is addressed through the manager, not the tracker: its URL is the Prowlarr or
   Jackett proxy path, so changing a tracker's address happens upstream and the local row follows.
 
-Imported indexers still get their own priority, rate limit and search toggles locally.
+Imported indexers still get their own priority, rate limit, daily limits and search toggles locally.
 
 ## Streaming indexers
 

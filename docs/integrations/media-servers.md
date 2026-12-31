@@ -22,7 +22,7 @@ A connection does not make Cinephage a player. Playback stays in the media serve
 
 ## Add a server
 
-1. Open **Settings → Integrations → Media Servers** and select **Add Media Server**.
+1. Open **Settings → Connections → Media Servers** and select **Add Media Server**.
 2. Pick Jellyfin, Emby, or Plex.
 3. Fill in **Name**, **Host**, and **API Key**.
 4. Select **Test** before saving. The test connects with the values in the form, reads the server name and version, and reports the result; for a saved server it also records the last test time and outcome.
@@ -108,7 +108,7 @@ Cinephage pulls statistics from every enabled server on a six-hour interval and 
 
 These values feed the storage and playback views and the "unplayed" insight. The sync is read-only against the server; it is not a library import, and it does not create movies or episodes.
 
-The **Sync Servers** button on **Settings → Monitoring → Storage Status** runs the same job immediately. Progress is streamed to the page while it runs.
+The **Sync Servers** button on **System → Monitoring → Status** runs the same job immediately. Progress is streamed to the page while it runs.
 
 ## Sign-in with a media server
 
@@ -120,7 +120,7 @@ Each server has its own toggle, and they are independent of notifications:
 | **Allow sign in with Emby** | Adds a username and password button to the login page |
 | **Allow sign in with Plex** | Adds a Plex button for accounts this server is shared with |
 
-Sign-in only authenticates. Whether a new account is created, and with which permissions, is decided under **Settings → Users**. See [Users and authentication](/system/users-and-auth).
+Sign-in only authenticates. Whether a new account is created, and with which permissions, is decided under **Users**. See [Users and authentication](/system/users-and-auth).
 
 Linking a Jellyfin account uses Quick Connect: Cinephage shows a short code, the user enters it in Jellyfin, and Cinephage stores the server user id and a username snapshot. No password and no Jellyfin access token are stored. If a server has Quick Connect disabled, an administrator can assign the link from the user's page instead.
 
@@ -140,7 +140,7 @@ Linking a Jellyfin account uses Quick Connect: Cinephage shows a short code, the
 | Test fails with 401 or 403 | Key belongs to a different server, or was revoked | Create a new key on that server and re-enter it |
 | Test succeeds, imports do not appear | Path mapping missing or wrong | Compare the logged path with the server's library path |
 | Plex rescans everything on each import | The reported path is outside every library section | Add a mapping that lands inside the Plex section path |
-| Statistics never update | Server disabled, or the sync never ran | Enable the server and run **Sync Servers** on Settings → Monitoring → Storage Status |
+| Statistics never update | Server disabled, or the sync never ran | Enable the server and run **Sync Servers** on System → Monitoring → Status |
 
 ## Related
 

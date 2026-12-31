@@ -45,7 +45,7 @@ and the API client fails with `TMDB API Key not configured` until a key is store
 1. Create a free account at [themoviedb.org](https://www.themoviedb.org/settings/api).
 2. Request an API key (the free developer tier is enough).
 3. Paste the **API Key (v3 auth)** value into
-   **Settings → System → Metadata Providers → TMDB**.
+   **Settings → Connections → Metadata Providers → TMDB**.
 
 TheTVDB is optional and supplies the broadcast air time TMDB does not carry, so the calendar and
 episode tables can show a local start time. Music metadata uses MusicBrainz, which needs no key.

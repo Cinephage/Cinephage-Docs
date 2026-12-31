@@ -7,7 +7,7 @@ description: Rules that delete what was watched, or what nobody plays. Off until
 
 Cleanup rules free space by deleting movies, episodes or whole shows after they were watched, or when nobody ever played them. **There is no rule by default, and a new rule is off**: nothing is deleted until an admin has seen the list of what would go and turned the rule on.
 
-Open **Settings → Library & Storage → Cleanup**.
+Open **Settings → Library → Cleanup**.
 
 ## A rule
 

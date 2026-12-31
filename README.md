@@ -25,12 +25,12 @@ The site is built with [Docusaurus 3](https://docusaurus.io/) and deployed to [C
 
 The documentation follows the [Diataxis](https://diataxis.fr/) framework and lives in `docs/`:
 
-- **Getting started** - requirements, Docker and bare-metal installs, first run, adding media and the interface tour
-- **Libraries & content** - movies, TV, music, Discover, smart lists, requests, calendar, activity, unmatched files and existing libraries
+- **Getting started** - requirements, installing with one command, on Docker, Proxmox, Unraid, Synology or bare metal, updating, first run, adding media and the interface tour
+- **Libraries & content** - movies, TV, music, Discover, smart lists, requests, calendar, activity, cleanup, unmatched files and existing libraries
 - **Integrations** - indexers, download clients, media servers, subtitles, notifications, metadata, captcha and streaming
 - **Quality & files** - quality profiles, custom formats, scoring, delay profiles, blocklist, naming and file management
 - **Live TV** - portal accounts, channels, EPG, M3U/XMLTV exports and HDHomeRun emulation
-- **System** - settings, users and auth, tasks and logs, backups, performance, migration and troubleshooting
+- **System** - settings, telemetry, users and auth, tasks and logs, backups, performance, migration and troubleshooting
 - **Reference** - environment variables, HTTP API, YAML formats and the database schema
 - **Explanation** - architecture, concepts, search pipeline, quality scoring, workers and design decisions
 - **Help & support** - FAQ, releases, roadmap and getting help
@@ -40,7 +40,7 @@ The documentation follows the [Diataxis](https://diataxis.fr/) framework and liv
 ## How it works
 
 - **Auto-deploy** - every push to `main` deploys the site to Cloudflare Workers
-- **Build checks** - GitHub Actions runs `npm run typecheck`, `npm test`, `npm run docs:check` and `npm run build` on pushes and pull requests
+- **Build checks** - GitHub Actions runs `npm run typecheck`, `npm test`, `npm run docs:check` and `npm run build` on pushes and pull requests to `main`
 - **API reference** - `npm run build` and `npm start` regenerate the endpoint reference from `static/openapi.json`: every endpoint, schema, auth requirement and example, with the OpenAPI 3.1 document at `/openapi.json`
 - **Source sync** - a scheduled workflow updates the `repos/` submodules, regenerates `static/openapi.json` from the `dev` branch and runs `npm run docs:sync` every 6 hours
 - **Release, changelog and roadmap sync** - `scripts/sync-docs.mjs` rewrites the marker blocks in `docs/support/releases.md`, `changelog.md` and `roadmap.md`, plus the Docker tag rows on the releases page
@@ -52,14 +52,16 @@ The rest of the prose is hand-written from the application source.
 
 The easiest way to contribute is to click **"Edit this page"** at the bottom of any page on the [live site](https://docs.cinephage.net) - it opens the file directly in GitHub for editing.
 
-For larger changes, fork the repository, create a branch and submit a pull request. All pull requests are built and verified before merging.
+For larger changes, fork the repository, create a branch and submit a pull request. Pages about features that are not released yet go to `dev`, corrections of the released version to `main`. GitHub builds and checks pull requests to `main`; for `dev`, run the checks below yourself.
+
+If you use an AI agent, it must follow [AGENTS.md](AGENTS.md). You remain the author: read the whole diff before you open the pull request.
 
 <details>
 <summary><strong>Local development</strong></summary>
 
 <br>
 
-**Prerequisites:** Node.js >= 20, npm
+**Prerequisites:** Node.js 26 (the version in `.nvmrc`; 22.19 is the oldest the tools accept), npm
 
 ```bash
 # Install dependencies

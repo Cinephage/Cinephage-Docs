@@ -27,7 +27,7 @@ Thirteen providers are registered at build time. Each one carries its own langua
 | Betaseries | API token | French, TV only, matched through TVDB |
 | Assrt | API token | Chinese |
 
-A fresh install has no provider configured. Add the ones whose coverage you want under **Settings → Integrations → Subtitle Providers**; a provider that needs a key stays unusable until one is entered.
+A fresh install has no provider configured. Add the ones whose coverage you want under **Settings → Library → Languages & subtitles → Subtitle Providers**; a provider that needs a key stays unusable until one is entered.
 
 ### Provider settings
 
@@ -50,7 +50,7 @@ A language profile is a reusable pair of lists:
 
 A requirement may be marked as the **cutoff**. Subtitles are acquired for every listed language in order, but once the cutoff requirement is satisfied, later requirements are not pursued. Each requirement can carry its own **minimum score**; the profile-level default is 70.
 
-Profiles are managed under **Settings → Library & Storage → Media Languages**. One profile is the instance default and applies to any item without a more specific assignment. Assignment order, most specific first:
+Profiles are managed under **Settings → Library → Languages & subtitles**. One profile is the instance default and applies to any item without a more specific assignment. Assignment order, most specific first:
 
 1. A subtitle requirement override stored on the movie, series, or episode.
 2. A language profile assigned to the item.
@@ -111,7 +111,7 @@ Storage rules for the database row:
 
 The library scan runs ffprobe over each file and records the subtitle streams it finds - codec and language - in the file's media info. Those languages are visible on the file card and are used when deciding whether extraction is worth trying.
 
-Three settings under **Settings → Library & Storage → Media Languages** change what happens next:
+Three settings under **Settings → Library → Languages & subtitles** change what happens next:
 
 | Setting | Effect |
 |---|---|

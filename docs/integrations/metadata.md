@@ -33,7 +33,7 @@ TMDB is the identity source. A movie or series without a TMDB id cannot be added
 
 ### Enter it
 
-1. Open **Settings → System → Metadata Providers**.
+1. Open **Settings → Connections → Metadata Providers**.
 2. Select **TMDB** and paste the key.
 3. Save. The key is validated on the next request; an invalid key produces `TMDB API Key not configured` or a 401 in the log.
 
@@ -49,9 +49,9 @@ TMDB returns localized titles and overviews when asked. Three settings control w
 
 | Setting | Where | Effect |
 |---|---|---|
-| **Metadata Language** | Settings → Library & Storage → Media Languages | Language and region for titles, overviews, and artwork |
-| **Region** | Settings → Library & Storage → Media Languages | Two-letter country code for release dates and watch providers |
-| **Show Original Titles by Default** | Settings → Library & Storage → Media Languages | Displays the original title instead of the localized one when an item has no explicit preference |
+| **Metadata Language** | Settings → Library → Languages & subtitles | Language and region for titles, overviews, and artwork |
+| **Region** | Settings → Library → Languages & subtitles | Two-letter country code for release dates and watch providers |
+| **Show Original Titles by Default** | Settings → Library → Languages & subtitles | Displays the original title instead of the localized one when an item has no explicit preference |
 
 A single movie or series can override the metadata language on its edit page. The override is stored on the item (`metadata_language`, `metadata_language_mode`, `metadata_language_value`), so changing the instance default later does not rewrite items that were set deliberately.
 
@@ -92,7 +92,7 @@ Deleting the cache directory is safe; it refills on demand.
 TVDB is optional and deliberately narrow. Its main job is the broadcast schedule: air time, air days, and network for a series, because TMDB has no air time field. It also supplies the aired-order numbering for series set to the TVDB [episode numbering](/libraries/tv#episode-numbering).
 
 1. Create a TVDB v4 API key at thetvdb.com.
-2. Enter it under **Settings → System → Metadata Providers → TVDB**. The form has no PIN field: the
+2. Enter it under **Settings → Connections → Metadata Providers → TVDB**. The form has no PIN field: the
    login call sends a subscriber PIN only if `tvdb_api_pin` is already present in the settings store.
 
 The key is stored as `tvdb_api_key` (and a PIN, when set, as `tvdb_api_pin`), both encrypted. A v4 session token is cached for 12 hours and refreshed well inside its validity. Identity, overviews, and release windows stay TMDB's job - TVDB is never consulted for those.
@@ -103,7 +103,7 @@ Without a TVDB key, series have no air time. The calendar falls back to episode 
 
 Trakt is optional. It supplies lists, not metadata: public lists for [smart lists](/libraries/smart-lists), and the watchlists users link to turn into [requests](/libraries/requests#watchlists).
 
-1. Create an application on Trakt, with the redirect address shown under **Settings → System → Metadata Providers → Trakt**.
+1. Create an application on Trakt, with the redirect address shown under **Settings → Connections → Metadata Providers → Trakt**.
 2. Copy its client ID and client secret there. Public lists only need the client ID.
 
 The secret is stored encrypted.
@@ -113,7 +113,7 @@ The secret is stored encrypted.
 IMDb has no free API, so IMDb's season and episode numbering is read through OMDb. It is only used for series set to the IMDb [episode numbering](/libraries/tv#episode-numbering).
 
 1. Request a key at omdbapi.com. The free tier allows 1,000 requests a day.
-2. Enter it under **Settings → System → Metadata Providers → OMDb (IMDb numbering)**.
+2. Enter it under **Settings → Connections → Metadata Providers → OMDb (IMDb numbering)**.
 
 The key is stored encrypted and included in configuration backups. Without it, the IMDb numbering is shown as not configured and cannot be selected.
 
@@ -136,7 +136,7 @@ If another client shares the same public address - Lidarr, Picard, a Jellyfin pl
 
 ## Anime enrichment
 
-AniList and MAL (through the Jikan mirror) add anime-specific data: alternate title variants (romaji, English, native), cover and banner art, studio, country of origin, and anime-specific status. Both sit behind a single toggle under **Settings → System → Metadata Providers**, enabled by default (`animeEnrichmentEnabled`).
+AniList and MAL (through the Jikan mirror) add anime-specific data: alternate title variants (romaji, English, native), cover and banner art, studio, country of origin, and anime-specific status. Both sit behind a single toggle under **Settings → Connections → Metadata Providers**, enabled by default (`animeEnrichmentEnabled`).
 
 Neither provider replaces TMDB identity. They enrich an item that already has a TMDB id. Disabling the toggle stops the extra lookups; existing enriched fields stay as they are.
 

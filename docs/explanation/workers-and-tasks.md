@@ -24,6 +24,7 @@ Tasks decide *when* something runs. Workers bound *how much* runs at once.
 | `upgrade` | Upgrade Search | 168 h (weekly) | yes |
 | `newEpisode` | New Episode Check | 1 h | yes |
 | `cutoffUnmet` | Cutoff Unmet Search | 24 h | yes |
+| `releaseFeedSync` | Release Feed Sync | 15 min | yes |
 | `pendingRelease` | Pending Release Processing | 15 min | yes |
 | `smartListRefresh` | Smart List Refresh | 1 h | yes |
 | `missingSubtitles` | Missing Subtitles Search | 6 h | yes |
@@ -42,6 +43,8 @@ Tasks decide *when* something runs. Workers bound *how much* runs at once.
 The two intervals that cannot be edited, and the one with a floor, have a reason: a full metadata refresh fetches TMDB data per episode across the whole library, so 24 hours is a floor rather than a suggestion; history cleanup and database backup are cheap and safe at a fixed cadence.
 
 `smartListRefresh` runs hourly but does not refresh every list hourly. Each smart list carries its own `refresh_interval_hours` and the task checks which ones are due.
+
+`releaseFeedSync` starts disabled. Every run sends at least one request to each indexer it asks, which an account with a daily request limit has to be able to afford. [The release feed](/explanation/search-system#the-release-feed) describes what a run does.
 
 ### Maintenance tasks
 
@@ -147,13 +150,13 @@ Not everything is a task. These run on their own timers:
 
 ## Reading the Tasks page
 
-Settings → Monitoring → Tasks lists every task with its last run, next run, interval and a run button. That page reads `task_history` and `task_settings`; it does not show worker state.
+System → Maintenance → Tasks lists every task with its last run, next run, interval and a run button. That page reads `task_history` and `task_settings`; it does not show worker state.
 
 For a task that ran and did nothing, the useful data is one level down:
 
 - **Monitoring tasks** - open the item's history. `releasesFound` and the recorded `errorMessage` (which includes a rejection breakdown such as `2 rejected (1 x not_upgrade, 1 x below_minimum)`) tell you whether the search was empty or every candidate was refused.
 - **Library tasks** - the job row and its items carry the per-file outcome.
-- **Anything else** - Settings → Monitoring → Logs, filtered by the task's log domain (`monitoring`, `scans`, `imports`, `indexers`, `livetv`, `streams`).
+- **Anything else** - System → Monitoring → Logs, filtered by the task's log domain (`monitoring`, `scans`, `imports`, `indexers`, `livetv`, `streams`).
 
 ## Tuning
 

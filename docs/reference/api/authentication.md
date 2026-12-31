@@ -1,12 +1,12 @@
 ---
 title: API authentication
-description: How Cinephage authenticates requests - session cookies, main and streaming API keys, and the install key.
+description: How Cinephage authenticates requests - session cookies, main, Radarr/Sonarr and streaming API keys, and the install key.
 ---
 
 # API authentication
 
 Every request is authenticated by a session cookie from the login form, a user API key (main,
-streaming or calendar), or - outbound only - an install key. Session cookies and main API keys are
+Radarr/Sonarr, streaming or calendar), or - outbound only - an install key. Session cookies and main API keys are
 interchangeable for most of the API; the scoped keys are not, and the install key is not a
 request credential at all: it only authenticates this install to the hosted Cinephage gateway.
 
@@ -35,14 +35,13 @@ reached over the LAN, would otherwise hand a browser a `Secure` cookie the brows
 or a `__Secure-` prefixed name the server never looks for. Cinephage sets the attribute per
 response from the request's real scheme, so both cases work.
 
-Sessions are managed from the UI: **Settings → Users** lists active sessions per account and can
-revoke individual ones. A password reset revokes every other session for that account.
+Sessions are managed from the UI: **Profile → Devices** lists the devices of your own account and can
+sign each one out. A password reset revokes every other session for that account.
 
 ## User API keys
 
 API keys are issued per user and belong to that user's account, so a key inherits the owner's
-role. Admin-owned keys can do anything an admin session can. There are two kinds, and the
-distinction matters more than it looks.
+role. What a key can reach also depends on its kind, and the distinction matters more than it looks.
 
 ### Main API key
 
@@ -66,6 +65,25 @@ curl -s "http://localhost:3000/api/radarr/api/v3/movie?apikey=cinephage_xxx"
 
 Query-string credentials leak into proxy access logs, browser history and `Referer` headers, which
 is why they are accepted nowhere else.
+
+### Radarr / Sonarr API key
+
+For apps that talk to Cinephage as if it were Radarr or Sonarr, such as Seerr or autobrr. The key
+carries the permission `arr: ["*"]` and works only under `/api/radarr/*` and `/api/sonarr/*`, where it
+does everything the main key does. It travels the same ways there: `x-api-key`, `apikey` or `api_key`.
+
+Anywhere else the request stays anonymous and gets a `401`, and `/api/auth/*` refuses the key outright.
+An app that holds it cannot reach the settings pages, the accounts or the other keys.
+
+It is not a read-only key. Through this layer an app can still:
+
+- add, change and delete movies and series, **including their files on disk**;
+- start searches and push releases to your download client;
+- register its own webhook;
+- read the address and user name of your download client. The password is masked.
+
+This key is not created during setup. Create it in **Settings → Instance → General**, in the
+**Radarr / Sonarr Compatibility** section. A main key already in use on these routes keeps working.
 
 ### Streaming API key
 
@@ -97,14 +115,17 @@ Two related scopes exist for the same reason:
 ### Where keys are created
 
 1. Sign in as an admin.
-2. Open **Settings → System → General**.
+2. Open **Settings → Instance → General**.
 3. Under **Main API Key**, select **Generate API Keys** if no key exists, or **Regenerate** to
    replace one.
 4. Copy the value with the copy button. The field is masked until you reveal it.
 
+The Radarr / Sonarr key has its own button, **Create a key for these addresses**, in the
+**Radarr / Sonarr Compatibility** section of the same page. The section must be turned on first.
+
 The same page shows **Media Streaming API Key** with its permission badges - M3U playlist, EPG
 data, Live TV streams and streaming content - and a **Library Access** badge marked as not
-granted. Regenerating either key invalidates the old one immediately; anything holding the old
+granted. Regenerating a key invalidates the old one immediately; anything holding the old
 value, including a media server's saved credentials, starts failing with `401`.
 
 Keys are 64 characters with the prefix `cinephage_`. The database keeps Better Auth's hash plus an
@@ -114,9 +135,9 @@ carrying the old one forward makes existing keys unrecoverable - see
 [Environment variables](/reference/environment-variables).
 
 Keys belong to the account that created them. In the UI they are created only for the signed-in
-admin: **Generate API Keys** creates the main and streaming pair for that account, and each card's
-**Regenerate** button replaces one key in place. Both endpoints behind those buttons are
-admin-only, and neither takes a target user - so in the current UI there is no supported way to
+admin: **Generate API Keys** creates the main and streaming pair for that account, and each key's
+**Regenerate** button replaces it in place. The endpoints behind those buttons are
+admin-only, and none of them takes a target user - so in the current UI there is no supported way to
 issue a key for a second, non-admin account. Sharing an admin streaming key with a media server is
 the only path the UI offers.
 
@@ -131,7 +152,7 @@ Cinephage gateway. It is an outbound credential: the app presents it when it cal
 streaming sources and IPTV, and the gateway rate-limits and revokes per install. It cannot
 authenticate an inbound request to your server, and it is not accepted on any `/api/*` route.
 
-You register for one under **Settings → System → Cinephage**: enter a registration email
+You register for one under **Settings → Connections → Cinephage Network**: enter a registration email
 and select **Register this install**. The same panel offers **Rotate key** and **Revoke key**, and
 a manual paste field for the case where registration is rate-limited and you are moving an install
 between hosts. The stored key is encrypted at rest and never echoed back - the panel shows a
@@ -187,6 +208,6 @@ on a calendar feed, or the reverse.
 
 :::note
 A `401` on a route you expect to work, with a key you believe is valid, is worth checking against
-**Settings → System → General** before anything else. Regenerating the key invalidates the old
+**Settings → Instance → General** before anything else. Regenerating the key invalidates the old
 value, and the UI does not warn anyone still holding it.
 :::

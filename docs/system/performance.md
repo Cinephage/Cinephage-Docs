@@ -132,10 +132,9 @@ changes nothing.
 :::
 
 The extraction cache directory and its cleanup service exist, with retention fixed at 48 hours - the
-selector on **Settings → Integrations → Streaming** is disabled and the page says custom configuration
+selector on **Settings → Library → File Management → Extraction Cache** is disabled and the page says custom configuration
 is coming. In this build the streaming path rejects RAR-only releases and its extracted-file lookup is
-a stub that always returns null, so nothing is served from the cache; the **Settings → Integrations →
-Streaming** extraction-cache card shows empty counts. Budget disk only for what the cache cleanup sees
+a stub that always returns null, so nothing is served from the cache; the **Settings → Library → File Management → Extraction Cache** extraction-cache card shows empty counts. Budget disk only for what the cache cleanup sees
 left behind.
 
 ## Polling

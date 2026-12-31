@@ -11,7 +11,7 @@ sets, the ones it deliberately leaves to you, and what to check when files land 
 
 ## Connection
 
-Add it at **Settings → Integrations → Download Clients → Add Download Client → qBittorrent**.
+Add it at **Settings → Acquisition → Download Clients → Add Download Client → qBittorrent**.
 
 | Field | Value |
 |---|---|
@@ -47,10 +47,9 @@ and whether that address is allowed.
 ## Categories and save paths
 
 Cinephage sends the category with every grab: the **Movies** value for films, **TV Shows** for
-episodes. Both default to `movies` and `tv`. The name goes out as-is. Cinephage does not create it
-first, because it only creates categories when it moves a torrent to a post-import category - so
-create `movies` and `tv` in qBittorrent yourself if you rely on category save paths or on filtering
-the queue by category.
+episodes. Both default to `movies` and `tv`. The name goes out as-is, and
+qBittorrent creates a category it does not know with the first torrent that names it. Create
+`movies` and `tv` in qBittorrent yourself only to give them their own save path.
 
 What Cinephage does **not** send is `auto_tmm`, and it does not send `savepath` for movie or TV
 grabs. That combination has one consequence worth understanding:
@@ -72,9 +71,13 @@ Mixing them is the usual cause of "the download finished but never imported": th
 at `/downloads/movies` inside the qBittorrent container while Cinephage's mapping covers
 `/downloads`, so the finished file is somewhere the importer never looks.
 
-Music grabs are the exception that proves the rule: they send an explicit `savepath` under the
-client's mapped download root, because a category carrying its own path outside the mapping hides
-the files from the importer.
+**Test connection** works this out from qBittorrent's settings and warns you when films, series or
+albums will be saved in a folder Cinephage cannot find.
+
+Music grabs are the exception that proves the rule: when **Client Path** is filled in, they send an
+explicit `savepath` under it, because a category carrying its own path outside the mapping hides
+the files from the importer. Without a **Client Path**, they follow the same rules as films and
+series.
 
 ## What Cinephage sends when it adds a release
 
@@ -83,7 +86,7 @@ the files from the importer.
 | `torrents` (the `.torrent` file) | Whenever the indexer offers one. Cinephage always prefers the file, because it carries the announce URL private trackers require |
 | `urls` (magnet or download URL) | When no torrent file is available |
 | `category` | Always, from the Movies or TV Shows field |
-| `savepath` | Music grabs only, under the mapped download root |
+| `savepath` | Music grabs only, under **Client Path** when it is filled in |
 | `stopped=true` | When **Start As** is Pause |
 | `ratioLimit`, `seedingTimeLimit` | When a seed goal was resolved for this release |
 | `sequentialDownload=true` | When **Download pieces sequentially** is on |
@@ -134,8 +137,11 @@ It reports back:
 
 - The qBittorrent version and Web API version.
 - The default save path, which is the value **Client Path** should usually match.
-- The category list, so you can see which category names already exist (Cinephage only creates one
-  when it moves a torrent to a post-import category).
+- A warning for each kind of media that will be saved in a folder Cinephage cannot find. The test
+  still passes, because qBittorrent answers, but those downloads will not be imported. The warning
+  also appears when you save the client after the test. Music is checked once you have a music root
+  folder.
+- The category list, so you can see which category names already exist.
 - Global ratio settings, with a warning when qBittorrent is set to remove torrents at the ratio
   limit instead of pausing them.
 
@@ -147,7 +153,7 @@ It reports back:
 | `Unable to reach the download client. Check host, port, SSL, and URL base.` | Wrong port, Web UI disabled, or `Use SSL` on against a plain HTTP Web UI |
 | `Download client API endpoint not found. Check host, port, and URL base path.` | **URL Base** set when qBittorrent is served at the root, or missing when it is not |
 | `qBittorrent rejected the torrent: …` | The torrent was malformed or the tracker refused it; the detail comes from qBittorrent's own response |
-| Downloads complete but nothing imports | Category save path outside the mapped folder, or Auto TMM off with a category path that nothing reads |
+| Downloads complete but nothing imports | Category save path outside the mapped folder, or Auto TMM off with a category path that nothing reads. **Test connection** names the folder |
 | Torrent added but stays at 0% | The torrent has no seeds. Dead-torrent detection removes, blocklists and re-searches it after six hours of no progress. |
 
 Category and path mistakes are worth fixing at the source rather than widening the mapping: a local

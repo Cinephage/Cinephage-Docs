@@ -17,7 +17,7 @@ particular indexer's encodes.
 
 ## The formats list
 
-**Settings → Library & Storage → Quality Settings → Custom Formats**.
+**Settings → Quality & filtering → Quality Settings → Custom Formats**.
 
 The list shows every format with its category and tags, a count summary (total, built-in, custom,
 enabled), a search box and a category filter. Built-in formats are read-only - opening one

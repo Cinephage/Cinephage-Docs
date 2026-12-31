@@ -139,4 +139,4 @@ Read [Troubleshooting](/support/faq/troubleshooting).
 
 ## If the answer is not here
 
-The FAQ covers behaviour that is stable enough to document. For a bug, a crash, or a provider that changed its API, use [Help and support](/support) - the bug report page under **Settings → Monitoring** collects the version and log window a maintainer needs.
+The FAQ covers behaviour that is stable enough to document. For a bug, a crash, or a provider that changed its API, use [Help and support](/support) - the bug report page under **System → Maintenance** collects the version and log window a maintainer needs.

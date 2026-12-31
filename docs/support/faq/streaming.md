@@ -12,7 +12,7 @@ Two mechanisms, both configured without a client:
 - **Streaming indexers** return a playable source instead of a torrent or NZB. Cinephage proxies the stream through its own endpoint and can write a `.strm` file into the library so a media server plays it as if it were a local file.
 - **Usenet streaming** plays an NZB directly from your NNTP servers, using a seekable stream with segment caching, so playback starts before the whole file has arrived.
 
-The Cinephage Network gateway supplies streaming sources out of the box; it is enabled by default under **Settings → System → Cinephage**. Turning it off leaves you with whatever indexers you added yourself.
+The Cinephage Network gateway supplies streaming sources out of the box; it is enabled by default under **Settings → Connections → Cinephage Network**. Turning it off leaves you with whatever indexers you added yourself.
 
 Neither path needs a torrent client, which is why a streaming-only install is possible. The trade-off is that nothing is stored: a stream is fetched again when you play it, subject to the provider's cache.
 
@@ -29,7 +29,7 @@ Jellyfin, Emby or Kodi open the file, read the URL, and play what the endpoint r
 The URL carries the **Media Streaming API key** in the query string. That is what authenticates playback, and it is why the file works in a player with no session of its own.
 
 :::warning
-Treat a `.strm` file as a credential. Anyone who can read it can play through your instance. Do not post one in a support thread without removing the `api_key` value, and rotate the key under **Settings → System → General** if one leaks.
+Treat a `.strm` file as a credential. Anyone who can read it can play through your instance. Do not post one in a support thread without removing the `api_key` value, and rotate the key under **Settings → Instance → General** if one leaks.
 :::
 
 The key itself is generated on the same page as the main API key. Without it, Cinephage refuses to write `.strm` files at all and says so in the error: no key, no playback URL.
@@ -40,14 +40,14 @@ Work through these in order. Each one produces a different failure, and the firs
 
 | Check | Symptom when wrong |
 |---|---|
-| **Cinephage server address** under **Settings → System → Cinephage** | The URL in the file points at a host the player cannot reach, or at `api.cinephage.net` instead of your server |
+| **Cinephage server address** under **Settings → Connections → Cinephage Network** | The URL in the file points at a host the player cannot reach, or at `api.cinephage.net` instead of your server |
 | Media Streaming API key exists and is current | 401 from the stream endpoint; the player reports a generic playback error |
 | The media server can reach Cinephage on that host and port | Connection refused or timeout, often a container network issue |
 | Root folder is writable and not read-only | The `.strm` was never written; the library item has no file |
 
-The server address is the most specific of the three URLs involved. When Cinephage mints a link, it uses **Cinephage server address** first, then the **External URL** under **Settings → System → General**, then the forwarded host from your proxy, then the address the request arrived on. The field's hint says not to enter `api.cinephage.net` there, because that is the gateway, not your instance.
+The server address is the most specific of the three URLs involved. When Cinephage mints a link, it uses **Cinephage server address** first, then the **External URL** under **Settings → Instance → General**, then the forwarded host from your proxy, then the address the request arrived on. The field's hint says not to enter `api.cinephage.net` there, because that is the gateway, not your instance.
 
-If you change the address, port or domain later, run the **Update .strm URLs** task under **Settings → Monitoring → Tasks**. It rewrites every file with the new base URL; until it runs, existing files still point at the old address.
+If you change the address, port or domain later, run the **Update .strm URLs** task under **System → Maintenance → Tasks**. It rewrites every file with the new base URL; until it runs, existing files still point at the old address.
 
 :::note
 `.strm` targets are probed for media info during scans, and probing is restricted to hosts Cinephage trusts - the streaming origin it stamps into files (and `PUBLIC_BASE_URL` that older files may carry), plus anything in `STRM_PROBE_ALLOWED_HOSTS`. A file pointing at an unrelated LAN host still plays, but its media info falls back to a synthetic value and the reprobe task reports a failure.
@@ -59,10 +59,10 @@ A torrent goes to a download client and is imported when it finishes. Usenet can
 
 | Aspect | Usenet streaming |
 |---|---|
-| Requires | NNTP servers under **Settings → Integrations → NNTP Servers** |
+| Requires | NNTP servers under **Settings → Acquisition → NNTP Servers** |
 | Seeking | Supported; the client fetches the segments it needs |
 | Compressed releases | RAR-only releases are rejected; only an NZB that carries the media file itself can be streamed |
-| Cache retention | Fixed at 48 hours; shown under **Settings → Integrations → Streaming**, where the retention control is read-only and the page notes custom configuration is coming |
+| Cache retention | Fixed at 48 hours; shown under **Settings → Library → File Management → Extraction Cache**, where the retention control is read-only and the page notes custom configuration is coming |
 
 RAR-compressed releases cannot be played directly and are refused at grab time, so nothing is extracted for them. The extraction cache directory and its cleanup service still exist with the 48-hour retention, but in this build the streaming path's extracted-file lookup is a stub, so the Streaming settings page shows empty counts.
 
@@ -74,7 +74,7 @@ Because no **Media Streaming API key** exists. Creating the `.strm` file require
 Streaming API key not configured - skipping streaming releases. Generate API keys in Settings > System.
 ```
 
-That is the same key a player uses. Generating it once under **Settings → System → General** fixes both halves: writing files and playing them. Regenerating it later invalidates every URL already written, which is what the **Update .strm URLs** task is for.
+That is the same key a player uses. Generating it once under **Settings → Instance → General** fixes both halves: writing files and playing them. Regenerating it later invalidates every URL already written, which is what the **Update .strm URLs** task is for.
 
 A second, quieter reason: the streaming indexer may be disabled, or the item may be assigned to a profile whose allowed protocols do not include streaming. The **Streamer** profile allows streaming only; the **Quality**, **Balanced**, **Compact** and **Anime** profiles do not include it at all, so a streaming release is rejected by those profiles even when it scores well.
 

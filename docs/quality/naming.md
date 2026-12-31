@@ -9,7 +9,7 @@ Naming decides what an imported file is called and where it sits under its root 
 every import - automatic or manual - and it can be re-run over the existing library when you change
 your mind.
 
-Everything on this page lives under **Settings → Library & Storage → Naming**.
+Everything on this page lives under **Settings → Library → Naming**.
 
 ## The schemes
 
@@ -170,6 +170,10 @@ Two behaviours worth knowing while the page is open:
   applied to downloads in progress.
 - The scheme applies to file and folder names only. Root folders are chosen at import time from the
   library or item assignment, never from a format.
+- A movie that keeps several [desired qualities](/libraries/movies#adding-a-movie) has one file per
+  resolution. If the format gives two of them the same name, the second one gets its resolution added,
+  as in `The Film (2024)-GROUP - 1080p.mkv`, and a rename keeps it. The default format contains the
+  quality, so its names already differ.
 - Sidecar files are written alongside the media with matching names; that behaviour belongs to
   [File management](/quality/file-management).
 - A renamed file keeps its quality metadata; the score does not change because the name did.
