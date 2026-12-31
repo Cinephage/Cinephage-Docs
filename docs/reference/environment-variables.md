@@ -174,6 +174,7 @@ lower them when a slow disk or a small box is being overwhelmed.
 |---|---|---|---|---|
 | `CAMOUFOX_AUTO_FETCH` | No | on unless `false` | Download the Camoucat browser on first use. Set `false` for air-gapped installs | `false` |
 | `CAMOUFOX_VIRTUAL_DISPLAY_SIZE` | No | `1920x1080` | Virtual display size for the headless browser | `1280x720` |
+| `CAMOUCAT_EXECUTABLE_PATH` | No | the downloaded browser | Use a Camoucat browser that is already on the machine. `CAMOUFOX_EXECUTABLE_PATH` is the older name | `/opt/camoucat/camoucat` |
 | `CAPTCHA_ADDON_PATH` | No | bundled addon | Path to the shadow-unlock browser addon | `/app/camoufox-addon` |
 | `CAPTCHA_MAX_BROWSERS` | No | `2` | Concurrent solver browsers | `4` |
 | `CAPTCHA_BROWSER_MAX_AGE_MS` | No | `120000` | Retire a browser context after this age | `300000` |
@@ -201,6 +202,18 @@ described in [Rate limits](/reference/api/rate-limiting).
 
 The image sets both from its build arguments. Leave them alone unless you build the app yourself.
 
+## Telemetry
+
+The [telemetry report](/system/telemetry) names the kind of install. Cinephage works it out from these, and
+you do not have to set any of them:
+
+| Variable | Required | Default | Purpose | Example |
+|---|---|---|---|---|
+| `CINEPHAGE_INSTALL` | No | `docker` in the image, `proxmox` with the Proxmox installer | Kind of install | `docker` |
+| `HOST_OS` | No | set by Unraid | `Unraid` marks the install as Unraid | `Unraid` |
+| `KUBERNETES_SERVICE_HOST` | No | set by Kubernetes | Marks the install as Kubernetes | `10.0.0.1` |
+| `CINEPHAGE_COUNT_URL` | No | `https://api.cinephage.net/api/v1/count` | Address the report is sent to, for tests of the app itself | `http://localhost:9000/count` |
+
 ## Container-only settings
 
 These are read by the image, not by the application:
@@ -226,7 +239,3 @@ source file reads them (graceful shutdown uses a fixed 30-second timeout).
 not by the application code the sample file implies. That matters if you are patching a build:
 the variable has to be present when the server process starts, and it is consumed by the Node
 entry point rather than by SvelteKit.
-
-`ALASS_PATH` is set by the container image and unused. Subtitle sync runs in-process now, and the
-only reference left in the tree is an error message telling you to install alass - advice that no
-longer applies.
