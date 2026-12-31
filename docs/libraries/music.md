@@ -7,7 +7,7 @@ description: Artist and album libraries in Cinephage - monitoring, album complet
 
 Music is artist-first. The library stores an artist row (MusicBrainz artist id, name, monitoring, quality profile), an album row per release group (release-group MBID, title, year, primary type, release date, cover, monitoring), and a track row per track with the files attached to it.
 
-![Music library artist grid with completeness badges](/img/screens/music.webp)
+![Music library in the albums view, with completeness badges](/img/screens/music.webp)
 
 ## The three views
 

@@ -9,7 +9,7 @@ An indexer is where Cinephage asks for releases. Each one is a tracker or Usenet
 a YAML definition that knows how to search it, how to log in, and how to translate its categories
 into the Newznab tree the rest of the app understands.
 
-Configure them at **Settings → Integrations → Indexers**.
+Configure them at **Settings → Acquisition → Indexers**.
 
 ## How definitions work
 
@@ -213,7 +213,7 @@ a host fails to solve three times in a row, it is put into a cool-down that star
 doubles up to 6 hours; once a cool-down ends, the next failure starts the following, longer one. In
 the meantime the indexer is reported as Cloudflare-blocked instead of burning CPU.
 
-Turn it on and tune it at **Settings → System → Captcha Solver**. The behaviour, the settings and
+Turn it on and tune it at **Settings → Acquisition → Captcha Solver**. The behaviour, the settings and
 the limits are covered on [Captcha solver](/integrations/captcha).
 
 ## Importing from Prowlarr or Jackett

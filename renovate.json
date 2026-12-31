@@ -2,5 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "swc 1.16 cannot load its native addon on Cloudflare Workers Builds, which publishes the site",
+      "matchPackageNames": ["@swc/core", "@swc/html"],
+      "allowedVersions": "<1.16"
+    }
   ]
 }

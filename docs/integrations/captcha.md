@@ -48,7 +48,7 @@ If the addon cannot be found, the solver still runs; it logs that interactive Tu
 
 ## Settings
 
-**Settings → System → Captcha Solver**.
+**Settings → Acquisition → Captcha Solver**.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -81,7 +81,7 @@ Concurrency is capped because a wide search across many protected indexers would
 
 ## When to enable it
 
-Enable it when an indexer you need returns a Cloudflare page instead of results, and the indexer's own page in **Settings → Integrations → Indexers** shows a challenge on test.
+Enable it when an indexer you need returns a Cloudflare page instead of results, and the indexer's own page in **Settings → Acquisition → Indexers** shows a challenge on test.
 
 Leave it enabled if you run any private trackers behind Cloudflare - that is the common case, and a solve costs a few seconds once per cache window, not per search.
 

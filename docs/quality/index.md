@@ -96,12 +96,12 @@ you asked for.
 
 | Setting | Path |
 |---|---|
-| Profiles, custom formats, delay profiles | **Settings → Library & Storage → Quality Settings** (tabs: Profiles, Custom Formats, Delay Profiles) |
-| File and folder naming, rename review | **Settings → Library & Storage → Naming** |
-| Import mode, permissions, sidecars, recycle bin, default import folder | **Settings → Library & Storage → File Management** |
-| Folders to import into, per-folder overrides | **Settings → Library & Storage → Root Folders** |
-| Blocked releases, media, keywords, extensions | **Settings → Blocklist** |
-| Language and subtitle preferences | **Settings → Library & Storage → Media Languages** |
+| Profiles, custom formats, delay profiles | **Settings → Quality & filtering → Quality Settings** (tabs: Profiles, Custom Formats, Delay Profiles) |
+| File and folder naming, rename review | **Settings → Library → Naming** |
+| Import mode, permissions, sidecars, recycle bin, default import folder | **Settings → Library → File Management** |
+| Folders to import into, per-folder overrides | **Settings → Library → Libraries → Root Folders** |
+| Blocked releases, media, keywords, extensions | **Settings → Quality & filtering → Blocklist** |
+| Language and subtitle preferences | **Settings → Library → Languages & subtitles** |
 
 Quality settings are admin-only. A user-role account can browse the library and see scores, but
 cannot change the profiles those scores come from.

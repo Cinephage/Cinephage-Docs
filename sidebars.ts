@@ -103,6 +103,7 @@ const sidebars: SidebarsConfig = {
 			link: { type: 'doc', id: 'system/index' },
 			items: [
 				'system/settings',
+				'system/telemetry',
 				'system/users-and-auth',
 				'system/tasks-and-logs',
 				'system/backup-restore',

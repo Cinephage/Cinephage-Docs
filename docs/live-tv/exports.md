@@ -21,17 +21,16 @@ a copy button.
 
 The host is resolved from the first configured source below:
 
-1. **Cinephage server address** under **Settings → System → Cinephage** (the library-streaming
+1. **Cinephage server address** under **Settings → Connections → Cinephage Network** (the library-streaming
    module). This is also what `.strm` playback uses.
-2. **External URL** under **Settings → System → General**.
+2. **External URL** under **Settings → Instance → General**.
 3. Trusted `X-Forwarded-Host` / `X-Forwarded-Proto` headers from a reverse proxy.
 4. The address the page was loaded from.
 
 A build-time base path (`BASE_PATH`) is carried into the URLs. Set an explicit address if you reach
 Cinephage through a reverse proxy or something other than the address your media server uses.
 
-The key is the signed-in administrator's **Media Streaming API Key**, listed under **Settings →
-System → General**. If no keys exist yet, that page shows **Generate API Keys**, which creates both
+The key is the signed-in administrator's **Media Streaming API Key**, listed under **Settings → Instance → General**. If no keys exist yet, that page shows **Generate API Keys**, which creates both
 the Main and Media Streaming keys. The streaming key has copy and **Regenerate** controls;
 regenerating replaces the key immediately, so update every media server URL.
 
@@ -150,7 +149,7 @@ holding it can stream anything from your accounts and probe the stream proxy. Tr
 as a password:
 
 - Do not post it in an issue or a chat.
-- If it leaks, regenerate the Media Streaming API Key under **Settings → System → General** and update
+- If it leaks, regenerate the Media Streaming API Key under **Settings → Instance → General** and update
   the URLs in your media server. The old key stops working immediately.
 - The key is scoped to Live TV and media streaming endpoints; it cannot call settings, user or
   library-management APIs.
@@ -163,7 +162,7 @@ top of the file. Copy the URL rather than the file where you can.
 | Symptom | Likely cause |
 |---|---|
 | 401 from the playlist or guide | Missing, wrong or rotated `api_key`. |
-| Export menu has no tuner address | No Media Streaming API Key yet; create one under **Settings → System → General**. |
+| Export menu has no tuner address | No Media Streaming API Key yet; create one under **Settings → Instance → General**. |
 | Playlist downloads but is empty | The lineup is empty - the playlist is generated from lineup rows, not from accounts. |
 | Playlist lists channels, every one fails | The account's stream URLs are dead or the account is disabled. Test the account. |
 | A channel plays a different station | The primary feed failed and a backup source points at the wrong feed. Check the backups in the edit dialog. |

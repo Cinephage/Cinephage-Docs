@@ -82,7 +82,7 @@ gap between your best and worst acceptable release).
 
 ## Where the per-profile scoring settings live
 
-**Settings → Library & Storage → Quality Settings → Profiles**, then edit a profile.
+**Settings → Quality & filtering → Quality Settings → Profiles**, then edit a profile.
 
 | Tab | What you change there |
 |---|---|

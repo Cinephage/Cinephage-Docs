@@ -12,9 +12,9 @@ Automatic grabbing needs four things at once. Missing any one of them fails quie
 | Requirement | Where it is |
 |---|---|
 | A monitored item | The movie or series, plus episode rows for TV |
-| At least one working indexer | **Settings → Integrations → Indexers** |
-| An enabled download client for the protocol | **Settings → Integrations → Download Clients** |
-| A quality profile that allows that protocol | **Settings → Library & Storage → Quality Settings** |
+| At least one working indexer | **Settings → Acquisition → Indexers** |
+| An enabled download client for the protocol | **Settings → Acquisition → Download Clients** |
+| A quality profile that allows that protocol | **Settings → Quality & filtering → Quality Settings** |
 
 The fourth one catches people out. A profile's allowed protocols are explicit: the built-in **Streamer** profile allows streaming only, so it never sends anything to a torrent client. A profile restricted to usenet is equally silent when you only have torrents.
 
@@ -51,7 +51,7 @@ Three numbers, and they are easy to confuse:
 - **Upgrade until score** is the target. Once a file's score reaches it, no further upgrades are searched.
 - **Minimum score increment** is the margin. A candidate must beat the existing file by at least this many points, so a marginal improvement does not trigger a re-download.
 
-The searches that use them are separate tasks: **Missing Content Search** for monitored items with no file, **Upgrade Search** for items below the upgrade target, and **Cutoff Unmet Search** for items below the profile's cutoff. All three are under **Settings → Monitoring → Tasks** and can be run, scheduled or disabled individually.
+The searches that use them are separate tasks: **Missing Content Search** for monitored items with no file, **Upgrade Search** for items below the upgrade target, and **Cutoff Unmet Search** for items below the profile's cutoff. All three are under **System → Maintenance → Tasks** and can be run, scheduled or disabled individually.
 
 ## Where do torrents land, and why does the category matter?
 
@@ -106,11 +106,11 @@ A delay profile holds a release before grabbing it, so a better one can arrive f
 | Bypass at 4K | 2160p releases skip the delay |
 | Bypass if score exceeds | Releases scoring above the threshold skip the delay |
 
-A held release shows in **Settings → Monitoring → Reports** with the reason `Delay profile pending`, and the **Pending Release Processing** task releases it when the delay expires. A delay profile can be assigned to a movie or a series; when none is assigned, the first enabled profile applies as the global default (and with no enabled profile, nothing is held).
+A held release shows in **System → Monitoring → Reports** with the reason `Delay profile pending`, and the **Pending Release Processing** task releases it when the delay expires. A delay profile can be assigned to a movie or a series; when none is assigned, the first enabled profile applies as the global default (and with no enabled profile, nothing is held).
 
 ## Why was a release rejected?
 
-**Settings → Monitoring → Reports** records each rejection with the reason and the checks that produced it. The reasons you will see most:
+**System → Monitoring → Reports** records each rejection with the reason and the checks that produced it. The reasons you will see most:
 
 | Reason | Means |
 |---|---|
@@ -132,6 +132,6 @@ Per download client, under the client's **Download Behavior**:
 - **Dead torrents** - a torrent with no seeds, or less than one full copy, that makes no progress for a set period, or is still fetching metadata after a set wait, is removed, blocklisted and searched again. It takes several consecutive checks, about ten minutes apart, before that happens, and the first few minutes after adding are excluded.
 - **Private trackers** - dead-torrent detection can warn only instead of removing, which avoids a hit-and-run on a tracker that counts them.
 
-Blocklisted releases are visible under **Settings → Blocklist → Blocked Releases** and can be removed from the list if you want them considered again.
+Blocklisted releases are visible under **Settings → Quality & filtering → Blocklist → Blocked Releases** and can be removed from the list if you want them considered again.
 
 Where to go next: [Quality profiles](/quality/quality-profiles) and [Custom formats](/quality/custom-formats) for the full setting set, and [Download clients](/integrations/download-clients) for per-client connection details.

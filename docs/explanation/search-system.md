@@ -132,11 +132,11 @@ When a search returns nothing, those fields distinguish "no indexer answered" fr
 
 A search asks the indexers about one item. The **Release Feed Sync** task turns that around: a run asks each indexer once for its newest releases and checks them against every monitored movie and series. The number of requests then depends on the number of indexers, not on the size of the library.
 
-The task is off until you turn it on under **Settings → Monitoring → Tasks**, because every run sends at least one request to each indexer it asks, which an account with a daily request limit has to be able to afford. The default interval is 15 minutes.
+The task is off until you turn it on under **System → Maintenance → Tasks**, because every run sends at least one request to each indexer it asks, which an account with a daily request limit has to be able to afford. The default interval is 15 minutes.
 
 A run asks an indexer when all of this holds:
 
-- The indexer is enabled and **Automatic Search** is on for it.
+- The indexer is enabled, and **Automatic Search** and **Release Feed** are on for it. **Release Feed** is on by default: turn it off for an indexer whose requests you want to keep for searches.
 - Its definition declares that a search without a term returns the newest releases. Of the definitions that come with Cinephage, the generic Newznab and Torznab ones do.
 - It is not a streaming indexer, and its categories cover movies or TV.
 

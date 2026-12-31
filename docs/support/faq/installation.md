@@ -87,7 +87,7 @@ docker compose up -d
 docker logs cinephage --tail 50
 ```
 
-The **Auto-update to latest release** toggle under **Settings → System → Cinephage** is not app self-update. It controls whether the install refreshes the release identity (version and commit) it reports to the network gateway. Turning it off does not freeze your version and turning it on does not upgrade you.
+The **Auto-update to latest release** toggle under **Settings → Connections → Cinephage Network** is not app self-update. It controls whether the install refreshes the release identity (version and commit) it reports to the network gateway. Turning it off does not freeze your version and turning it on does not upgrade you.
 
 ## How do I back up, and how do I roll back?
 
@@ -95,7 +95,7 @@ Two different backups, and it is worth knowing which one you need:
 
 | Backup | Where | Contains |
 |---|---|---|
-| Database | `Settings → System → Backup & Restore` → Database Backup | The SQLite file itself: libraries, queue, history, settings, credentials |
+| Database | `System → Maintenance → Backup & Restore` → Database Backup | The SQLite file itself: libraries, queue, history, settings, credentials |
 | Configuration | Same page, Export | A JSON file of settings, integrations, indexers, clients and profiles. No queue, no history, no generated API keys |
 
 Before any update that changes the schema, the app writes a pre-update snapshot to `data/backups/pre-update`, tagged with the app and schema versions, keeping the last five. A failed upgrade is recovered by copying one of those files back as `cinephage.db` and restarting - the UI states the same instruction next to the list.

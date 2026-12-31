@@ -132,7 +132,7 @@ SQLite handles a large library comfortably, but the file does grow.
 
 - WAL mode means the `-wal` file can be large during heavy scanning; it is checkpointed automatically at 4000 pages and truncated when the last connection closes cleanly.
 - Deleted rows leave free pages. Incremental auto-vacuum reclaims them each sync; a one-time full `VACUUM` runs when the mode is first enabled.
-- Database backups are available from **Settings → System → Backup & Restore**, and a backup is taken automatically before applying pending migrations.
+- Database backups are available from **System → Maintenance → Backup & Restore**, and a backup is taken automatically before applying pending migrations.
 - Restoring an older file is safe as long as the schema version is not ahead of the running build; an older schema has pending migrations, which run on the next request.
 
 ## Related

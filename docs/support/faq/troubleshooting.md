@@ -11,7 +11,7 @@ Three places, same entries:
 
 | Place | Use |
 |---|---|
-| **Settings → Monitoring → Logs** | Live stream in the UI; click an entry for its details |
+| **System → Monitoring → Logs** | Live stream in the UI; click an entry for its details |
 | `docker logs cinephage` | Startup failures, before the UI is reachable |
 | `<data dir>/logs/app-YYYY-MM-DD.jsonl` | Persisted JSON lines, one file per day, for grepping or attaching to a report |
 
@@ -39,7 +39,7 @@ A container that has been up with no requests served has an empty `data` directo
 
 ## How do I restore a database backup?
 
-From **Settings → System → Backup & Restore → Database Backup**, take the file you want and put it back:
+From **System → Maintenance → Backup & Restore → Database Backup**, take the file you want and put it back:
 
 1. Stop the container.
 2. Copy the backup over `<data dir>/cinephage.db`.
@@ -76,8 +76,8 @@ The first captcha solve also downloads the browser - a large download that happe
 
 It depends on whether mail is configured.
 
-- **With a mail server configured and a public base address** - the External URL under **Settings → System → General**, or a non-loopback `BETTER_AUTH_URL`/`ORIGIN` - the sign-in page offers **Forgot password?**. Reset links point at that address, so the feature stays off until one is set. The account also needs an email address.
-- **Without mail**, an admin resets it from **Settings → Users → (account) → set password**, which can generate one for you. Setting a password invalidates that user's existing sessions.
+- **With a mail server configured and a public base address** - the External URL under **Settings → Instance → General**, or a non-loopback `BETTER_AUTH_URL`/`ORIGIN` - the sign-in page offers **Forgot password?**. Reset links point at that address, so the feature stays off until one is set. The account also needs an email address.
+- **Without mail**, an admin resets it from **Users → (account) → set password**, which can generate one for you. Setting a password invalidates that user's existing sessions.
 
 If the only admin account is the one locked out and mail is not configured, there is no in-app recovery. The Docker image ships an admin password reset script for this case, run from inside the container:
 
@@ -98,7 +98,7 @@ SQLite handles a library of tens of thousands of items comfortably on local stor
 
 ## Can I route Cinephage through a VPN?
 
-There is no proxy setting for indexer or client traffic. The only built-in proxy field is for the captcha browser (**Settings → System → Captcha Solver**), where a `http://` or `socks5://` proxy can be set for the browser process.
+There is no proxy setting for indexer or client traffic. The only built-in proxy field is for the captcha browser (**Settings → Acquisition → Captcha Solver**), where a `http://` or `socks5://` proxy can be set for the browser process.
 
 For everything else the options are at the network layer:
 
@@ -120,11 +120,11 @@ Measure before changing anything, because the usual causes are different:
 
 The worker counts in `.env.example` are the tuning knobs: `WORKER_MAX_STREAMS`, `WORKER_MAX_IMPORTS`, `WORKER_MAX_SCANS`, `WORKER_MAX_MONITORING`, `WORKER_MAX_SEARCH`, `WORKER_MAX_SUBTITLE_SEARCH`. Raising them without more CPU makes things worse, not better.
 
-History is the other lever. **History Cleanup** under **Settings → Monitoring → Tasks** purges old entries on a retention period; an instance that has been running for a year with every search recorded has a large table behind the Activity pages.
+History is the other lever. **History Cleanup** under **System → Maintenance → Tasks** purges old entries on a retention period; an instance that has been running for a year with every search recorded has a large table behind the Activity pages.
 
 ## Why do streaming or Live TV requests return 401?
 
-Because the gateway no longer accepts this install's credentials. Under **Settings → System → Cinephage**, check the install key:
+Because the gateway no longer accepts this install's credentials. Under **Settings → Connections → Cinephage Network**, check the install key:
 
 - **Not registered** - register the install; without a key, streaming and Live TV stop working once the gateway enforces it.
 - **Registered, still 401** - rotate the key. The old one stops working immediately, and anything using it (including a stale `.strm` file) has to be updated.
@@ -134,7 +134,7 @@ Playback URLs in `.strm` files and M3U playlists carry the Media Streaming API k
 
 ## How do I report something that is genuinely broken?
 
-Use **Settings → Monitoring → Report a Bug**. It collects the version and commit, deployment type, operating system and a scoped log excerpt, and lets you copy each block into the GitHub issue form. An error page shows an **Error ID** that the report fills in automatically when you start from the error.
+Use **System → Maintenance → Report a Bug**. It collects the version and commit, deployment type, operating system and a scoped log excerpt, and lets you copy each block into the GitHub issue form. An error page shows an **Error ID** that the report fills in automatically when you start from the error.
 
 Paste the diagnostics rather than describing the symptom from memory. The two things that make a report actionable are the exact build and the log window; everything else is usually inferable from those.
 

@@ -3,7 +3,7 @@ name: Update Submodules And API Docs
 on:
   schedule:
     # Every 6 hours
-    - cron: '0 */6 * * *'
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,12 +14,12 @@ jobs:
     name: Sync source and regenerate the API reference
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # The OpenAPI generator runs with the app toolchain (its .nvmrc is 26);
           # a pinned older Node fails `npm ci` inside the app submodule.
@@ -83,7 +83,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add repos/ static/openapi.json docs/support/releases.md docs/support/changelog.md docs/support/roadmap.md
+          git add repos/ static/openapi.json docs/support/releases.md docs/support/changelog.md docs/support/roadmap.md docs/getting-started/installation/updating.md
           MAIN_SHA=$(git -C repos/cinephage rev-parse --short HEAD)
           DEV_SHA=$(git -C repos/cinephage-dev rev-parse --short HEAD)
           git commit -m "chore: update Cinephage submodules, API reference and release metadata" \

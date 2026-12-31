@@ -9,7 +9,7 @@ description: Root folders, libraries, scans, matching, monitoring, renaming, sid
 
 A library is a container; a root folder is a path on disk.
 
-- **Libraries** are created under **Settings → Library & Storage → Libraries**. Each has a media type (movies, TV, music), a classification (standard or anime), and a set of attached root folders. Each media type has one default library, and you can add more when you want a separate shelf.
+- **Libraries** are created under **Settings → Library → Libraries**. Each has a media type (movies, TV, music), a classification (standard or anime), and a set of attached root folders. Each media type has one default library, and you can add more when you want a separate shelf.
 - **Root folders** are the directories Cinephage may write to, configured on the **Root Folders** tab. A root folder belongs to exactly one library at a time, and each carries a media type: a TV root holds series, and adding a movie with no movie root folder is refused rather than filed in the wrong place.
 
 The split matters because the library carries the defaults: **Monitor by default**, **Search on add**, and **Want subtitles** are library properties, so a second library can behave differently from the first without touching global settings.
@@ -18,8 +18,8 @@ The split matters because the library carries the defaults: **Monitor by default
 
 Three steps, in this order:
 
-1. Add a root folder under **Settings → Library & Storage → Root Folders** and attach it to the library for that media type.
-2. Run a scan - **Scan now** on the Root Folders tab, or the **Library Scan** task under **Settings → Monitoring → Tasks**.
+1. Add a root folder under **Settings → Library → Libraries → Root Folders** and attach it to the library for that media type.
+2. Run a scan - **Scan now** on the Root Folders tab, or the **Library Scan** task under **System → Maintenance → Tasks**.
 3. Review what the scan could not place: **Library → Unmatched Files** lists files it found but could not match to a title.
 
 The scanner walks the root folder, parses each file name, and matches it against TMDB or MusicBrainz. What it cannot match stays on disk, untouched, and appears in Unmatched Files with a manual-match action.
@@ -32,7 +32,7 @@ Check these in order, because each one fails silently rather than with an error:
 
 | Cause | How to confirm |
 |---|---|
-| The folder is not a root folder attached to a library | Settings → Library & Storage → Root Folders shows the path and its library |
+| The folder is not a root folder attached to a library | Settings → Library → Libraries → Root Folders shows the path and its library |
 | The container cannot see the path | The root folder is marked inaccessible; the host path and the container path differ |
 | The file was found but not matched | Library → Unmatched Files lists it |
 | The scan has not finished | Scan status on the Root Folders tab; a large library with no ffprobe is slow |
@@ -79,7 +79,7 @@ There is also a subscribable feed. Each account has its own calendar key and iCa
 
 ## Can Cinephage write `.nfo` files and artwork for Jellyfin or Kodi?
 
-Yes, under **Settings → Library & Storage → File Management → Metadata Sidecar Files**. It writes Kodi-compatible `.nfo` metadata and, optionally, poster and fanart images fetched from TMDB.
+Yes, under **Settings → Library → File Management → Metadata Sidecar Files**. It writes Kodi-compatible `.nfo` metadata and, optionally, poster and fanart images fetched from TMDB.
 
 The options that matter:
 
@@ -94,7 +94,7 @@ Movies always get an `.nfo`. If the files already exist from another tool, leave
 
 ## Should I move, copy, hardlink or symlink?
 
-Under **Settings → Library & Storage → File Management**, the import method decides what happens to the file in the download directory.
+Under **Settings → Library → File Management**, the import method decides what happens to the file in the download directory.
 
 | Method | Behaviour | Cost |
 |---|---|---|
@@ -110,7 +110,7 @@ Symlink mode is for setups that need it, not a space-saving default. If your dow
 
 ## How do I fix file names in bulk?
 
-Renaming lives with naming: **Settings → Library & Storage → Naming** holds the presets and the token list. Library-level rename actions preview the result before touching anything, and the preview distinguishes three states - correct, will change, and collision - because two files resolving to the same name is the failure mode that matters.
+Renaming lives with naming: **Settings → Library → Naming** holds the presets and the token list. Library-level rename actions preview the result before touching anything, and the preview distinguishes three states - correct, will change, and collision - because two files resolving to the same name is the failure mode that matters.
 
 A mass rename changes paths on disk. Plex, Jellyfin and Emby will re-match the affected items, so read the preview rather than confirming through it.
 
