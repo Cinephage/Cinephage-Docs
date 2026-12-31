@@ -205,11 +205,12 @@ preview cannot produce a duplicate or a hijacked link.
 
 ## API keys
 
-Three kinds of key exist, all managed by the same key store:
+Four kinds of key exist, all managed by the same key store:
 
 | Key | Scope | Used by |
 |---|---|---|
-| Main API Key | `default: ['*']` - everything | Scripts, satellite apps, the arr-compatible layer |
+| Main API Key | `default: ['*']` - everything | Scripts, and anything that needs the whole API |
+| Radarr / Sonarr API Key | `arr` - only `/api/radarr/*` and `/api/sonarr/*` | Seerr, autobrr and other apps that expect a Radarr or Sonarr server; created on demand |
 | Media Streaming API Key | `livetv`, `streaming` | `.strm` files, M3U/XMLTV exports, HDHomeRun lineups, media servers |
 | Calendar Feed | `calendar: read` | A per-account iCalendar subscription; created on first use |
 

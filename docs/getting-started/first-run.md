@@ -6,7 +6,8 @@ description: Complete the setup wizard, store a TMDB API key, and add root folde
 # First run
 
 On a fresh install Cinephage has no users, so every request is redirected to `/setup`. The wizard
-creates the administrator account; everything else is configured afterwards in the app.
+creates the administrator account, then an assistant helps you with everything else. The pages open in
+the language of your browser; the menu at the top changes it.
 
 ## The setup wizard
 
@@ -40,7 +41,7 @@ When you select **Create Account**:
 
 ### Step 3 - Setup Complete
 
-The confirmation screen appears, and after two seconds you land on the dashboard.
+The confirmation screen appears, and after two seconds the setup assistant opens.
 
 :::note
 There is no login screen at this point - the wizard signs you in. From now on, `/login` asks for the
@@ -48,7 +49,25 @@ username and password. Plex, Jellyfin, Emby and OIDC sign-in appear as additiona
 an administrator configures them.
 :::
 
-## Configure the app
+## The setup assistant
+
+Five steps, each of which you can skip. Leaving is safe: the dashboard shows **Continue setup** until
+you finish.
+
+| Step | What it does |
+|---|---|
+| **Folders** | Creates the folders for movies, series, anime and music, or uses the ones you already have, and adds them to the library. |
+| **Downloads** | Connects your download client. With the [one-command installer](/getting-started/installation/one-command) there is nothing to fill in. |
+| **Watching** | Connects Jellyfin, Plex or Emby. A Jellyfin that came with the installer is set up completely: account, libraries and connection. |
+| **Details** | Checks your TMDB key and saves it. |
+| **Check** | Tries everything and says what still needs attention, with a button to fix it. It also reports a download folder that Cinephage cannot see. |
+
+You can open it again at any time at `/setup/assistant`. Installs older than the assistant are not
+asked to go through it.
+
+## Configure the app by hand
+
+The assistant covers the steps below. They are also where to change something later.
 
 The dashboard shows a **Get Started** row while the instance has no indexer, no download client, no
 root folder and no library content: **Add Indexer**, **Add Client**, **Add Folder** and, if no TMDB

@@ -55,7 +55,8 @@ Fields are **SMTP server**, port, encryption (STARTTLS, TLS (implicit), or None)
 address you type, which is the only way to know the credentials are right before a user needs a reset.
 
 **Radarr/Sonarr Compatibility** is a toggle marked *WIP*. It exposes the arr-compatible API under
-`/api/radarr` and `/api/sonarr`; the page shows both connection URLs for copying. With the toggle off,
+`/api/radarr` and `/api/sonarr`; the page shows both connection URLs for copying, and creates an API key
+that [works on these routes only](/reference/api/authentication#radarr--sonarr-api-key). With the toggle off,
 those routes answer `404` rather than `403`, so a probing client cannot tell the feature exists. See
 [Migration](/system/migration) for what the layer does and does not cover.
 

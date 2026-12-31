@@ -116,11 +116,12 @@ Playback is separate: a `.strm` file holds a URL and nothing else, so a media se
 
 ## What does the app send out?
 
-Three kinds of traffic leave the box, all of them from features you configure:
+Four kinds of traffic leave the box, from features you configure or agreed to:
 
 - Metadata requests to TMDB (and MusicBrainz for music), which carry the search terms and IDs being resolved.
 - Indexer and download client requests, straight to the hosts you added.
 - Gateway requests when the Cinephage Network is enabled, which include the version, commit and install key so the gateway can attribute and rate-limit the install.
+- The weekly [telemetry report](/system/telemetry), only if an administrator turned it on.
 
 There is one optional weekly telemetry report, off by default. If an administrator turns on
 **Telemetry** under Settings → System → General, Cinephage sends the app version, install type,

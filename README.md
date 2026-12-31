@@ -54,6 +54,8 @@ The easiest way to contribute is to click **"Edit this page"** at the bottom of 
 
 For larger changes, fork the repository, create a branch and submit a pull request. All pull requests are built and verified before merging.
 
+If you use an AI agent, it must follow [AGENTS.md](AGENTS.md). You remain the author: read the whole diff before you open the pull request.
+
 <details>
 <summary><strong>Local development</strong></summary>
 

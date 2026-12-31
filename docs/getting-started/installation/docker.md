@@ -62,8 +62,8 @@ services:
 5. Open `http://<host>:3000`. On a fresh install you are redirected to the setup wizard.
 
 The first boot is not instant. The entrypoint creates the config tree, copies the bundled indexer
-definitions and external-list presets into it, and downloads the captcha browser (several hundred MB)
-before starting the app. Watch the log for `Starting Cinephage...`. Restarts skip the download once
+definitions and external-list presets into it, then starts the app. The captcha browser (several
+hundred MB) is downloaded in the background once the app runs. Restarts skip the download once
 the browser build pinned by that release is installed in `/config/cache`; an image update that pins a
 newer build downloads again.
 
@@ -165,8 +165,9 @@ ORIGIN=https://cinephage.example.com
 BETTER_AUTH_URL=https://cinephage.example.com
 ```
 
-With an incorrect `ORIGIN`, unsafe cross-origin requests are rejected with
-`Cross-site POST form submissions are forbidden` (HTTP 403), and sign-in fails.
+With an incorrect `ORIGIN`, every change is refused with `Cinephage does not accept changes from ...`
+(HTTP 403), and sign-in fails. See
+[Troubleshooting](/system/troubleshooting#cinephage-does-not-accept-changes-from-).
 
 **2. Pass the client address.** `X-Forwarded-For` is honoured only when the TCP peer is in
 `TRUSTED_PROXY_ADDRESSES`. The default is loopback only, which covers a proxy on the same host that
