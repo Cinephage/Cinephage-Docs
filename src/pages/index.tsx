@@ -135,7 +135,7 @@ const SHOWCASES: {
 		],
 		image: '/img/screens/music.webp',
 		windowTitle: 'Cinephage - Music',
-		alt: 'Music library artist grid with completeness badges',
+		alt: 'Music library albums grid with completeness badges',
 		links: [
 			{ label: 'Music guide', to: '/libraries/music' },
 			{ label: 'Import existing libraries', to: '/libraries/import-existing' }
@@ -152,7 +152,7 @@ const SHOWCASES: {
 		],
 		image: '/img/screens/discover.webp',
 		windowTitle: 'Cinephage - Discover',
-		alt: 'Discover catalogue with a poster grid across movies, TV and music',
+		alt: 'Discover catalogue with rows of posters for films in theaters and trending titles',
 		links: [
 			{ label: 'Discover guide', to: '/libraries/discover' },
 			{ label: 'Smart lists', to: '/libraries/smart-lists' }
@@ -247,7 +247,7 @@ export default function Home(): ReactNode {
 							<Window
 								src="/img/screens/dashboard.webp"
 								title="Cinephage - Dashboard"
-								alt="Cinephage dashboard with library totals, quick actions, recently added media and recent history"
+								alt="Cinephage dashboard with the latest addition, downloads, library totals, recently added movies and upcoming releases"
 								width={1600}
 								height={1000}
 							/>

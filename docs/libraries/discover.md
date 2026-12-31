@@ -7,7 +7,7 @@ description: Browsing and filtering the TMDB catalogue in Cinephage, and adding 
 
 Discover is the catalogue: TMDB for movies and TV, Deezer charts for music. It is where a title enters the library, and it is the only place in the app where you can look at things you do not own.
 
-![Discover catalogue grid](/img/screens/discover.webp)
+![Discover with rows of posters for films in theaters and trending titles](/img/screens/discover.webp)
 
 ## What Discover is not
 

@@ -8,7 +8,7 @@ description: A tour of the navigation, the library pages and the administration 
 Cinephage has one sidebar, one global search and a flat set of pages. Every feature you configure
 lives under **Administration** in the sidebar; everything you use day to day lives in the top-level items.
 
-![Dashboard with library totals, quick actions and recent activity](/img/screens/dashboard.webp)
+![Dashboard with the latest addition, what needs attention, downloads, library totals and upcoming releases](/img/screens/dashboard.webp)
 
 ## Sidebar
 
@@ -29,8 +29,9 @@ for an administrator:
 
 A non-admin account sees only **Discover**, **Library**, **Calendar** and **Requests**.
 
-At the bottom of the sidebar: a theme switcher, a language switcher, your username, and the running
-version. The sidebar's expanded state and pinned sections are remembered per browser.
+At the bottom of the sidebar: the running version, your username and **Logout**. The theme and the
+interface language are on your [profile](#profile). The sidebar's expanded state and pinned
+sections are remembered per browser.
 
 Press `Ctrl K` (`⌘K` on macOS), or select **Search**, to open the command palette. It searches pages
 you can reach, titles already in your library and TMDB at once, and lists the pages first.
@@ -40,16 +41,18 @@ you can reach, titles already in your library and TMDB at once, and lists the pa
 The dashboard is the state of the instance at a glance:
 
 - **Latest addition** - the newest title in your library, across the top.
-- **Needs attention** - failed downloads, unmatched files and titles without a valid root folder.
+- **Needs attention** - failed downloads, missing episodes, unmatched files and titles without a valid
+  root folder.
 - **Downloads** - what is in progress, queued and stalled, and what was completed today.
 - **Library totals** - movies, TV shows, albums and storage, with counts of missing items.
-- **Quick Actions** - with nothing configured, a **Get Started** row of warning buttons: **Add
-  Indexer**, **Add Client**, **Add Folder** and **Setup TMDB**. Once the instance is configured it
-  becomes **Discover**, **Import** and **View Activity**, plus **Indexers** (or **Add Indexer** when
-  none exist) and **Search Missing** (or **Tasks** when nothing is missing).
 - **Recently Added** - separate rows for movies, TV shows and music.
 - **Missing Episodes** and **Missing Albums** - what a search would go and look for.
 - **Coming Up** and **Recent History** - the next releases, and the last grabs and imports.
+
+The buttons at the top of the page are shortcuts: **Import**, **View Activity**, **Indexers** (or **Add
+Indexer** when none exist), **Tasks** and **Add Content**, which opens Discover. On a new instance a
+**Get Started** card takes their place, with **Add Indexer**, **Add Client**, **Add Folder** and, when no
+TMDB key is set, **Setup TMDB**.
 
 **Customize** lets you move the cards, change their width and unpin the ones you do not need. The
 arrangement is your own: other users keep theirs.
@@ -145,7 +148,7 @@ What each setting does is on [Settings](/system/settings).
 ## Profile
 
 `/profile` is your own account, reachable from the username in the sidebar: display name and avatar,
-interface language, sidebar username toggle, linked media-server accounts, single sign-on linking,
+interface language, theme, sidebar username toggle, linked media-server accounts, single sign-on linking,
 password change, [two-factor sign-in](/system/users-and-auth#two-factor-sign-in), your own
 [notifications](/integrations/notifications#personal-connections) and
 [watchlists](/libraries/requests#watchlists), your signed-in **Devices**, which you can rename or sign out, and account deletion.
