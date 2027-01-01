@@ -17,9 +17,9 @@ The wizard files and renames as it goes, and can move, copy or link. The scan re
 
 ## Coming from Radarr or Sonarr
 
-**System → Maintenance → Imports** reads a running Radarr or Sonarr and takes over its root folders, quality profiles, download clients and titles, each title with its folder, profile and monitoring. You see what will be taken over before anything is written. Files stay where they are and nothing is downloaded during the import, and you can run it again later to add what is new.
+**System → Maintenance → Imports** reads a running Radarr or Sonarr and takes over its root folders, quality profiles, download clients, naming, delay profiles, blocklist and titles, each title with its folder, profile and monitoring. You see what will be taken over before anything is written. Files stay where they are and nothing is downloaded during the import, and you can run it again later to add what is new.
 
-Indexers, history and the blocklist are not part of it, and the passwords of the download clients have to be typed again.
+Indexers and history are not part of it, and the passwords of the download clients have to be typed again.
 
 [Migration](/system/migration#3-import-from-radarr-and-sonarr) goes through it step by step. Afterwards, run a library scan as described below, so that the files are matched to the imported titles.
 

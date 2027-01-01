@@ -64,14 +64,15 @@ Node.js 22.17+, and a media directory.
 ## If you already run the old stack
 
 **System → Maintenance → Imports** reads a running Radarr or Sonarr and takes over its folders,
-quality profiles, download clients and titles. What it does not cover can be re-established:
+quality profiles, download clients, naming, delay profiles, blocklist and titles. What it does not
+cover can be re-established:
 
 - Existing media files are catalogued by pointing a root folder at the library and running a scan. See
   [Import existing files](/libraries/import-existing).
 - Indexer definitions can be synced from Prowlarr or Jackett instead of re-entered by hand.
 - Downloads already in a client are picked up by the monitor; finished ones import like any other.
-- Radarr and Sonarr API compatibility means tools that talk to those applications can be pointed at
-  Cinephage.
+- Radarr, Sonarr and Prowlarr API compatibility means tools that talk to those applications can be
+  pointed at Cinephage.
 
 [Migration](/system/migration) covers the order to do this in.
 

@@ -182,7 +182,7 @@ profile, then use **Send test** on the mail server section to confirm the relay 
 | `401 {"code":"UNAUTHORIZED"}` | The key is invalid, revoked, or lacks the permission the route requires |
 | `401` from an HDHomeRun tuner URL | The URL was built with the **main** key; tuner endpoints accept only streaming-scoped keys |
 | `401` on a normal API call with a streaming key | Streaming keys cannot authenticate the general API, even for their owner |
-| `404` under `/api/radarr` or `/api/sonarr` | The Radarr/Sonarr compatibility toggle is off |
+| `404` under `/api/radarr`, `/api/sonarr` or `/api/prowlarr` | The Radarr / Sonarr / Prowlarr compatibility toggle is off |
 | `403 Forbidden. Admin access required.` | A user-role session called an admin-only endpoint |
 | `429` | Rate limited: 100 requests / 15 min without a session, 3,000 / 15 min with one, 30 / min on streaming paths |
 

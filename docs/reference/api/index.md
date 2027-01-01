@@ -80,7 +80,7 @@ The arr layer is off by default, and it is a convenience rather than a product g
 file that owns the setting says plainly that arr-client expectations never override Cinephage
 behaviour, so treat these routes as best-effort, apart from
 [what is tested with Seerr](/system/migration#what-works-with-seerr). Turning it on is covered in
-[System settings](/system/settings) - the toggle is **Radarr / Sonarr Compatibility** under
+[System settings](/system/settings) - the toggle is **Radarr / Sonarr / Prowlarr Compatibility** under
 **Settings → Instance → General**, stored in the database and read on every request, so it takes
 effect without a restart.
 
@@ -103,6 +103,9 @@ curl -s http://localhost:3000/api/radarr/ping
 
 Both are still gated on the compatibility layer being enabled. `ping` is the only
 unauthenticated arr route.
+
+The same toggle opens `/api/prowlarr`, for apps that search through Prowlarr. See
+[The Prowlarr-compatible API](/system/migration#the-prowlarr-compatible-api).
 
 ## Response conventions
 

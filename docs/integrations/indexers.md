@@ -229,6 +229,9 @@ re-adding every tracker. Cinephage imports the indexers from that instance and k
 
 Imported indexers still get their own priority, rate limit, daily limits and search toggles locally.
 
+The other way round works too: an app that only knows Prowlarr, such as Shelfmark, can search the indexers
+of Cinephage. See [The Prowlarr-compatible API](/system/migration#the-prowlarr-compatible-api).
+
 ## Streaming indexers
 
 The `cinephage-stream` row is internal. It is not a tracker; it answers from the streaming

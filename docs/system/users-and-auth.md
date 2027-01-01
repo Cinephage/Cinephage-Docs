@@ -211,15 +211,15 @@ Four kinds of key exist, all managed by the same key store:
 | Key | Scope | Used by |
 |---|---|---|
 | Main API Key | `default: ['*']` - everything | Scripts, and anything that needs the whole API |
-| Radarr / Sonarr API Key | `arr` - only `/api/radarr/*` and `/api/sonarr/*` | Seerr, autobrr and other apps that expect a Radarr or Sonarr server; created on demand |
+| Radarr / Sonarr / Prowlarr API Key | `arr` - only `/api/radarr/*`, `/api/sonarr/*` and `/api/prowlarr/*` | Seerr, autobrr, Shelfmark and other apps that expect a Radarr, Sonarr or Prowlarr server; created on demand |
 | Media Streaming API Key | `livetv`, `streaming` | `.strm` files, M3U/XMLTV exports, HDHomeRun lineups, media servers |
 | Calendar Feed | `calendar: read` | A per-account iCalendar subscription; created on first use |
 
 How a key is presented:
 
 - `x-api-key: <key>` works on every route.
-- `?apikey=` or `?api_key=` is accepted **only** on `/api/radarr/*` and `/api/sonarr/*`, because those
-  clients put the key in the query string.
+- `?apikey=` or `?api_key=` is accepted **only** on `/api/radarr/*`, `/api/sonarr/*` and `/api/prowlarr/*`, because
+  those clients put the key in the query string.
 - `?api_key=` is accepted on the token routes (playlists, EPG, streams, `.strm` playback) because a
   player cannot always set headers.
 

@@ -1,6 +1,6 @@
 ---
 title: API authentication
-description: How Cinephage authenticates requests - session cookies, main, Radarr/Sonarr and streaming API keys, and the install key.
+description: How Cinephage authenticates requests - session cookies, main, Radarr/Sonarr/Prowlarr and streaming API keys, and the install key.
 ---
 
 # API authentication
@@ -66,11 +66,12 @@ curl -s "http://localhost:3000/api/radarr/api/v3/movie?apikey=cinephage_xxx"
 Query-string credentials leak into proxy access logs, browser history and `Referer` headers, which
 is why they are accepted nowhere else.
 
-### Radarr / Sonarr API key
+### Radarr / Sonarr / Prowlarr API key
 
-For apps that talk to Cinephage as if it were Radarr or Sonarr, such as Seerr or autobrr. The key
-carries the permission `arr: ["*"]` and works only under `/api/radarr/*` and `/api/sonarr/*`, where it
-does everything the main key does. It travels the same ways there: `x-api-key`, `apikey` or `api_key`.
+For apps that talk to Cinephage as if it were Radarr, Sonarr or Prowlarr, such as Seerr, autobrr or
+Shelfmark. The key carries the permission `arr: ["*"]` and works only under `/api/radarr/*`,
+`/api/sonarr/*` and `/api/prowlarr/*`, where it does everything the main key does. It travels
+the same ways there: `x-api-key`, `apikey` or `api_key`.
 
 Anywhere else the request stays anonymous and gets a `401`, and `/api/auth/*` refuses the key outright.
 An app that holds it cannot reach the settings pages, the accounts or the other keys.
@@ -79,11 +80,12 @@ It is not a read-only key. Through this layer an app can still:
 
 - add, change and delete movies and series, **including their files on disk**;
 - start searches and push releases to your download client;
+- search your indexers and download the torrents and NZBs they return;
 - register its own webhook;
 - read the address and user name of your download client. The password is masked.
 
 This key is not created during setup. Create it in **Settings → Instance → General**, in the
-**Radarr / Sonarr Compatibility** section. A main key already in use on these routes keeps working.
+**Radarr / Sonarr / Prowlarr Compatibility** section. A main key already in use on these routes keeps working.
 
 ### Streaming API key
 
@@ -120,8 +122,8 @@ Two related scopes exist for the same reason:
    replace one.
 4. Copy the value with the copy button. The field is masked until you reveal it.
 
-The Radarr / Sonarr key has its own button, **Create a key for these addresses**, in the
-**Radarr / Sonarr Compatibility** section of the same page. The section must be turned on first.
+The Radarr / Sonarr / Prowlarr key has its own button, **Create a key for these addresses**, in the
+**Radarr / Sonarr / Prowlarr Compatibility** section of the same page. The section must be turned on first.
 
 The same page shows **Media Streaming API Key** with its permission badges - M3U playlist, EPG
 data, Live TV streams and streaming content - and a **Library Access** badge marked as not

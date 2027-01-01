@@ -186,9 +186,10 @@ at once, so every `.strm` file, playlist and satellite app holding it stops work
 Leave it blank only when the app is reached directly at the same host and port it binds to. Changing
 it does not rewrite existing `.strm` files - run the **Update .strm URLs** maintenance task afterwards.
 
-**Radarr/Sonarr Compatibility** is a toggle marked *WIP*. It exposes the arr-compatible API under
-`/api/radarr` and `/api/sonarr`; the page shows both connection URLs for copying, and creates an API key
-that [works on these routes only](/reference/api/authentication#radarr--sonarr-api-key). With the toggle off,
+**Radarr / Sonarr / Prowlarr Compatibility** is a toggle marked *WIP*. It exposes the arr-compatible API
+under `/api/radarr` and `/api/sonarr`, and lets apps written for Prowlarr search your indexers under
+`/api/prowlarr`. The page shows the three connection URLs for copying, and creates an API key that
+[works on these routes only](/reference/api/authentication#radarr--sonarr--prowlarr-api-key). With the toggle off,
 those routes answer `404` rather than `403`, so a probing client cannot tell the feature exists. See
 [Migration](/system/migration) for what the layer does and does not cover.
 
