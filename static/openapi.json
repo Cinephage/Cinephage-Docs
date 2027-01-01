@@ -126,6 +126,9 @@
       "name": "library/unmatched"
     },
     {
+      "name": "likes"
+    },
+    {
       "name": "live"
     },
     {
@@ -10405,6 +10408,86 @@
           }
         ],
         "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/likes": {
+      "delete": {
+        "tags": [
+          "likes"
+        ],
+        "summary": "DELETE /api/likes",
+        "operationId": "delete__api_likes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      },
+      "get": {
+        "tags": [
+          "likes"
+        ],
+        "summary": "GET /api/likes",
+        "operationId": "get__api_likes",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad request - validation failed"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": false
+      },
+      "post": {
+        "tags": [
+          "likes"
+        ],
+        "summary": "POST /api/likes",
+        "operationId": "post__api_likes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
         "x-cinephage-arr-compat": false
       }
     },
@@ -29192,6 +29275,17 @@
                       "music"
                     ]
                   },
+                  "userId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "filters": {
                     "type": "object",
                     "properties": {
@@ -29355,6 +29449,19 @@
                   "autoAddMonitored": {
                     "type": "boolean"
                   },
+                  "autoAddLimit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500
+                  },
+                  "addScope": {
+                    "type": "string",
+                    "enum": [
+                      "track",
+                      "album",
+                      "artist"
+                    ]
+                  },
                   "minimumAvailability": {
                     "type": "string"
                   },
@@ -29380,7 +29487,8 @@
                       "trakt-list",
                       "custom-manual",
                       "playlist",
-                      "musicbrainz-new-releases"
+                      "musicbrainz-new-releases",
+                      "user-listening"
                     ]
                   },
                   "externalSourceConfig": {
@@ -29422,6 +29530,21 @@
                         "type": "integer",
                         "minimum": 1,
                         "maximum": 100
+                      },
+                      "recentShare": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "songLimit": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 200
+                      },
+                      "albumLimit": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 200
                       },
                       "csvImport": {
                         "type": "object",
@@ -29780,6 +29903,14 @@
                     "items": {
                       "type": "number"
                     }
+                  },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "track",
+                      "album",
+                      "artist"
+                    ]
                   }
                 },
                 "required": [

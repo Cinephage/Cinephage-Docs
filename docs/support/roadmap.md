@@ -21,10 +21,11 @@ every release's notes.
 ## Pull requests in flight
 
 {/* sync:open-prs:start */}
-_As of 31 December 2026 there are 4 open pull requests (automated dependency updates excluded)._
+_As of 1 January 2027 there are 5 open pull requests (automated dependency updates excluded)._
 
+- [#1133](https://github.com/Cinephage/Cinephage/pull/1133) - feat(monitoring): show the releases a delay profile holds, and download or remove them - @Watashi199
 - [#1132](https://github.com/Cinephage/Cinephage/pull/1132) - fix(captcha): update camoucat to 0.5.13 so Cloudflare challenges pass again (draft) - @Watashi199
-- [#1130](https://github.com/Cinephage/Cinephage/pull/1130) - fix(indexers): read the size and date of 1337x results (draft) - @Watashi199
+- [#1130](https://github.com/Cinephage/Cinephage/pull/1130) - fix(indexers): read the size and date of 1337x results - @Watashi199
 - [#1129](https://github.com/Cinephage/Cinephage/pull/1129) - fix(subtitles): skip OpenSubtitles results listed under another title - @Ik-Ayika
 - [#1124](https://github.com/Cinephage/Cinephage/pull/1124) - perf(ui): keep the poster animation free of other work - @davesh121
 {/* sync:open-prs:end */}
@@ -32,7 +33,7 @@ _As of 31 December 2026 there are 4 open pull requests (automated dependency upd
 ## Open issues
 
 {/* sync:open-issues:start */}
-_As of 31 December 2026 the tracker had 4 open issues (pull requests and automated dependency updates excluded)._
+_As of 1 January 2027 the tracker had 4 open issues (pull requests and automated dependency updates excluded)._
 
 | Issue | Area | Type | Priority | Status | Subject |
 |---|---|---|---|---|---|
