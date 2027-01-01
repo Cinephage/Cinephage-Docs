@@ -189,6 +189,9 @@
       "name": "notifications"
     },
     {
+      "name": "pending-releases"
+    },
+    {
       "name": "playback"
     },
     {
@@ -196,6 +199,9 @@
     },
     {
       "name": "problem-reports"
+    },
+    {
+      "name": "prowlarr"
     },
     {
       "name": "queue"
@@ -18837,6 +18843,101 @@
         }
       }
     },
+    "/api/pending-releases": {
+      "get": {
+        "tags": [
+          "pending-releases"
+        ],
+        "summary": "List the releases that a delay profile holds back, the first one due first.",
+        "operationId": "get__api_pending_releases",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/pending-releases/{id}": {
+      "delete": {
+        "tags": [
+          "pending-releases"
+        ],
+        "summary": "Stop holding a release. A later search may find it again, unless",
+        "description": "`?blocklist=true` blocks it as well.",
+        "operationId": "delete__api_pending_releases_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/pending-releases/{id}/grab": {
+      "post": {
+        "tags": [
+          "pending-releases"
+        ],
+        "summary": "Download a held release now instead of waiting for its delay to end. One that",
+        "description": "cannot be downloaded goes on waiting.",
+        "operationId": "post__api_pending_releases_id_grab",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": false
+      }
+    },
     "/api/playback/capabilities": {
       "get": {
         "tags": [
@@ -19614,6 +19715,306 @@
         ],
         "x-cinephage-admin": true,
         "x-cinephage-arr-compat": false
+      }
+    },
+    "/api/prowlarr/api": {
+      "get": {
+        "tags": [
+          "prowlarr"
+        ],
+        "summary": "The API versions a Prowlarr client can use.",
+        "operationId": "get__api_prowlarr_api",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/prowlarr/api/v1/indexer": {
+      "get": {
+        "tags": [
+          "prowlarr"
+        ],
+        "summary": "The torrent and Usenet indexers, without their credentials.",
+        "operationId": "get__api_prowlarr_api_v1_indexer",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/prowlarr/api/v1/indexer/{id}": {
+      "get": {
+        "tags": [
+          "prowlarr"
+        ],
+        "summary": "One indexer, by its number.",
+        "operationId": "get__api_prowlarr_api_v1_indexer_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/prowlarr/api/v1/indexer/{id}/download": {
+      "get": {
+        "tags": [
+          "prowlarr"
+        ],
+        "summary": "The torrent or NZB file behind the link of a search result.",
+        "operationId": "get__api_prowlarr_api_v1_indexer_id_download",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/prowlarr/api/v1/indexer/{id}/newznab": {
+      "get": {
+        "tags": [
+          "prowlarr"
+        ],
+        "summary": "The Torznab or Newznab feed of one indexer: its capabilities, or a text search.",
+        "operationId": "get__api_prowlarr_api_v1_indexer_id_newznab",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/prowlarr/api/v1/indexerstatus": {
+      "get": {
+        "tags": [
+          "prowlarr"
+        ],
+        "summary": "The indexers left alone for a while after failures, and until when.",
+        "operationId": "get__api_prowlarr_api_v1_indexerstatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/prowlarr/api/v1/search": {
+      "get": {
+        "tags": [
+          "prowlarr"
+        ],
+        "summary": "Search the indexers by text and return releases as Prowlarr does. Without",
+        "description": "`indexerIds` every indexer is asked; -1 stands for all Usenet ones and -2 for all torrent ones.",
+        "operationId": "get__api_prowlarr_api_v1_search",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "indexerIds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad request - validation failed"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/prowlarr/api/v1/system/status": {
+      "get": {
+        "tags": [
+          "prowlarr"
+        ],
+        "summary": "What a Prowlarr client reads to check its connection.",
+        "operationId": "get__api_prowlarr_api_v1_system_status",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": true,
+        "x-cinephage-arr-compat": true
+      }
+    },
+    "/api/prowlarr/ping": {
+      "get": {
+        "tags": [
+          "prowlarr"
+        ],
+        "summary": "Liveness check. Needs no key, as with Prowlarr.",
+        "operationId": "get__api_prowlarr_ping",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "session": []
+          }
+        ],
+        "x-cinephage-admin": false,
+        "x-cinephage-arr-compat": true
       }
     },
     "/api/queue": {
