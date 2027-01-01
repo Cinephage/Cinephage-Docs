@@ -106,7 +106,7 @@ A delay profile holds a release before grabbing it, so a better one can arrive f
 | Bypass at 4K | 2160p releases skip the delay |
 | Bypass if score exceeds | Releases scoring above the threshold skip the delay |
 
-A held release shows in **System → Monitoring → Reports** with the reason `Delay profile pending`, and the **Pending Release Processing** task releases it when the delay expires. A delay profile can be assigned to a movie or a series; when none is assigned, the first enabled profile applies as the global default (and with no enabled profile, nothing is held).
+A held release shows in the **Waiting for a better release** card, on **Activity** and on the page of the movie or series. From there you can [download it now or remove it](/quality/delay-profiles#see-what-is-waiting). It also shows in **System → Monitoring → Reports** with the reason `Delay profile pending`, and the **Pending Release Processing** task releases it when the delay expires. A delay profile can be assigned to a movie or a series; when none is assigned, the first enabled profile applies as the global default (and with no enabled profile, nothing is held).
 
 ## Why was a release rejected?
 

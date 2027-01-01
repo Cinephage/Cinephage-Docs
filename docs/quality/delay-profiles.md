@@ -95,6 +95,21 @@ its turn in the next run.
 Pending entries older than 72 hours are expired and cleaned up, so an abandoned queue does not grow
 without bound.
 
+## See what is waiting
+
+The **Waiting for a better release** card lists the releases that wait, each with its size, protocol,
+indexer and score, and the time left. It is on **Activity** for every title, and on the page of a movie
+or series for that title. Only administrators see it, and it disappears when nothing waits.
+
+**Download now** skips the rest of the wait, and nothing else. The release still goes through the
+checks listed above, so it is refused when, for instance, the movie is no longer monitored or a file
+came in meanwhile. Cinephage then shows the reason, and the release goes on waiting. When it works, the
+other releases that waited for the same thing are superseded, as at the end of a normal wait.
+
+**Remove** takes a release off the list, so it is not downloaded when the wait ends. A later search may
+find it again. To prevent that, tick **Also blocklist this release so it won't be grabbed again**: the
+[blocklist](/quality/blocklist) entry is permanent until you delete it.
+
 ## Bypasses, in the order they are checked
 
 1. **Preferred protocol.** If the release's protocol matches, grab immediately. This is how you say
