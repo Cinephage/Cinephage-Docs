@@ -128,7 +128,7 @@ a list of their pages, with a search field over both.
 | **Quality & filtering** | **Quality Settings**, **Discovery Filters**, **Blocklist** |
 | **Acquisition** | **Indexers**, **Download Clients**, **NNTP Servers**, **Captcha Solver** |
 | **Connections** | **Metadata Providers**, **Media Servers**, **Notifications**, **Cinephage Network**, **Live TV** |
-| **Instance** | **General** (API keys, External URL, Radarr / Sonarr compatibility, Telemetry), **Request policy**, **Data retention** |
+| **Instance** | **General** (API keys, External URL, Radarr / Sonarr / Prowlarr compatibility, Telemetry), **Request policy**, **Data retention** |
 
 ### System
 

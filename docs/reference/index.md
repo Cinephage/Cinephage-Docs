@@ -34,7 +34,8 @@ a compatibility promise the way the arr layer is.
 
 The Radarr and Sonarr compatibility routes under `/api/radarr/api/v3` and `/api/sonarr/api/v3` are
 a different matter. Their shapes are dictated by the clients that call them, so they change only
-when Radarr or Sonarr changes.
+when Radarr or Sonarr changes. The same goes for the
+[Prowlarr-compatible routes](/system/migration#the-prowlarr-compatible-api) under `/api/prowlarr`.
 
 ## Conventions used here
 

@@ -58,7 +58,7 @@ private, so a client cannot prepend a fake entry.
 | `/api/auth/*` | Better Auth runs its own database-backed limiter; a second in-memory limit would double-lock sign-in |
 | Playback routes when a valid key was presented | `/api/livetv/playlist.m3u`, `/api/livetv/epg.xml`, `/api/livetv/stream/*`, `/api/calendar/feed.ics`, and `/api/streaming/session/*`, `/api/streaming/usenet/*`, `/api/streaming/library/*`, `/api/streaming/music/*` - governed by the per-key limit instead |
 
-The health and liveness probes (`/api/health`, `/api/ready`, `/api/radarr/ping`, `/api/sonarr/ping`) are public but not exempt from the in-memory limiter; they count against the anonymous bucket. The playback exemption only applies when the key actually validated. A request to `/api/streaming/session/...` with no key is rejected before it reaches the limiter's exemption check.
+The health and liveness probes (`/api/health`, `/api/ready`, `/api/radarr/ping`, `/api/sonarr/ping`, `/api/prowlarr/ping`) are public but not exempt from the in-memory limiter; they count against the anonymous bucket. The playback exemption only applies when the key actually validated. A request to `/api/streaming/session/...` with no key is rejected before it reaches the limiter's exemption check.
 
 ## Headers
 

@@ -21,7 +21,7 @@ nothing is downloaded, and no bandwidth is spent.
 The tab lists each profile with its torrent and usenet delay ("Immediate" when zero), its preferred
 protocol if set, and a disabled badge if it is switched off. The row actions edit and delete; **Add
 Profile** creates one. A fresh install has no delay profiles, and nothing is delayed until you create
-one.
+one or [import those of Radarr or Sonarr](/system/migration#what-changes-for-delay-profiles).
 
 ## The fields
 

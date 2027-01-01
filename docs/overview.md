@@ -42,7 +42,7 @@ one codebase, which is the point: nothing has to be kept in sync between tools.
 |---|---|
 | Radarr, Sonarr | Movie and TV libraries, monitoring, quality profiles, automatic grabbing, and a compatible API surface for existing tools |
 | Lidarr | Artist and album libraries with monitoring and missing-album searches |
-| Prowlarr | Indexer management with Cardigann-compatible definitions; Prowlarr and Jackett sync are also supported |
+| Prowlarr | Indexer management with Cardigann-compatible definitions; Prowlarr and Jackett sync are also supported, and apps written for Prowlarr can search these indexers |
 | Bazarr | Subtitle search and download across providers, with per-item language choices |
 | Seerr / Overseerr | Discover catalogue plus a shared request queue with approval |
 | Separate live TV tooling | Portal accounts, channel curation, EPG, M3U/XMLTV export, HDHomeRun emulation |

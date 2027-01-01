@@ -49,7 +49,7 @@ For a conventional setup you still want a client - qBittorrent, Transmission, De
 
 ## Can I keep using tools that expect a Radarr or Sonarr API?
 
-Partly, and on purpose. Cinephage ships a Radarr- and Sonarr-compatible surface under `/api/radarr/api/v3` and `/api/sonarr/api/v3`, off by default and enabled with a toggle under **Settings → Instance → General**.
+Partly, and on purpose. Cinephage ships a Radarr- and Sonarr-compatible surface under `/api/radarr/api/v3` and `/api/sonarr/api/v3`, off by default and enabled with a toggle under **Settings → Instance → General**. The same toggle lets apps written for Prowlarr [search your indexers](/system/migration#the-prowlarr-compatible-api) under `/api/prowlarr`.
 
 :::warning
 That layer exists so an external tool can talk to Cinephage, not so Cinephage can be a drop-in arr replacement. What works [with Seerr](/system/migration#what-works-with-seerr) is listed and tested, and a failure there is a bug. Everything else is best-effort: when an arr client's expectations conflict with Cinephage behaviour, Cinephage wins. Endpoints return 404 when the toggle is off.
