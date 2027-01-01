@@ -64,15 +64,18 @@ the profile or banning the format.
 
 ### Adding an entry by hand
 
-Two places offer it:
+Three places offer it:
 
 - **Interactive search** on a movie or series. Each result has a **Block** action that opens a
   confirmation with an expiry choice, defaulting to 24 hours. The entry is recorded with the reason
   **Manual**.
 - **Activity**, on a queue or history item. Blocklisting from history records **Manual** with the
   message "Manually blocklisted from history".
+- **Waiting for a better release**, the card of the releases that a
+  [delay profile](/quality/delay-profiles#see-what-is-waiting) holds. **Remove** has an option to
+  blocklist the release as well. The entry is recorded as **Manual** and is permanent.
 
-Expiry choices in both places: 1 hour, 6 hours, 24 hours, 3 days, 1 week, or permanent.
+Expiry choices in the first two places: 1 hour, 6 hours, 24 hours, 3 days, 1 week, or permanent.
 
 ### Managing the list
 
