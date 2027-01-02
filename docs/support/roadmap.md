@@ -21,7 +21,7 @@ every release's notes.
 ## Pull requests in flight
 
 {/* sync:open-prs:start */}
-_As of 1 January 2027 there are 4 open pull requests (automated dependency updates excluded)._
+_As of 2 January 2027 there are 4 open pull requests (automated dependency updates excluded)._
 
 - [#1140](https://github.com/Cinephage/Cinephage/pull/1140) - fix(grab): let a person confirm a release that goes by another name (draft) - @olischroeder
 - [#1132](https://github.com/Cinephage/Cinephage/pull/1132) - fix(captcha): update camoucat to 0.5.13 so Cloudflare challenges pass again (draft) - @Watashi199
@@ -32,10 +32,11 @@ _As of 1 January 2027 there are 4 open pull requests (automated dependency updat
 ## Open issues
 
 {/* sync:open-issues:start */}
-_As of 1 January 2027 the tracker had 3 open issues (pull requests and automated dependency updates excluded)._
+_As of 2 January 2027 the tracker had 4 open issues (pull requests and automated dependency updates excluded)._
 
 | Issue | Area | Type | Priority | Status | Subject |
 |---|---|---|---|---|---|
+| [#1141](https://github.com/Cinephage/Cinephage/issues/1141) | UI | Feature | Medium | - | Allow manually downloading multiple torrents for same title |
 | [#1138](https://github.com/Cinephage/Cinephage/issues/1138) | - | Bug | - | - | Entering a seed time goal prevents testing or saving a download client |
 | [#681](https://github.com/Cinephage/Cinephage/issues/681) | Indexers | Bug | High | Needs Info | Movies keep re-downloading |
 | [#674](https://github.com/Cinephage/Cinephage/issues/674) | UI | Feature | Medium | In Progress | Add lidarr, readarr and romarr replacement |
